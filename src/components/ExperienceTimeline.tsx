@@ -1,5 +1,4 @@
 import { Briefcase } from "lucide-react";
-import { motion } from "framer-motion";
 import { RevealOnScroll } from "./ui/RevealOnScroll";
 
 const experience = [
