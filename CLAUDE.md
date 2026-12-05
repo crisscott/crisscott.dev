@@ -7,14 +7,21 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 - Node 26 LTS (`.nvmrc`). Usar `nvm use` antes de cualquier comando.
 - Astro 7 (salida estática), islas de React 19, Tailwind CSS 4 vía `@tailwindcss/vite`.
 - Animaciones: `framer-motion`. Íconos: `lucide-react` v1, que ya no trae íconos de marcas; GitHub y LinkedIn están en `src/components/ui/BrandIcons.tsx`.
-- Gestor de paquetes: npm. No mezclar con yarn ni pnpm.
+- Gestor de paquetes: **pnpm 12** (fijado en `packageManager` de `package.json`). No usar npm ni yarn para instalar; no debe existir `package-lock.json`.
+
+## Seguridad de dependencias (pnpm-workspace.yaml)
+
+- `minimumReleaseAge: 10080`: solo se instalan versiones con **7 días o más** de publicadas. Si `pnpm add` falla con `ERR_PNPM_NO_MATURE_MATCHING_VERSION`, usar la versión madura más reciente. No agregar excepciones a `minimumReleaseAgeExclude` sin preguntar.
+- `allowBuilds`: ninguna dependencia ejecuta scripts de instalación salvo las aprobadas ahí. **Preguntar antes de aprobar una.**
+- `trustPolicy: no-downgrade`: la instalación falla si un paquete pierde nivel de confianza (provenance). No desactivarlo.
 
 ## Comandos
 
-- `npm run dev`: servidor local en http://localhost:4321
-- `npm run build`: build de producción en `dist/`. Es la verificación mínima antes de cualquier commit.
-- `npm run preview`: sirve `dist/`
-- `npm audit --audit-level=high`: el CI falla si hay vulnerabilidades altas.
+- `pnpm install`: instala dependencias (en CI: `--frozen-lockfile`).
+- `pnpm dev`: servidor local en http://localhost:4321
+- `pnpm build`: build de producción en `dist/`. Es la verificación mínima antes de cualquier commit.
+- `pnpm preview`: sirve `dist/`
+- `pnpm audit --audit-level high`: el CI falla si hay vulnerabilidades altas.
 
 ## Despliegue: cuidado
 
@@ -30,7 +37,7 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
    - `main`: producción.
    - `redesign/ai-first`: rama de integración del rediseño. Sale de `main` y se fusiona a `main` en un solo PR al terminar.
    - Ramas de tarea que salen de la de integración y vuelven a ella por PR: `feat/<tema>`, `fix/<tema>`, `chore/<tema>`, `docs/<tema>`.
-4. **Implementar en partes pequeñas**: un cambio a la vez, `npm run build` tras cada uno y revisión visual en el navegador cuando cambie la UI.
+4. **Implementar en partes pequeñas**: un cambio a la vez, `pnpm build` tras cada uno y revisión visual en el navegador cuando cambie la UI.
 5. **Revisión**: revisar el diff (`/code-review`) antes de abrir o fusionar el PR.
 6. **Commits**: estilo Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`), en español o inglés, pero consistente dentro de un PR.
 
