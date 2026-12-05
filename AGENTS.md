@@ -25,6 +25,7 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 - `pnpm check`: `astro check` (tipos de TS y contenido). Debe pasar sin errores ni warnings.
 - `pnpm build`: build de producción en `dist/`. `pnpm check && pnpm build` es la verificación mínima antes de cualquier commit.
 - `pnpm preview`: sirve `dist/`
+- `node --test infra/cloudfront/`: pruebas de la CloudFront Function. Si cambias `infra/cloudfront/index-rewrite.js`, hay que volver a publicarla en AWS (no se despliega sola).
 - `pnpm audit --audit-level high`: el CI falla si hay vulnerabilidades altas.
 
 ## Despliegue: cuidado

@@ -38,18 +38,19 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
 
 ### Fase 0: Preparación
 
-- [ ] **T1 · `chore/astro-check`: verificación de tipos y contenido**
+- [x] **T1 · `chore/astro-check`: verificación de tipos y contenido**
   - Agregar `@astrojs/check` y `typescript`, el script `check`, el alias `@/*` → `src/*` en `tsconfig.json` y el paso `pnpm check` en `ci.yml`.
   - **Acepta:** `pnpm check` corre sin errores sobre el código actual y el CI lo ejecuta antes del build.
   - **Verifica:** `pnpm check && pnpm build`; CI en verde.
   - **Archivos:** `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `.github/workflows/ci.yml`, y los arreglos de tipos que salgan. · **Tamaño:** S
 
 - [ ] **T2 · Infra: subrutas y 404 en CloudFront** ⚠️ *riesgo alto, va temprano*
-  - Crear y asociar una CloudFront Function (viewer request) que agregue `index.html` a las rutas que terminan en `/` o no tienen extensión. Configurar la respuesta de error 403/404 → `/404.html` con estado 404.
+  - Crear y asociar una CloudFront Function (viewer request): las rutas que terminan en `/` sirven su `index.html`, y las rutas sin extensión ni `/` final redirigen con 301 a la versión con `/`.
+  - La respuesta de error 403/404 → `/404.html` se configura **en T18**, cuando `404.html` ya exista en producción. Antes de eso apuntaría a un archivo que no existe.
   - **Quién:** Cristopher en la consola de AWS, o el agente con AWS CLI si Cristopher da acceso de forma explícita. Es infraestructura de producción.
   - **Acepta:** `https://www.crisscott.dev/en/` (después de T5) y cualquier subruta existente devuelven 200. Una ruta inexistente devuelve 404 con la página del sitio.
   - **Verifica:** `curl -I` a `/`, `/en/`, `/en` y `/no-existe/`.
-  - **Archivos:** `infra/cloudfront-index-rewrite.js` (código de la función, versionado como referencia). · **Tamaño:** S
+  - **Archivos:** `infra/cloudfront/index-rewrite.js` (referencia versionada) y `index-rewrite.test.mjs`. · **Tamaño:** S
 
 ### Fase 1: Base (`foundation`)
 
@@ -168,7 +169,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Tamaño:** S–M (depende de lo que salga)
 
 - [ ] **T18 · Lanzamiento: PR `redesign/ai-first` → `main`**
-  - Requiere T2 aplicado. Fusionar, seguir el deploy y verificar en producción todas las rutas, `sitemap`, `robots`, OG y 404.
+  - Requiere T2 aplicado. Configurar en CloudFront la respuesta de error 403/404 → `/404.html` (estado 404) justo después del deploy. Fusionar, seguir el deploy y verificar en producción todas las rutas, `sitemap`, `robots`, OG y 404.
   - **Acepta:** todos los criterios de la spec §11 verificados en producción.
 
 ### Después del lanzamiento
