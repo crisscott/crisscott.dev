@@ -82,19 +82,20 @@ Secciones, en orden:
 
 ## 5. Stack técnico
 
-- Node 26 LTS, Astro 7 (static), React 19 solo para islas interactivas y Tailwind CSS 4.
-- **Dependencias nuevas propuestas** (se agregan con aprobación, ver §10): `@astrojs/mdx`, `@astrojs/sitemap`, `@astrojs/rss`, `@astrojs/check` y `typescript`.
+- Node 26 LTS, pnpm 12, Astro 7 (static), React 19 solo para islas interactivas y Tailwind CSS 4.
+- **Dependencias nuevas propuestas** (se agregan con aprobación, ver §10, y respetando la antigüedad mínima de 7 días de `pnpm-workspace.yaml`): `@astrojs/mdx`, `@astrojs/sitemap`, `@astrojs/rss`, `@astrojs/check` y `typescript`.
 - `framer-motion` se mantiene solo si una animación lo justifica. Para revelar al hacer scroll basta con CSS (`@starting-style` / `animation-timeline`).
 
 ## 6. Comandos
 
 ```
 nvm use                          # Node 26
-npm run dev                      # http://localhost:4321
-npm run build                    # build de producción en dist/
-npm run preview                  # sirve dist/
-npm run check                    # astro check (tipos y contenido) — nuevo
-npm audit --audit-level=high
+pnpm install                     # en CI: --frozen-lockfile
+pnpm dev                         # http://localhost:4321
+pnpm build                       # build de producción en dist/
+pnpm preview                     # sirve dist/
+pnpm check                       # astro check (tipos y contenido) — nuevo
+pnpm audit --audit-level high
 ```
 
 ## 7. Estructura del proyecto
@@ -140,15 +141,15 @@ const { lang } = Astro.props;
 ## 9. Estrategia de verificación
 
 El proyecto no tiene tests y no se agregará un framework de pruebas. La verificación descansa en:
-- **Tipos y contenido:** `npm run check` debe pasar. Los esquemas zod validan cada caso y cada nota, y faltar una clave de i18n rompe los tipos.
-- **Build:** `npm run build` sin warnings nuevos. CI corre check, audit y build en cada PR.
+- **Tipos y contenido:** `pnpm check` debe pasar. Los esquemas zod validan cada caso y cada nota, y faltar una clave de i18n rompe los tipos.
+- **Build:** `pnpm build` sin warnings nuevos. CI corre check, audit y build en cada PR.
 - **Revisión visual por PR:** se revisa en el navegador a 375 px y 1280 px, con tema claro y oscuro, en ES y EN.
 - **Lighthouse** (móvil) sobre el build antes del PR final a `main`.
 
 ## 10. Límites
 
-- **Siempre:** trabajar en ramas `feat/*` que salen de `redesign/ai-first`; correr `check` y `build` antes de cada commit; mantener ES y EN sincronizados en el mismo PR; usar solo enlaces reales.
-- **Preguntar antes:** agregar dependencias; cambiar el workflow de deploy o la infraestructura de AWS; publicar datos personales nuevos (teléfono, ubicación); inventar métricas o proyectos.
+- **Siempre:** trabajar en ramas `feat/*` que salen de `redesign/ai-first`; correr `pnpm check` y `pnpm build` antes de cada commit; no poner atribución de IA en commits ni PRs (ver `AGENTS.md`); mantener ES y EN sincronizados en el mismo PR; usar solo enlaces reales.
+- **Preguntar antes:** agregar dependencias o excepciones a `minimumReleaseAge` / `allowBuilds`; cambiar el workflow de deploy o la infraestructura de AWS; publicar datos personales nuevos (teléfono, ubicación); inventar métricas o proyectos.
 - **Nunca:** hacer push a `main`; publicar en un caso de estudio código o datos de clientes o de empleadores; afirmar experiencia o resultados que Cristopher no confirmó.
 
 ## 11. Criterios de éxito
@@ -162,7 +163,7 @@ El proyecto no tiene tests y no se agregará un framework de pruebas. La verific
 - [ ] LCP < 2.5 s y CLS < 0.1. Ninguna petición a CDNs de terceros para íconos.
 - [ ] `hreflang`, canonical, OG, sitemap y favicon presentes. Sin 404 en la consola.
 - [ ] Sin scroll horizontal a 375 px. Contraste AA en tema claro y oscuro.
-- [ ] `npm run check`, `npm run build` y `npm audit --audit-level=high` en verde en CI.
+- [ ] `pnpm check`, `pnpm build` y `pnpm audit --audit-level high` en verde en CI.
 
 ## 12. Fuera de alcance
 
