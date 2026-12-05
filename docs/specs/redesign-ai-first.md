@@ -1,6 +1,6 @@
 # Spec: Rediseño AI-first de crisscott.dev
 
-> Estado: **en revisión. Preguntas 1, 3, 4, 5, 6 y 7 resueltas; queda la 2 (ver §13)**. Rama de integración: `redesign/ai-first`.
+> Estado: **en revisión. Preguntas resueltas salvo métricas publicables (ver §13)**. Rama de integración: `redesign/ai-first`.
 
 ## 1. Objetivo
 
@@ -24,7 +24,7 @@ El sitio atiende por igual a dos públicos:
 1. El sitio sigue siendo **estático**: Astro con salida `static`, S3 y CloudFront. No hay backend ni formulario con servidor. El contacto es por `mailto:`, LinkedIn y GitHub.
 2. **Español es el idioma por omisión** y vive en `/`. El inglés vive en `/en/`. Cada página tiene su par traducido; no hay traducción automática en el navegador.
 3. Los **casos de estudio y el blog se escriben en Markdown o MDX** dentro del repo, con content collections de Astro. No hay CMS.
-4. Los casos de estudio usan **los proyectos reales actuales** (delivery-POS, migración ADF, CRM, facturación) y **al menos uno nuevo con IA**. Como son propiedad de los empleadores, se documentan siguiendo las reglas de confidencialidad de §4.3.
+4. Los casos de estudio usan **los proyectos reales actuales** (delivery-POS, migración ADF, CRM, facturación). Como son propiedad de los empleadores, se documentan siguiendo las reglas de confidencialidad de §4.3. El caso con IA como funcionalidad es un **proyecto propio y público**: el Asistente CFDI (§4.5).
 5. El diseño se **rehace desde cero**: identidad visual nueva, se mantienen tema claro y oscuro, y la terminal animada actual no es obligatoria.
 6. El blog **sale con 1 a 2 notas** escritas por Cristopher, que la IA puede ayudar a redactar. Si no hay notas listas, la sección se oculta hasta tener contenido.
 
@@ -66,7 +66,7 @@ Secciones, en orden:
 ### 4.3 `case-studies`
 - **Esquema de la colección:** `title`, `summary`, `role`, `period`, `stack[]`, `aiRole` (qué papel tuvo la IA: herramienta de desarrollo, funcionalidad del producto o ninguno), `metrics[]` (`{label, value}`), `featured`, `lang`, `translationKey` y `links?` (solo enlaces reales, nunca `#`).
 - **Página de cada caso:** contexto → problema → solución → resultado (métricas) → papel de la IA → stack.
-- **Mínimo para lanzar:** 4 casos en ES y EN, al menos 1 con IA como funcionalidad del producto.
+- **Mínimo para lanzar:** 5 casos en ES y EN: los 4 actuales más el Asistente CFDI, que es el único con IA como funcionalidad del producto y lleva enlaces reales a repo y demo.
 - **Confidencialidad (proyectos del empleador):**
   - Se cuenta el **problema, el enfoque, la arquitectura a alto nivel, el rol de Cristopher y el resultado**. Nada de código, nombres de sistemas internos, endpoints, esquemas de BD, nombres de clientes ni capturas de pantallas internas.
   - Los diagramas se hacen desde cero y son genéricos (por ejemplo "POS ← adaptador ← webhooks de plataformas de delivery").
@@ -79,6 +79,21 @@ Secciones, en orden:
 - Las notas pueden existir en un solo idioma. En ese caso, el índice del otro idioma no las muestra.
 - RSS por idioma: `/rss.xml` y `/en/rss.xml`.
 - Si no hay ninguna nota publicada, el enlace "Notas" no aparece en la navegación.
+
+### 4.5 Caso con IA: Asistente CFDI (proyecto externo)
+
+Proyecto propio, open source y con datos ficticios. Vive en **su propio repositorio** con su propia spec. Este sitio solo lo documenta como caso de estudio cuando tenga una versión publicada.
+
+- **Qué hace:** valida CFDI 4.0 (XML) y explica los problemas en lenguaje claro.
+  - Validación determinista: estructura contra los XSD oficiales del SAT, cadena original (XSLT oficial), verificación del sello con el certificado y reglas de negocio (totales, impuestos, catálogos).
+  - Capa de IA (LLM): explica cada error en español o inglés, sugiere cómo corregirlo y extrae los datos clave a JSON.
+  - La IA **no decide** si un CFDI es válido. Eso lo resuelve la validación determinista; la IA explica.
+- **Cómo se usa:** como CLI y como **servidor MCP**, para que Claude Code, Claude Desktop o Codex validen y expliquen CFDIs como herramienta.
+- **Stack:** Java 25 LTS, SDK oficial de MCP para Java y Saxon-HE (XSLT 2.0 para la cadena original). El LLM se usa a través de la API de Claude.
+- **Por qué Java:** XSD, XSLT 2.0 y firmas XML vienen resueltos en el ecosistema, y es el stack principal de Cristopher.
+- **Fuera de alcance:** timbrado, integración con PACs, datos fiscales reales y almacenamiento de CFDIs.
+- **Qué muestra el caso en el portafolio:** el problema, la arquitectura (validación determinista + capa de IA + MCP), una demo grabada usándolo desde un agente y el enlace al repo.
+- **Dependencia:** si el proyecto no está publicado cuando el resto del rediseño esté listo, el sitio puede lanzar con 4 casos y sumar este después. Esa decisión la toma Cristopher.
 
 ## 5. Stack técnico
 
@@ -157,7 +172,7 @@ El proyecto no tiene tests y no se agregará un framework de pruebas. La verific
 - [ ] `/` y `/en/` completas, con selector de idioma que lleva a la página equivalente.
 - [ ] El hero comunica las dos facetas (dev con IA e integrador de IA) y tiene dos CTAs.
 - [ ] La sección "Cómo trabajo con IA" enlaza a este repo.
-- [ ] Al menos 4 casos en ES y EN, uno con IA como funcionalidad, y ningún enlace `#`.
+- [ ] 5 casos en ES y EN (incluye el Asistente CFDI con repo público enlazado) y ningún enlace `#`.
 - [ ] El blog funciona con RSS por idioma, o queda oculto si no hay notas.
 - [ ] Lighthouse móvil: Performance ≥ 95, Accessibility = 100, Best Practices ≥ 95 y SEO = 100, en ambos idiomas.
 - [ ] LCP < 2.5 s y CLS < 0.1. Ninguna petición a CDNs de terceros para íconos.
@@ -173,16 +188,14 @@ El proyecto no tiene tests y no se agregará un framework de pruebas. La verific
 
 ## 13. Preguntas abiertas
 
-1. **Caso con IA como funcionalidad:** ¿qué proyecto lo cubre? Opciones:
-   a. Un proyecto del trabajo con IA (por ejemplo un servidor MCP o un asistente sobre datos internos), documentado con las reglas de confidencialidad de §4.3.
-   b. Un proyecto propio y público creado para el portafolio (por ejemplo un servidor MCP de ejemplo con datos ficticios).
-2. **Métricas:** confirmar cuáles se pueden publicar (90 s → 10 s, 50+ pedidos/min, 2 h → 15 min).
+1. **Métricas:** confirmar cuáles se pueden publicar (90 s → 10 s, 50+ pedidos/min, 2 h → 15 min).
 
 ## 14. Decisiones registradas
 
 | # | Pregunta | Decisión |
 |---|---|---|
 | 1 | Mensaje central | Se aprueba el borrador de §1 |
+| 2 | Caso con IA | Proyecto propio y público: Asistente CFDI en Java, con su propio repo (§4.5) |
 | 3 | Stack de IA | Claude Code (CLI y escritorio), Claude Desktop, Codex y herramientas MCP |
 | 4 | Teléfono | Se quita del sitio |
 | 5 | CV | Solo ES por ahora; Cristopher lo actualizará. EN muestra "CV (Spanish)" |
