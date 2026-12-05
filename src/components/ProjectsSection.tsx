@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { RevealOnScroll } from "./ui/RevealOnScroll";
 import { ExternalLink } from "lucide-react";
 import { Github } from "./ui/BrandIcons";

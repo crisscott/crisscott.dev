@@ -9,6 +9,7 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 - Node 26 LTS (`.nvmrc`). Usar `nvm use` antes de cualquier comando.
 - Astro 7 (salida estática), islas de React 19, Tailwind CSS 4 vía `@tailwindcss/vite`.
 - Animaciones: `framer-motion`. Íconos: `lucide-react` v1, que ya no trae íconos de marcas; GitHub y LinkedIn están en `src/components/ui/BrandIcons.tsx`.
+- Alias de imports: `@/` apunta a `src/` (por ejemplo `@/components/ui/Button.astro`).
 - Gestor de paquetes: **pnpm 12** (fijado en `packageManager` de `package.json`). No usar npm ni yarn para instalar; no debe existir `package-lock.json`.
 
 ## Seguridad de dependencias (pnpm-workspace.yaml)
@@ -21,7 +22,8 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 
 - `pnpm install`: instala dependencias (en CI: `--frozen-lockfile`).
 - `pnpm dev`: servidor local en http://localhost:4321
-- `pnpm build`: build de producción en `dist/`. Es la verificación mínima antes de cualquier commit.
+- `pnpm check`: `astro check` (tipos de TS y contenido). Debe pasar sin errores ni warnings.
+- `pnpm build`: build de producción en `dist/`. `pnpm check && pnpm build` es la verificación mínima antes de cualquier commit.
 - `pnpm preview`: sirve `dist/`
 - `pnpm audit --audit-level high`: el CI falla si hay vulnerabilidades altas.
 
@@ -29,7 +31,7 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 
 - **Cada push a `main` se publica en producción**: `.github/workflows/main.yml` construye, sincroniza con S3 e invalida CloudFront.
 - **Nunca hacer commit ni push directo a `main`.** Todo entra por Pull Request.
-- `.github/workflows/ci.yml` corre audit y build en cada PR. No se hace merge si está en rojo.
+- `.github/workflows/ci.yml` corre audit, check y build en cada PR. No se hace merge si está en rojo.
 
 ## Flujo de trabajo (desarrollo guiado por specs con IA)
 
