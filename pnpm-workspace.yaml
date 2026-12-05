@@ -1,0 +1,14 @@
+# Configuración de pnpm (en v11+ casi todo vive aquí, no en .npmrc).
+# https://pnpm.io/settings
+
+# Solo se instalan versiones publicadas hace al menos 7 días (en minutos).
+# Da tiempo a que se detecte y retire un paquete comprometido antes de que llegue aquí.
+minimumReleaseAge: 10080
+
+# Falla la instalación si un paquete baja su nivel de confianza
+# (por ejemplo, de publicación con provenance a sin provenance).
+trustPolicy: no-downgrade
+
+# Ninguna dependencia ejecuta scripts de instalación (postinstall, etc.)
+# salvo las que se aprueben explícitamente aquí con `true`.
+allowBuilds: {}
