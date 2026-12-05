@@ -1,6 +1,6 @@
 # Spec: Rediseño AI-first de crisscott.dev
 
-> Estado: **borrador para revisión**. Rama de integración: `redesign/ai-first`.
+> Estado: **en revisión. Preguntas 1, 3, 4, 5, 6 y 7 resueltas; queda la 2 (ver §13)**. Rama de integración: `redesign/ai-first`.
 
 ## 1. Objetivo
 
@@ -13,7 +13,7 @@ El sitio atiende por igual a dos públicos:
 | Reclutadores y empresas que contratan | Seniority (más de 7 años), stack, cómo trabaja con IA y resultados medibles | Descargar el CV o escribir por LinkedIn o email |
 | Clientes por proyecto | Qué problemas resuelve, casos con resultados y cómo es trabajar con él | Escribir para un proyecto (email o contacto) |
 
-**Mensaje central (borrador, a validar):**
+**Mensaje central (aprobado):**
 - ES: *"Construyo software empresarial con IA como herramienta principal, y llevo la IA a tus sistemas."*
 - EN: *"I build enterprise software with AI as my main tool, and bring AI into your systems."*
 
@@ -24,7 +24,7 @@ El sitio atiende por igual a dos públicos:
 1. El sitio sigue siendo **estático**: Astro con salida `static`, S3 y CloudFront. No hay backend ni formulario con servidor. El contacto es por `mailto:`, LinkedIn y GitHub.
 2. **Español es el idioma por omisión** y vive en `/`. El inglés vive en `/en/`. Cada página tiene su par traducido; no hay traducción automática en el navegador.
 3. Los **casos de estudio y el blog se escriben en Markdown o MDX** dentro del repo, con content collections de Astro. No hay CMS.
-4. Los casos de estudio usan **los proyectos reales actuales** (delivery-POS, migración ADF, CRM, facturación) y **al menos uno nuevo con IA**, que Cristopher proporciona. Si un proyecto es privado, se describe sin código ni enlaces.
+4. Los casos de estudio usan **los proyectos reales actuales** (delivery-POS, migración ADF, CRM, facturación) y **al menos uno nuevo con IA**. Como son propiedad de los empleadores, se documentan siguiendo las reglas de confidencialidad de §4.3.
 5. El diseño se **rehace desde cero**: identidad visual nueva, se mantienen tema claro y oscuro, y la terminal animada actual no es obligatoria.
 6. El blog **sale con 1 a 2 notas** escritas por Cristopher, que la IA puede ayudar a redactar. Si no hay notas listas, la sección se oculta hasta tener contenido.
 
@@ -49,22 +49,30 @@ Orden de construcción: `foundation` → `case-studies`, `blog` (en paralelo) �
 - **Selector de idioma:** en la barra de navegación. Lleva a la página equivalente en el otro idioma, no a la portada.
 - **Tema claro/oscuro:** sin parpadeo al cargar. Respeta `prefers-color-scheme` y recuerda la elección.
 - **SEO:** `<title>` y description por página e idioma, `hreflang` en ambos sentidos, canonical, Open Graph y Twitter card con imagen, `sitemap.xml`, `robots.txt` y favicon (SVG más PNG para Apple).
+- **CV:** solo existe en español. En `/en/` el botón dice "Download CV (Spanish)" hasta que exista la versión en inglés. Actualizar el contenido del CV es trabajo de Cristopher fuera de este repo.
+- **Dirección visual:** la primera tarea de `foundation` es presentar **2 direcciones visuales** (paleta, tipografía y un hero de muestra) para que Cristopher elija una antes de construir el sistema de diseño.
 - **Íconos:** dejan de cargarse desde el CDN `cdn.simpleicons.org` y se sirven desde el propio sitio.
 
 ### 4.2 `landing`
 Secciones, en orden:
-1. **Hero:** nombre, mensaje central, subtítulo con años de experiencia y especialidad, y CTAs "Hablemos de un proyecto" y "Descargar CV".
+1. **Hero:** nombre, mensaje central, subtítulo con **+7 años** de experiencia (desde ago. 2019) y especialidad, y CTAs "Hablemos de un proyecto" y "Descargar CV".
 2. **Qué hago:** 3 tarjetas: desarrollo fullstack acelerado con IA, integración de IA en sistemas (LLMs, agentes, MCP) e integración de sistemas empresariales.
 3. **Cómo trabajo con IA:** el flujo spec → plan → ramas → agentes → revisión → CI, explicado en 4 a 6 pasos con enlace a este repo como ejemplo.
 4. **Casos destacados:** 3 tarjetas que salen de `case-studies` (`featured: true`) y enlazan al caso completo.
-5. **Stack:** técnico (actual, revisado) más **Stack de IA** (herramientas y modelos que Cristopher usa de verdad).
+5. **Stack:** técnico (actual, revisado) más **Stack de IA**: Claude Code (CLI y app de escritorio), Claude Desktop, Codex y servidores/herramientas MCP.
 6. **Experiencia:** línea de tiempo, con los datos en `src/data/`.
-7. **Contacto:** email, LinkedIn, GitHub y CV.
+7. **Contacto:** email, LinkedIn, GitHub y CV. **Sin teléfono.**
 
 ### 4.3 `case-studies`
 - **Esquema de la colección:** `title`, `summary`, `role`, `period`, `stack[]`, `aiRole` (qué papel tuvo la IA: herramienta de desarrollo, funcionalidad del producto o ninguno), `metrics[]` (`{label, value}`), `featured`, `lang`, `translationKey` y `links?` (solo enlaces reales, nunca `#`).
 - **Página de cada caso:** contexto → problema → solución → resultado (métricas) → papel de la IA → stack.
 - **Mínimo para lanzar:** 4 casos en ES y EN, al menos 1 con IA como funcionalidad del producto.
+- **Confidencialidad (proyectos del empleador):**
+  - Se cuenta el **problema, el enfoque, la arquitectura a alto nivel, el rol de Cristopher y el resultado**. Nada de código, nombres de sistemas internos, endpoints, esquemas de BD, nombres de clientes ni capturas de pantallas internas.
+  - Los diagramas se hacen desde cero y son genéricos (por ejemplo "POS ← adaptador ← webhooks de plataformas de delivery").
+  - Las métricas se publican en términos relativos o redondeados ("−90 % de latencia", "50+ pedidos/min") y solo si Cristopher confirma que son publicables.
+  - Se marca como "Proyecto para [empresa]". Sin enlaces a repos ni demos privadas.
+  - Cuando haga falta mostrar código, se usa un **proyecto propio y público** que reproduce el patrón con datos ficticios (por ejemplo, un servidor MCP de ejemplo). Ese proyecto sí enlaza a GitHub.
 
 ### 4.4 `blog`
 - **Esquema:** `title`, `description`, `pubDate`, `updatedDate?`, `tags[]`, `lang`, `translationKey?` y `draft`.
@@ -107,7 +115,7 @@ src/
   pages/
     index.astro, casos/, notas/        → ES
     en/index.astro, en/case-studies/, en/notes/ → EN
-public/                      → favicon, og, cv-es.pdf, cv-en.pdf
+public/                      → favicon, og, cv-es.pdf (cv-en.pdf cuando exista)
 docs/specs/, docs/plan.md    → specs y plan
 ```
 
@@ -164,10 +172,18 @@ El proyecto no tiene tests y no se agregará un framework de pruebas. La verific
 
 ## 13. Preguntas abiertas
 
-1. **Mensaje central:** ¿te representa el borrador de §1 o prefieres otro enfoque o tono?
-2. **Caso con IA:** ¿qué proyecto (o proyectos) con IA como funcionalidad podemos documentar? ¿Hay métricas que se puedan publicar?
-3. **Stack de IA:** ¿qué herramientas y modelos usas de verdad hoy (Claude Code, MCP, Cursor, Copilot, APIs de LLM, n8n, etc.)?
-4. **Teléfono:** hoy el sitio publica tu número. ¿Lo mantenemos o lo quitamos y dejamos solo email y LinkedIn?
-5. **CV:** ¿tienes versión en inglés? ¿Actualizamos el PDF con el nuevo posicionamiento?
-6. **Dirección visual:** ¿tienes referencias (sitios que te gusten) o colores o tipografía preferidos? Si no, se propondrán 2 direcciones antes de implementar.
-7. **Años de experiencia:** ¿"+7 años" (desde ago. 2019) es correcto?
+1. **Caso con IA como funcionalidad:** ¿qué proyecto lo cubre? Opciones:
+   a. Un proyecto del trabajo con IA (por ejemplo un servidor MCP o un asistente sobre datos internos), documentado con las reglas de confidencialidad de §4.3.
+   b. Un proyecto propio y público creado para el portafolio (por ejemplo un servidor MCP de ejemplo con datos ficticios).
+2. **Métricas:** confirmar cuáles se pueden publicar (90 s → 10 s, 50+ pedidos/min, 2 h → 15 min).
+
+## 14. Decisiones registradas
+
+| # | Pregunta | Decisión |
+|---|---|---|
+| 1 | Mensaje central | Se aprueba el borrador de §1 |
+| 3 | Stack de IA | Claude Code (CLI y escritorio), Claude Desktop, Codex y herramientas MCP |
+| 4 | Teléfono | Se quita del sitio |
+| 5 | CV | Solo ES por ahora; Cristopher lo actualizará. EN muestra "CV (Spanish)" |
+| 6 | Dirección visual | Se proponen 2 direcciones como primera tarea de `foundation` |
+| 7 | Años | "+7 años" |
