@@ -1,4 +1,5 @@
-import { Mail, Phone, Github, Linkedin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
+import { Github, Linkedin } from "./ui/BrandIcons";
 import { RevealOnScroll } from "./ui/RevealOnScroll";
 
 export const ContactSection = () => {
