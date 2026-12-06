@@ -36,6 +36,24 @@ export const es = {
 	"whatIDo.systems.body":
 		"Puntos de venta, ERP, facturación electrónica (CFDI) y plataformas de delivery hablando entre sí, en tiempo real.",
 
+	"howIWork.heading": "Cómo trabajo con IA",
+	"howIWork.intro":
+		"Así se construye este mismo sitio. El repositorio es público: cada spec, cada tarea y cada PR están a la vista.",
+	"howIWork.spec.title": "Spec",
+	"howIWork.spec.body": "Antes de escribir código, defino qué se quiere lograr, qué queda fuera y cómo se sabe que está terminado.",
+	"howIWork.plan.title": "Plan",
+	"howIWork.plan.body": "La spec se divide en tareas pequeñas. Cada una cabe en un PR y se puede verificar por separado.",
+	"howIWork.branches.title": "Una rama por tarea",
+	"howIWork.branches.body": "Cada tarea vive en su propia rama. Nada llega a producción sin pasar por un pull request.",
+	"howIWork.agents.title": "Agentes de IA",
+	"howIWork.agents.body":
+		"Claude Code y Codex implementan la tarea con el contexto de la spec, la prueban en el navegador y abren el PR.",
+	"howIWork.review.title": "Revisión",
+	"howIWork.review.body": "Reviso cada diff, con ayuda del agente, antes de fusionar. El código es mi responsabilidad aunque lo escriba un agente.",
+	"howIWork.ci.title": "CI",
+	"howIWork.ci.body": "Auditoría de dependencias, tipos y build en cada PR. Si está en rojo, no se fusiona.",
+	"howIWork.repoLink": "Ver el repositorio de este sitio",
+
 	"a11y.skipToContent": "Saltar al contenido",
 
 	"nav.label": "Principal",
