@@ -41,6 +41,14 @@ export const en: Record<UiKey, string> = {
 	"wip.body": "This site is being rebuilt. For now, the full content is in Spanish.",
 	"wip.otherVersion": "See the Spanish version",
 
+	"cases.title": "Case studies · Cristopher Scott",
+	"cases.description":
+		"Real projects by Cristopher Scott: the problem, the solution, the result and the role AI played in each one.",
+	"cases.heading": "Case studies",
+	"cases.intro": "Real projects told end to end: the problem, the solution, the result and the role AI played.",
+	"cases.read": "Read the case study",
+	"cases.otherVersion": "Leer en español",
+
 	"case.projectFor": "Project for",
 	"case.ownProject": "Personal project",
 	"case.role": "Role",
