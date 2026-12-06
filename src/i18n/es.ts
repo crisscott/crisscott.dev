@@ -73,6 +73,15 @@ export const es = {
 	"stack.ai.codex": "Segundo agente para implementar y revisar cambios, con las mismas instrucciones del repositorio.",
 	"stack.ai.mcp": "Servidores MCP que conectan a los agentes con el navegador, AWS y herramientas de diseño como Google Stitch.",
 
+	"experience.heading": "Experiencia",
+	"experience.cases": "Casos de este puesto",
+	"experience.education": "Formación",
+
+	"contact.heading": "Hablemos",
+	"contact.intro":
+		"¿Tienes un proyecto, una integración pendiente o una vacante? Escríbeme y te respondo en cuanto pueda.",
+	"contact.links": "Otras formas de contacto",
+
 	"a11y.skipToContent": "Saltar al contenido",
 
 	"nav.label": "Principal",

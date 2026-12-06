@@ -74,6 +74,15 @@ export const en: Record<UiKey, string> = {
 	"stack.ai.codex": "A second agent to implement and review changes, following the same repository instructions.",
 	"stack.ai.mcp": "MCP servers that connect the agents to the browser, AWS and design tools such as Google Stitch.",
 
+	"experience.heading": "Experience",
+	"experience.cases": "Case studies from this role",
+	"experience.education": "Education",
+
+	"contact.heading": "Let’s talk",
+	"contact.intro":
+		"Have a project, a pending integration or an open role? Write to me and I’ll get back to you as soon as I can.",
+	"contact.links": "Other ways to reach me",
+
 	"a11y.skipToContent": "Skip to content",
 
 	"nav.label": "Main",
