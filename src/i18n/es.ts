@@ -6,6 +6,14 @@ export const es = {
 
 	"lang.name": "Español",
 
+	"site.tagline": "Construyo software empresarial con IA como herramienta principal, y llevo la IA a tus sistemas.",
+	"og.alt": "Cristopher Scott: construyo software empresarial con IA como herramienta principal, y llevo la IA a tus sistemas.",
+
+	"notFound.title": "Página no encontrada · Cristopher Scott",
+	"notFound.heading": "Esta página no existe",
+	"notFound.body": "Puede que el enlace esté roto o que la página se haya movido.",
+	"notFound.home": "Ir al inicio",
+
 	"a11y.skipToContent": "Saltar al contenido",
 
 	"nav.label": "Principal",

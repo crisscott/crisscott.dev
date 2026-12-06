@@ -1,14 +1,19 @@
 ---
 import "@/styles/global.css";
-import { defaultLang, type Lang } from "@/i18n/utils";
+import Seo from "@/components/Seo.astro";
+import { getLang } from "@/i18n/utils";
 
 interface Props {
 	title: string;
 	description: string;
-	lang?: Lang;
+	/** Ruta de esta página en el otro idioma, si no se puede deducir de la URL. */
+	alternateHref?: string;
+	noindex?: boolean;
 }
 
-const { title, description, lang = defaultLang } = Astro.props;
+const { title, description, alternateHref, noindex } = Astro.props;
+// El idioma sale de la URL (`/en/...`), igual que en Navbar, Footer y Seo.
+const lang = getLang(Astro.url);
 ---
 
 <!doctype html>
@@ -16,10 +21,9 @@ const { title, description, lang = defaultLang } = Astro.props;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content={description} />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="color-scheme" content="dark light" />
-		<title>{title}</title>
+		<Seo title={title} description={description} alternateHref={alternateHref} noindex={noindex} />
 		<!--
 			Tema sin parpadeo: corre antes de pintar. Oscuro por defecto (direction.md);
 			solo cambia a claro si el usuario lo eligió antes y quedó guardado.
