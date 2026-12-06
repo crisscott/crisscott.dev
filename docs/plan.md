@@ -69,7 +69,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Archivos:** `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `src/components/ui/{Button,Card,Tag}.astro`, `src/lib/cn.ts`. · **Tamaño:** M
   - **Depende de:** T1, T3
 
-- [ ] **T5 · `feat/i18n-base`: rutas y diccionarios ES/EN**
+- [x] **T5 · `feat/i18n-base`: rutas y diccionarios ES/EN**
   - Configurar i18n en `astro.config.mjs`; crear `src/i18n/{es,en}.ts` y `utils.ts` (`t()`, `getLang()`, `localizePath()`) y la página `/en/` mínima.
   - Actualizar `AGENTS.md`: el contenido es bilingüe y ES y EN se cambian en el mismo PR.
   - **Acepta:** `/` y `/en/` generan HTML con `lang` correcto; si falta una clave en `en.ts`, `pnpm check` falla.

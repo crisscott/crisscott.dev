@@ -54,5 +54,5 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 
 - Componentes interactivos en `.tsx` (islas de React). Componentes estáticos en `.astro`.
 - Los datos del contenido (stack, experiencia, proyectos) viven en `src/data/` y no se escriben a mano dentro de los componentes.
-- Contenido en español. Tono profesional y directo.
+- Contenido bilingüe: español en `/` (idioma por omisión) e inglés en `/en/`, con el i18n routing de Astro. Los textos de interfaz viven en `src/i18n/{es,en}.ts` y se leen con `t(lang, "clave")` de `@/i18n/utils`; `en.ts` está tipado con las claves de `es.ts`, así que una clave faltante rompe `pnpm check`. **ES y EN se cambian en el mismo PR.** Tono profesional y directo.
 - Accesibilidad: íconos decorativos con `aria-hidden`, enlaces con texto o `aria-label`, contraste AA en tema claro y oscuro.
