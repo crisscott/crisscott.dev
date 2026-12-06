@@ -1,13 +1,14 @@
 ---
 import "@/styles/global.css";
+import { defaultLang, type Lang } from "@/i18n/utils";
 
 interface Props {
 	title: string;
 	description: string;
-	lang?: "es" | "en";
+	lang?: Lang;
 }
 
-const { title, description, lang = "es" } = Astro.props;
+const { title, description, lang = defaultLang } = Astro.props;
 ---
 
 <!doctype html>
