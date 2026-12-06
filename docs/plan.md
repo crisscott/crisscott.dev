@@ -141,7 +141,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Archivos:** `src/components/sections/{Hero,WhatIDo}.astro`, `src/pages/index.astro`, `src/pages/en/index.astro`, `src/i18n/{es,en}.ts`. · **Tamaño:** M
   - **Depende de:** Checkpoint A
 
-- [ ] **T14 · `feat/landing-how-i-work`: "Cómo trabajo con IA"**
+- [x] **T14 · `feat/landing-how-i-work`: "Cómo trabajo con IA"**
   - El flujo spec → plan → ramas → agentes → revisión → CI en 4 a 6 pasos, con enlace a este repo.
   - **Archivos:** `src/components/sections/HowIWork.astro`, `src/i18n/{es,en}.ts`, páginas index. · **Tamaño:** S
   - **Depende de:** T13

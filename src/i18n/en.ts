@@ -37,6 +37,24 @@ export const en: Record<UiKey, string> = {
 	"whatIDo.systems.body":
 		"Points of sale, ERPs, electronic invoicing (CFDI) and delivery platforms talking to each other, in real time.",
 
+	"howIWork.heading": "How I work with AI",
+	"howIWork.intro":
+		"This is how this very site is built. The repository is public: every spec, every task and every PR is in plain sight.",
+	"howIWork.spec.title": "Spec",
+	"howIWork.spec.body": "Before writing code, I define what we want to achieve, what is out of scope and how we know it is done.",
+	"howIWork.plan.title": "Plan",
+	"howIWork.plan.body": "The spec is split into small tasks. Each one fits in a PR and can be verified on its own.",
+	"howIWork.branches.title": "One branch per task",
+	"howIWork.branches.body": "Every task lives on its own branch. Nothing reaches production without a pull request.",
+	"howIWork.agents.title": "AI agents",
+	"howIWork.agents.body":
+		"Claude Code and Codex implement the task with the spec as context, test it in the browser and open the PR.",
+	"howIWork.review.title": "Review",
+	"howIWork.review.body": "I review every diff, with the agent’s help, before merging. The code is my responsibility even when an agent writes it.",
+	"howIWork.ci.title": "CI",
+	"howIWork.ci.body": "Dependency audit, type checks and build on every PR. If it’s red, it doesn’t get merged.",
+	"howIWork.repoLink": "See this site’s repository",
+
 	"a11y.skipToContent": "Skip to content",
 
 	"nav.label": "Main",
