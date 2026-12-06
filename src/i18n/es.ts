@@ -40,6 +40,14 @@ export const es = {
 	"wip.body": "Este sitio se está renovando. Pronto habrá más contenido.",
 	"wip.otherVersion": "Ver la versión en inglés",
 
+	"cases.title": "Casos de estudio · Cristopher Scott",
+	"cases.description":
+		"Proyectos reales de Cristopher Scott: el problema, la solución, el resultado y el papel que tuvo la IA en cada uno.",
+	"cases.heading": "Casos de estudio",
+	"cases.intro": "Proyectos reales contados de principio a fin: el problema, la solución, el resultado y el papel que tuvo la IA.",
+	"cases.read": "Leer el caso",
+	"cases.otherVersion": "Read in English",
+
 	"case.projectFor": "Proyecto para",
 	"case.ownProject": "Proyecto propio",
 	"case.role": "Rol",

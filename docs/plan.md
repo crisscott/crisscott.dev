@@ -106,7 +106,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Archivos:** `src/content.config.ts`, `src/content/cases/{es,en}/delivery-pos.mdx`, `src/pages/casos/[slug].astro`, `src/pages/en/case-studies/[slug].astro`, `src/layouts/ArticleLayout.astro`. · **Tamaño:** M
   - **Depende de:** Checkpoint A
 
-- [ ] **T9 · `feat/case-studies-index`: índice de casos y segundo caso**
+- [x] **T9 · `feat/case-studies-index`: índice de casos y segundo caso**
   - Páginas `/casos/` y `/en/case-studies/`, más el caso **migración ADF → Next.js** en ES y EN.
   - **Acepta:** el índice lista los casos del idioma activo, con su enlace a la versión en el otro idioma.
   - **Archivos:** `src/pages/casos/index.astro`, `src/pages/en/case-studies/index.astro`, `src/content/cases/{es,en}/adf-migration.mdx`. · **Tamaño:** M

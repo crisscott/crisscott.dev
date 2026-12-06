@@ -9,10 +9,10 @@ export interface NavItem {
 	requiresNotes?: boolean;
 }
 
-// Las anclas apuntan a las secciones de la landing nueva (T13–T16) con ids en inglés, iguales en ES y EN.
+// Las anclas apuntan a secciones de la landing nueva (T13–T16), con ids en inglés iguales en ES y EN.
 export const navItems: NavItem[] = [
 	{ label: "nav.howIWork", href: "/#how-i-work" },
-	{ label: "nav.cases", href: "/#case-studies" },
+	{ label: "nav.cases", href: "/casos/" },
 	{ label: "nav.notes", href: "/notas/", requiresNotes: true },
 	{ label: "nav.contact", href: "/#contact" },
 ];

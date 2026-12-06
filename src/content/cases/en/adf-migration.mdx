@@ -1,0 +1,41 @@
+---
+title: Migrating an Oracle ADF 11 system to Next.js and Node.js
+summary: Replacement of an internal system built on Oracle ADF 11 with a Next.js 14 frontend and a Node.js backend managed with PM2, keeping Oracle as the database.
+client: Grupo Telnet
+role: Programmer analyst
+period: 2023 – present
+stack: [Next.js 14, React, Node.js, PM2, Oracle]
+aiRole: tool
+featured: true
+order: 2
+lang: en
+translationKey: adf-migration
+---
+
+## Context
+
+An internal system used every day was built with **Oracle ADF 11**, an older-generation Oracle framework. The data and a good part of the business logic lived in an Oracle database that had to keep working unchanged.
+
+## Problem
+
+ADF 11 is an old technology: few developers know it, and every change to the system was slow and expensive. Building on top of it made the system harder and harder to maintain and evolve.
+
+## Solution
+
+I split the system into two parts with current technologies, keeping Oracle as the database:
+
+1. **Next.js 14 frontend** (React) for the interface.
+2. **Node.js backend** that handles all communication with Oracle and serves the data to the frontend.
+3. **PM2** to run and supervise the Node.js processes on the server, restarting any of them automatically if it fails.
+
+The database didn't change, so the migration replaced the application without touching the data the business already relied on.
+
+## Results
+
+- The system no longer depends on Oracle ADF 11.
+- The interface and the backend now run on a modern, widely known stack that is easier to maintain and extend.
+- The existing data in Oracle was kept, with no database migrations.
+
+## Role of AI
+
+AI was a **development tool**. I used it to read and understand the existing ADF code and its business rules, and to speed up rewriting that logic in Next.js and Node.js. I reviewed and tested each part before replacing the old one.
