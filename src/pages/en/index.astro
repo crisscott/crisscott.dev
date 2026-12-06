@@ -1,20 +1,12 @@
 ---
-// Portada mínima en inglés (T5). La landing completa en inglés llega con T13–T16.
+// English landing. New sections (T13–T16) are added here as they are built.
 import PageLayout from "@/layouts/PageLayout.astro";
-import Button from "@/components/ui/Button.astro";
-import { getLang, localizePath, t } from "@/i18n/utils";
-
-const lang = getLang(Astro.url);
+import Hero from "@/components/sections/Hero.astro";
+import WhatIDo from "@/components/sections/WhatIDo.astro";
+import { t } from "@/i18n/utils";
 ---
 
-<PageLayout title={t(lang, "home.title")} description={t(lang, "home.description")}>
-	<section class="container-page flex min-h-[calc(100dvh-10rem)] flex-col justify-center gap-6 py-24">
-		<h1 class="text-h2 md:text-display">{t(lang, "site.name")}</h1>
-		<p class="text-body-lg text-muted">{t(lang, "site.role")}</p>
-		<p class="max-w-2xl text-body-lg">{t(lang, "wip.body")}</p>
-		<div class="flex flex-wrap gap-4">
-			<Button href={localizePath("/", "es")} hreflang="es">{t(lang, "wip.otherVersion")}</Button>
-			<Button href="/cv.pdf" variant="secondary" hreflang="es">{t(lang, "cv.download")}</Button>
-		</div>
-	</section>
+<PageLayout title={t("en", "home.title")} description={t("en", "home.description")}>
+	<Hero lang="en" />
+	<WhatIDo lang="en" />
 </PageLayout>

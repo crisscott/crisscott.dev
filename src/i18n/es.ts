@@ -14,6 +14,28 @@ export const es = {
 	"notFound.body": "Puede que el enlace esté roto o que la página se haya movido.",
 	"notFound.home": "Ir al inicio",
 
+	"hero.greeting": "Hola, soy Cristopher Scott.",
+	"hero.titleBefore": "Construyo software empresarial con ",
+	"hero.titleEmphasis": "IA",
+	"hero.titleAfter": " como herramienta principal, y llevo la IA a tus sistemas.",
+	"hero.subtitle":
+		"+7 años desarrollando e integrando sistemas empresariales: puntos de venta, ERP, facturación electrónica y plataformas de delivery. Hoy trabajo con agentes de IA en todo el ciclo de desarrollo.",
+	"hero.ctaContact": "Hablemos de un proyecto",
+	"hero.contactSubject": "Proyecto desde crisscott.dev",
+	"constellation.label": "Un agente de IA al centro, conectado a un punto de venta, plataformas de delivery, un ERP y facturación CFDI.",
+	"constellation.agent": "Agente",
+
+	"whatIDo.heading": "Qué hago",
+	"whatIDo.fullstack.title": "Desarrollo fullstack acelerado con IA",
+	"whatIDo.fullstack.body":
+		"Aplicaciones web y backends completos, con agentes de IA en el diseño, el código, las pruebas y la revisión. Más rápido, sin perder control de lo que se entrega.",
+	"whatIDo.ai.title": "Integración de IA en tus sistemas",
+	"whatIDo.ai.body":
+		"LLMs, agentes y servidores MCP conectados a tus datos y procesos, con validaciones deterministas donde los errores cuestan.",
+	"whatIDo.systems.title": "Integración de sistemas empresariales",
+	"whatIDo.systems.body":
+		"Puntos de venta, ERP, facturación electrónica (CFDI) y plataformas de delivery hablando entre sí, en tiempo real.",
+
 	"a11y.skipToContent": "Saltar al contenido",
 
 	"nav.label": "Principal",
@@ -37,8 +59,6 @@ export const es = {
 	"home.description":
 		"Portafolio de Cristopher Scott, desarrollador fullstack que usa la IA como herramienta principal de desarrollo e integra IA en sistemas empresariales.",
 
-	"wip.body": "Este sitio se está renovando. Pronto habrá más contenido.",
-	"wip.otherVersion": "Ver la versión en inglés",
 
 	"cases.title": "Casos de estudio · Cristopher Scott",
 	"cases.description":
