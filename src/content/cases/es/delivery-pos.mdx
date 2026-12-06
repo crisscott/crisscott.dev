@@ -1,0 +1,46 @@
+---
+title: Pedidos de delivery en el punto de venta, en tiempo real
+summary: Integración de DiDi Food, Rappi y Uber Eats con el punto de venta mediante webhooks y un backend en Java EE. Los pedidos pasaron de tardar 90 segundos en llegar a 10.
+client: Grupo Telnet
+role: Analista programador
+period: 2023 – actualidad
+stack: [Java EE, Webhooks, REST API]
+aiRole: tool
+metrics:
+  - value: "−90 %"
+    label: Latencia de los pedidos (de 90 s a 10 s)
+  - value: "50+"
+    label: Pedidos por minuto procesados
+featured: true
+order: 1
+lang: es
+translationKey: delivery-pos
+---
+
+## Contexto
+
+Las ventas por DiDi Food, Rappi y Uber Eats tenían que terminar en el mismo lugar que las ventas de mostrador: el punto de venta (POS), donde se preparan y se cobran los pedidos. Cada plataforma tiene su propia API, su propio formato de pedido y sus propias reglas.
+
+## Problema
+
+Un pedido hecho en una plataforma tardaba hasta **90 segundos** en aparecer en el POS. Con volúmenes de más de 50 pedidos por minuto, ese retraso se acumulaba y cada plataforma nueva exigía repetir el trabajo de integración.
+
+## Solución
+
+Diseñé y construí un backend en Java EE que recibe los pedidos en el momento en que se crean, por **webhooks**, en lugar de esperar a consultarlos. La pieza central es una capa de adaptadores:
+
+1. La plataforma envía el pedido a un webhook.
+2. El adaptador de esa plataforma valida el pedido y lo traduce a un **modelo común**.
+3. El POS recibe siempre el mismo formato, sin importar de dónde vino el pedido.
+
+Así, el POS no conoce los detalles de ninguna plataforma, y agregar una nueva consiste en escribir su adaptador.
+
+## Resultado
+
+- Los pedidos llegan al POS en unos **10 segundos** en lugar de 90: una reducción del 90 % en la latencia.
+- El sistema procesa **más de 50 pedidos por minuto**.
+- Las tres plataformas comparten un solo flujo de entrada al POS.
+
+## Papel de la IA
+
+La IA fue una **herramienta de desarrollo**, no una funcionalidad del producto. La usé para estudiar y comparar la documentación de cada plataforma, acelerar el mapeo de sus formatos al modelo común y preparar pruebas con pedidos de ejemplo. Las decisiones de arquitectura y la revisión del código final fueron mías.

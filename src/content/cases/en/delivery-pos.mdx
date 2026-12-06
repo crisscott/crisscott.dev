@@ -1,0 +1,46 @@
+---
+title: Delivery orders in the point of sale, in real time
+summary: Integration of DiDi Food, Rappi and Uber Eats with the point of sale through webhooks and a Java EE backend. Orders went from taking 90 seconds to arrive to 10.
+client: Grupo Telnet
+role: Programmer analyst
+period: 2023 – present
+stack: [Java EE, Webhooks, REST API]
+aiRole: tool
+metrics:
+  - value: "−90%"
+    label: Order latency (from 90 s to 10 s)
+  - value: "50+"
+    label: Orders processed per minute
+featured: true
+order: 1
+lang: en
+translationKey: delivery-pos
+---
+
+## Context
+
+Sales from DiDi Food, Rappi and Uber Eats had to end up in the same place as counter sales: the point of sale (POS), where orders are prepared and charged. Each platform has its own API, its own order format and its own rules.
+
+## Problem
+
+An order placed on a platform took up to **90 seconds** to show up in the POS. With volumes above 50 orders per minute, that delay piled up, and every new platform meant repeating the integration work.
+
+## Solution
+
+I designed and built a Java EE backend that receives orders the moment they are created, through **webhooks**, instead of waiting to fetch them. The core piece is an adapter layer:
+
+1. The platform sends the order to a webhook.
+2. That platform's adapter validates the order and translates it into a **common model**.
+3. The POS always receives the same format, no matter where the order came from.
+
+The POS knows nothing about any specific platform, and adding a new one means writing its adapter.
+
+## Results
+
+- Orders reach the POS in about **10 seconds** instead of 90: a 90% reduction in latency.
+- The system processes **more than 50 orders per minute**.
+- All three platforms share a single entry flow into the POS.
+
+## Role of AI
+
+AI was a **development tool**, not a product feature. I used it to study and compare each platform's documentation, speed up the mapping of their formats to the common model, and prepare tests with sample orders. The architecture decisions and the review of the final code were mine.

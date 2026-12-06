@@ -99,7 +99,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
 
 ### Fase 2: Contenido (`case-studies` y `blog`, en paralelo)
 
-- [ ] **T8 · `feat/case-studies-schema`: colección y página de un caso**
+- [x] **T8 · `feat/case-studies-schema`: colección y página de un caso**
   - Esquema `cases` en `src/content.config.ts` (spec §4.3), `@astrojs/mdx` y página de detalle ES/EN (`/casos/[slug]/` y `/en/case-studies/[slug]/`), con el caso **delivery-POS** en ambos idiomas siguiendo las reglas de confidencialidad.
   - **Acepta:** el caso se ve completo en ES y EN; un caso con un campo faltante rompe `pnpm check`.
   - **Verifica:** `pnpm check && pnpm build`; revisión visual.

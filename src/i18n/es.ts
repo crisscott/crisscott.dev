@@ -40,6 +40,19 @@ export const es = {
 	"wip.body": "Este sitio se está renovando. Pronto habrá más contenido.",
 	"wip.otherVersion": "Ver la versión en inglés",
 
+	"case.projectFor": "Proyecto para",
+	"case.ownProject": "Proyecto propio",
+	"case.role": "Rol",
+	"case.period": "Periodo",
+	"case.results": "Resultados",
+	"case.stack": "Stack",
+	"case.links": "Enlaces",
+	"case.aiRole": "Papel de la IA",
+	"case.aiRole.tool": "IA como herramienta de desarrollo",
+	"case.aiRole.feature": "IA como funcionalidad del producto",
+	"case.aiRole.none": "Sin IA",
+	"case.titleSuffix": "Caso de estudio · Cristopher Scott",
+
 	"cv.download": "Descargar CV",
 } as const satisfies Record<string, string>;
 

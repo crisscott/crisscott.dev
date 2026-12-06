@@ -41,6 +41,19 @@ export const en: Record<UiKey, string> = {
 	"wip.body": "This site is being rebuilt. For now, the full content is in Spanish.",
 	"wip.otherVersion": "See the Spanish version",
 
+	"case.projectFor": "Project for",
+	"case.ownProject": "Personal project",
+	"case.role": "Role",
+	"case.period": "Period",
+	"case.results": "Results",
+	"case.stack": "Stack",
+	"case.links": "Links",
+	"case.aiRole": "Role of AI",
+	"case.aiRole.tool": "AI as a development tool",
+	"case.aiRole.feature": "AI as a product feature",
+	"case.aiRole.none": "No AI",
+	"case.titleSuffix": "Case study · Cristopher Scott",
+
 	// El CV solo existe en español (spec §4.1).
 	"cv.download": "Download CV (Spanish)",
 };

@@ -188,7 +188,7 @@ El proyecto no tiene tests y no se agregará un framework de pruebas. La verific
 
 ## 13. Preguntas abiertas
 
-1. **Métricas:** confirmar cuáles se pueden publicar (90 s → 10 s, 50+ pedidos/min, 2 h → 15 min).
+1. **Métricas:** falta confirmar 2 h → 15 min (facturación, T10). Las de delivery-POS ya están decididas (§14, #8).
 
 ## 14. Decisiones registradas
 
@@ -201,3 +201,5 @@ El proyecto no tiene tests y no se agregará un framework de pruebas. La verific
 | 5 | CV | Solo ES por ahora; Cristopher lo actualizará. EN muestra "CV (Spanish)" |
 | 6 | Dirección visual | Se proponen 2 direcciones como primera tarea de `foundation` |
 | 7 | Años | "+7 años" |
+| 8 | Métricas de delivery-POS | Se publican "−90 % de latencia (90 s → 10 s)" y "50+ pedidos/min", que ya eran públicas |
+| 9 | Empleador en los casos | Nombre real ("Proyecto para Grupo Telnet"); las plataformas de delivery (DiDi, Rappi, Uber Eats) se nombran |
