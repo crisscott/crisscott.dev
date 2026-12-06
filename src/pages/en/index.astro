@@ -1,14 +1,14 @@
 ---
 // Portada mínima en inglés (T5). La landing completa en inglés llega con T13–T16.
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
 import Button from "@/components/ui/Button.astro";
 import { getLang, localizePath, t } from "@/i18n/utils";
 
 const lang = getLang(Astro.url);
 ---
 
-<BaseLayout lang={lang} title={t(lang, "home.title")} description={t(lang, "home.description")}>
-	<main class="container-page flex min-h-dvh flex-col justify-center gap-6 py-24">
+<PageLayout title={t(lang, "home.title")} description={t(lang, "home.description")}>
+	<section class="container-page flex min-h-[calc(100dvh-10rem)] flex-col justify-center gap-6 py-24">
 		<h1 class="text-h2 md:text-display">{t(lang, "site.name")}</h1>
 		<p class="text-body-lg text-muted">{t(lang, "site.role")}</p>
 		<p class="max-w-2xl text-body-lg">{t(lang, "wip.body")}</p>
@@ -16,5 +16,5 @@ const lang = getLang(Astro.url);
 			<Button href={localizePath("/", "es")} hreflang="es">{t(lang, "wip.otherVersion")}</Button>
 			<Button href="/cv.pdf" variant="secondary" hreflang="es">{t(lang, "cv.download")}</Button>
 		</div>
-	</main>
-</BaseLayout>
+	</section>
+</PageLayout>

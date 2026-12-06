@@ -6,7 +6,25 @@ export const en: Record<UiKey, string> = {
 	"site.role": "Full-stack developer",
 
 	"lang.name": "English",
-	"lang.switch": "Change language",
+
+	"a11y.skipToContent": "Skip to content",
+
+	"nav.label": "Main",
+	"nav.home": "Home",
+	"nav.howIWork": "How I work",
+	"nav.cases": "Case studies",
+	"nav.notes": "Notes",
+	"nav.contact": "Contact",
+	"nav.openMenu": "Open menu",
+	"nav.closeMenu": "Close menu",
+
+	"theme.dark": "Dark theme",
+
+	"lang.switchTo": "Ver en español",
+
+	"footer.rights": "Cristopher Scott",
+	"footer.source": "Site source on GitHub",
+	"footer.social": "Social and contact",
 
 	"home.title": "Cristopher Scott · Full-stack developer",
 	"home.description":

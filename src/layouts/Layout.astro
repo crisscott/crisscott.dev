@@ -1,8 +1,6 @@
 ---
-// Layout de la landing anterior, ya montado sobre BaseLayout. Se elimina en T16.
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import Navbar from "@/components/layout/Navbar.astro";
-import Footer from "@/components/layout/Footer.astro";
+// Layout de la landing anterior, ya montado sobre PageLayout. Se elimina en T16.
+import PageLayout from "@/layouts/PageLayout.astro";
 
 interface Props {
 	title: string;
@@ -15,12 +13,8 @@ const {
 } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
-	<div class="flex min-h-dvh flex-col pt-[73px]">
-		<Navbar />
-		<main class="container mx-auto flex-1 px-4 py-8">
-			<slot />
-		</main>
-		<Footer />
+<PageLayout title={title} description={description}>
+	<div class="container mx-auto px-4 py-8">
+		<slot />
 	</div>
-</BaseLayout>
+</PageLayout>

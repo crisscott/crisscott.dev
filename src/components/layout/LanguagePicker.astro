@@ -1,0 +1,24 @@
+---
+// Lleva a la misma página en el otro idioma (spec §4.1). Una página cuyo slug cambie
+// entre idiomas puede pasar `href` con su ruta alterna.
+import { getLang, t, translatePath, type Lang } from "@/i18n/utils";
+
+interface Props {
+	href?: string;
+}
+
+const lang = getLang(Astro.url);
+const target: Lang = lang === "es" ? "en" : "es";
+const href = Astro.props.href ?? translatePath(Astro.url, target);
+---
+
+<a
+	href={href}
+	hreflang={target}
+	lang={target}
+	aria-label={t(lang, "lang.switchTo")}
+	title={t(lang, "lang.switchTo")}
+	class="inline-flex h-10 items-center rounded-md px-3 text-sm font-semibold uppercase text-muted transition-colors hover:bg-surface-2 hover:text-text"
+>
+	{target}
+</a>
