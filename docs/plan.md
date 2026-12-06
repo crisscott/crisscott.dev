@@ -152,7 +152,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Archivos:** `src/components/sections/{FeaturedCases,Stack}.astro`, `src/data/{techStack,aiStack}.ts`, `src/assets/icons/*`. · **Tamaño:** M
   - **Depende de:** T13, T9
 
-- [ ] **T16 · `feat/landing-experience-contact`: experiencia, contacto y limpieza**
+- [x] **T16 · `feat/landing-experience-contact`: experiencia, contacto y limpieza**
   - Línea de experiencia desde `src/data/experience.ts` y contacto sin teléfono. Se borran los componentes viejos (`TerminalHero`, `Welcome`, `AboutSection`, `ProjectsSection`, `RevealOnScroll`, `Layout.astro`), los SVG sin uso de `public/` y `framer-motion` si ya nada lo usa.
   - **Acepta:** no queda código de la landing anterior; el número de teléfono no aparece en ningún archivo.
   - **Verifica:** `pnpm check && pnpm build`; `grep` del teléfono sin resultados.
