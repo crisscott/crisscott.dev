@@ -1,0 +1,25 @@
+---
+title: Cómo construyo este sitio con specs y agentes de IA
+description: El flujo que sigo en este portafolio, de la spec al PR, con agentes de IA en cada paso y CI como red de seguridad.
+pubDate: 2026-12-05
+tags: [IA, Flujo de trabajo, Astro]
+lang: es
+translationKey: how-i-build-this-site
+draft: true
+---
+
+> Borrador de ejemplo (T11). Cristopher lo reescribe o lo reemplaza en T12 antes de publicarlo.
+
+Este sitio se construye con **desarrollo guiado por specs**: cada cambio grande empieza como un documento que dice qué se quiere lograr, qué queda fuera y cómo se sabe que está terminado.
+
+## El flujo
+
+1. **Spec**: objetivo, alcance y criterios de aceptación en `docs/specs/`.
+2. **Plan**: la spec se divide en tareas pequeñas, cada una cabe en un PR.
+3. **Rama por tarea**: sale de la rama de integración y vuelve a ella por PR.
+4. **Agentes de IA**: implementan la tarea, la verifican en el navegador y abren el PR.
+5. **Revisión y CI**: auditoría de dependencias, tipos y build antes de fusionar.
+
+## Por qué funciona
+
+La spec le da al agente el contexto que necesita, y las tareas pequeñas hacen que cada cambio sea fácil de revisar.

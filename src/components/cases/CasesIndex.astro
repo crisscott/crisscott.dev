@@ -1,0 +1,27 @@
+---
+// Índice de casos de un idioma (spec §4.3). Cada tarjeta enlaza al caso y, si existe, a su versión en el otro idioma.
+import CaseCard from "@/components/cases/CaseCard.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { t, type Lang } from "@/i18n/utils";
+import { getCases } from "@/lib/cases";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const entries = await getCases(lang);
+---
+
+<PageLayout title={t(lang, "cases.title")} description={t(lang, "cases.description")}>
+	<section class="container-page py-16 md:py-24" aria-labelledby="cases-heading">
+		<header class="flex max-w-3xl flex-col gap-5 pb-12">
+			<h1 id="cases-heading" class="text-h2 md:text-display">{t(lang, "cases.heading")}</h1>
+			<p class="text-body-lg text-muted">{t(lang, "cases.intro")}</p>
+		</header>
+
+		<ul class="grid gap-6 md:grid-cols-2">
+			{entries.map((entry) => <CaseCard entry={entry} showTranslation />)}
+		</ul>
+	</section>
+</PageLayout>

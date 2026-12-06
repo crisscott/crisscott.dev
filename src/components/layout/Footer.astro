@@ -1,9 +1,43 @@
 ---
+import { Mail } from "lucide-react";
+import { Github, Linkedin } from "@/components/ui/BrandIcons";
+import { site } from "@/data/site";
+import { getLang, t } from "@/i18n/utils";
+
+const lang = getLang(Astro.url);
 const year = new Date().getFullYear();
+
+const social = [
+	{ href: site.github, label: "GitHub", Icon: Github },
+	{ href: site.linkedin, label: "LinkedIn", Icon: Linkedin },
+	{ href: `mailto:${site.email}`, label: site.email, Icon: Mail },
+];
 ---
 
-<footer
-	class="w-full border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 py-6 text-center text-sm text-zinc-500 dark:text-zinc-400"
->
-	<p>&copy; {year} Cristopher Scott. Todos los derechos reservados. v1.0.0</p>
+<footer class="border-t border-border">
+	<div
+		class="container-page flex flex-col gap-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between"
+	>
+		<p>&copy; {year} {t(lang, "footer.rights")}</p>
+
+		<a href={site.repo} class="transition-colors hover:text-text">{t(lang, "footer.source")}</a>
+
+		<ul aria-label={t(lang, "footer.social")} class="flex items-center gap-2">
+			{
+				social.map(({ href, label, Icon }) => (
+					<li>
+						<a
+							href={href}
+							aria-label={label}
+							title={label}
+							class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-surface-2 hover:text-text"
+							{...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+						>
+							<Icon size={18} aria-hidden="true" />
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
 </footer>

@@ -1,12 +1,226 @@
+/* Sistema de diseño "Nocturne Editorial". Fuente de verdad: docs/design/direction.md */
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
 
-@theme {
-	--font-sans: "Inter", sans-serif;
+/* El tema oscuro es el predeterminado; .light lo cambia. `dark:` se mantiene para el código anterior. */
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+/* Valores por tema. Los utilitarios de Tailwind leen estas variables vía @theme inline. */
+:root,
+.dark {
+	color-scheme: dark;
+	--nc-bg: #120b24;
+	--nc-surface: #1b1233;
+	--nc-surface-2: #241942;
+	--nc-text: #f8f7ff;
+	--nc-muted: #b8b0d0;
+	--nc-border: rgb(248 247 255 / 0.08);
+	--nc-border-strong: rgb(248 247 255 / 0.14);
+	--nc-accent-from: #ff2e93;
+	--nc-accent-to: #ff6b4a;
+	--nc-link: #ff7ab8;
+	--nc-signal: #d9ff00;
+	--nc-signal-outline: transparent;
+	--nc-on-accent: #120b24;
 }
 
-html,
-body {
-	height: 100%;
+.light {
+	color-scheme: light;
+	--nc-bg: #faf7ff;
+	--nc-surface: #ffffff;
+	--nc-surface-2: #f1ecfb;
+	--nc-text: #1a1033;
+	--nc-muted: #5b5275;
+	--nc-border: rgb(26 16 51 / 0.12);
+	--nc-border-strong: rgb(26 16 51 / 0.2);
+	--nc-accent-from: #d6146f;
+	--nc-accent-to: #c73e22;
+	--nc-link: #b3125a;
+	--nc-signal: #d9ff00;
+	--nc-signal-outline: #1a1033;
+	--nc-on-accent: #ffffff;
+}
+
+@theme inline {
+	--color-bg: var(--nc-bg);
+	--color-surface: var(--nc-surface);
+	--color-surface-2: var(--nc-surface-2);
+	--color-text: var(--nc-text);
+	--color-muted: var(--nc-muted);
+	--color-border: var(--nc-border);
+	--color-border-strong: var(--nc-border-strong);
+	--color-accent-from: var(--nc-accent-from);
+	--color-accent-to: var(--nc-accent-to);
+	--color-link: var(--nc-link);
+	--color-signal: var(--nc-signal);
+	--color-on-accent: var(--nc-on-accent);
+}
+
+@theme {
+	--font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+	/* Escala tipográfica (escritorio; los tamaños de móvil se aplican con max-md: en cada uso) */
+	--text-display: 3.5rem;
+	--text-display--line-height: 1.1;
+	--text-display--letter-spacing: -0.03em;
+	--text-display--font-weight: 700;
+	/* display en móvil (< 768 px): 36 px */
+	--text-display-sm: 2.25rem;
+	--text-display-sm--line-height: 1.1;
+	--text-display-sm--letter-spacing: -0.02em;
+	--text-display-sm--font-weight: 700;
+	--text-h2: 2.25rem;
+	--text-h2--line-height: 1.2;
+	--text-h2--letter-spacing: -0.02em;
+	--text-h2--font-weight: 700;
+	--text-h3: 1.5rem;
+	--text-h3--line-height: 1.33;
+	--text-h3--letter-spacing: -0.01em;
+	--text-h3--font-weight: 600;
+	--text-body-lg: 1.125rem;
+	--text-body-lg--line-height: 1.55;
+	--text-label: 0.75rem;
+	--text-label--line-height: 1.33;
+	--text-label--font-weight: 500;
+
+	/*
+	 * Espaciado: se usa la escala numérica de Tailwind (1 = 4 px), que coincide con direction.md:
+	 * xs 4 = 1 · sm 8 = 2 · md 16 = 4 · lg 24 = 6 · xl 40 = 10 · 2xl 64 = 16 · 3xl 96 = 24.
+	 * No definir --spacing-xs…3xl: en Tailwind 4 pisan max-w-md, max-w-2xl, etc.
+	 */
+
+	--radius-sm: 4px;
+	--radius-md: 12px;
+	--radius-lg: 16px;
+	--radius-xl: 20px;
+
+	--container-page: 80rem;
+}
+
+@layer base {
+	html {
+		background-color: var(--color-bg);
+		color: var(--color-text);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		/* La barra de navegación es sticky (h-16): las anclas no deben quedar debajo. */
+		scroll-padding-top: 5rem;
+		scroll-behavior: smooth;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-link);
+		outline-offset: 3px;
+	}
+
+	::selection {
+		background-color: color-mix(in oklab, var(--color-accent-from) 35%, transparent);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-delay: 0s !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+			scroll-behavior: auto !important;
+		}
+	}
+}
+
+@utility bg-accent-gradient {
+	background-image: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-to));
+}
+
+@utility text-accent-gradient {
+	background-image: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-to));
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+}
+
+@utility container-page {
 	width: 100%;
+	max-width: var(--container-page);
+	margin-inline: auto;
+	padding-inline: 1.5rem;
+	@media (width >= 48rem) {
+		padding-inline: 2.5rem;
+	}
+}
+
+/* Texto largo de casos y notas (MDX). Sin @tailwindcss/typography: solo lo que usa el contenido. */
+@layer components {
+	.prose-nc {
+		max-width: 42rem;
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		color: var(--color-text);
+	}
+	.prose-nc > * + * {
+		margin-top: 1.25em;
+	}
+	.prose-nc h2 {
+		margin-top: 2.5em;
+		font-size: var(--text-h3);
+		line-height: var(--text-h3--line-height);
+		letter-spacing: var(--text-h3--letter-spacing);
+		font-weight: 600;
+	}
+	.prose-nc h3 {
+		margin-top: 2em;
+		font-size: 1.25rem;
+		font-weight: 600;
+	}
+	.prose-nc h2 + *,
+	.prose-nc h3 + * {
+		margin-top: 0.75em;
+	}
+	.prose-nc a {
+		color: var(--color-link);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.prose-nc strong {
+		font-weight: 600;
+	}
+	.prose-nc ul,
+	.prose-nc ol {
+		padding-left: 1.25em;
+	}
+	.prose-nc ul {
+		list-style: disc;
+	}
+	.prose-nc ol {
+		list-style: decimal;
+	}
+	.prose-nc li + li {
+		margin-top: 0.5em;
+	}
+	.prose-nc li::marker {
+		color: var(--color-muted);
+	}
+	.prose-nc code {
+		font-size: 0.9em;
+		padding: 0.1em 0.35em;
+		border-radius: var(--radius-sm);
+		background: var(--color-surface-2);
+	}
+	.prose-nc blockquote {
+		border-left: 2px solid var(--color-border-strong);
+		padding-left: 1em;
+		color: var(--color-muted);
+	}
+}
+
+/* Constelación del hero: el trazo de las líneas se dibuja una vez al cargar (direction.md › Movimiento). */
+@keyframes constellation-draw {
+	to {
+		stroke-dashoffset: 0;
+	}
 }

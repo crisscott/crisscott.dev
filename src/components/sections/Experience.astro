@@ -1,0 +1,60 @@
+---
+// Experiencia (spec §4.2.6): línea de tiempo con los datos de src/data/experience.ts y la formación al final.
+import { education, jobs } from "@/data/experience";
+import { t, type Lang } from "@/i18n/utils";
+import { casePath, getCases } from "@/lib/cases";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const cases = await getCases(lang);
+const casesFor = (keys: string[]) =>
+	keys.flatMap((key) => cases.filter((entry) => entry.data.translationKey === key));
+---
+
+<section id="experience" aria-labelledby="experience-title" class="container-page py-16 md:py-24">
+	<h2 id="experience-title" class="pb-12 text-h2">{t(lang, "experience.heading")}</h2>
+
+	<ol class="relative flex max-w-3xl flex-col gap-12 border-l border-border-strong pl-8">
+		{
+			jobs.map((job) => {
+				const related = casesFor(job.cases);
+				return (
+					<li class="relative flex flex-col gap-3">
+						<span
+							aria-hidden="true"
+							class="absolute top-2 -left-[calc(2rem+5px)] size-2.5 rounded-full bg-accent-gradient"
+						/>
+						<p class="text-sm text-muted">
+							<time datetime={job.start}>{job.period[lang]}</time>
+						</p>
+						<h3 class="text-h3">
+							{job.role[lang]} <span class="font-normal text-muted">· {job.company}</span>
+						</h3>
+						<p class="text-muted">{job.summary[lang]}</p>
+						{related.length > 0 && (
+							<ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold" aria-label={t(lang, "experience.cases")}>
+								{related.map((entry) => (
+									<li>
+										<a href={casePath(entry)} class="text-link underline underline-offset-4">
+											{entry.data.title}
+										</a>
+									</li>
+								))}
+							</ul>
+						)}
+					</li>
+				);
+			})
+		}
+	</ol>
+
+	<div class="mt-16 flex max-w-3xl flex-col gap-2 rounded-lg border border-border bg-surface p-6">
+		<h3 class="text-sm font-medium text-muted">{t(lang, "experience.education")}</h3>
+		<p class="text-xl font-semibold">{education.degree[lang]}</p>
+		<p class="text-muted">{education.school} · {education.period}</p>
+		<p class="text-muted">{education.specialty[lang]}</p>
+	</div>
+</section>

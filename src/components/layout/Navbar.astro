@@ -1,38 +1,56 @@
 ---
-import { ThemeToggle } from "./ThemeToggle";
+import { navItems } from "@/data/navigation";
+import { getLang, localizePath, t } from "@/i18n/utils";
+import { getNotes } from "@/lib/notes";
+import LanguagePicker from "./LanguagePicker.astro";
 import { MobileMenu } from "./MobileMenu";
-import { NavLink } from "./NavLink";
+import { ThemeToggle } from "./ThemeToggle";
 
-const links = [
-	{ href: "#", label: "Inicio" },
-	{ href: "#tech-stack", label: "Stack" },
-	{ href: "#experience", label: "Experiencia" },
-	{ href: "#projects", label: "Proyectos" },
-	{ href: "#about", label: "Sobre mí" },
-	{ href: "#contact", label: "Contacto" },
-];
+interface Props {
+	/** Ruta alterna para el selector de idioma (ver LanguagePicker). */
+	alternateHref?: string | null;
+}
+
+const { alternateHref } = Astro.props;
+const lang = getLang(Astro.url);
+// "Notas" aparece solo si hay notas publicadas en este idioma (spec §4.4).
+const showNotes = (await getNotes(lang)).length > 0;
+
+const links = navItems
+	.filter((item) => showNotes || !item.requiresNotes)
+	.map((item) => ({ href: localizePath(item.href, lang), label: t(lang, item.label) }));
 ---
 
-<header
-	class="w-full px-6 py-4 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 shadow-sm fixed top-0 z-50"
->
-	<nav class="max-w-7xl mx-auto flex items-center justify-between">
-		<a href="/" class="text-xl font-bold text-zinc-900 dark:text-white"> Cristopher Scott </a>
+<header class="sticky top-0 z-50 border-b border-border bg-bg/85 backdrop-blur-md">
+	<div class="container-page relative flex h-16 items-center justify-between gap-6">
+		<a href={localizePath("/", lang)} class="text-lg font-semibold tracking-tight text-text">
+			{t(lang, "site.name")}
+		</a>
 
-		<!-- Desktop Nav -->
-		<ul class="hidden md:flex space-x-6 text-sm font-medium">
-			{
-				links.map((link) => (
-					<li>
-						<NavLink href={link.href} label={link.label} client:load />
-					</li>
-				))
-			}
-		</ul>
+		<nav aria-label={t(lang, "nav.label")} class="hidden md:block">
+			<ul class="flex items-center gap-8 text-sm font-medium">
+				{
+					links.map((link) => (
+						<li>
+							<a href={link.href} class="text-muted transition-colors hover:text-text">
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
 
-		<div class="flex items-center gap-4">
-			<ThemeToggle client:load />
-			<MobileMenu client:load />
+		<div class="flex items-center gap-1">
+			<LanguagePicker href={alternateHref} />
+			<ThemeToggle client:load label={t(lang, "theme.dark")} />
+			<MobileMenu
+				client:media="(max-width: 47.99rem)"
+				links={links}
+				navLabel={t(lang, "nav.label")}
+				openLabel={t(lang, "nav.openMenu")}
+				closeLabel={t(lang, "nav.closeMenu")}
+			/>
 		</div>
-	</nav>
+	</div>
 </header>

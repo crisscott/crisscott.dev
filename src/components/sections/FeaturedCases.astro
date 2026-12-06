@@ -1,0 +1,39 @@
+---
+// Casos destacados (spec §4.2.4): salen de la colección (`featured: true`) y enlazan al caso completo.
+import CaseCard from "@/components/cases/CaseCard.astro";
+import { localizePath, t, type Lang } from "@/i18n/utils";
+import { getFeaturedCases } from "@/lib/cases";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const featured = await getFeaturedCases(lang);
+---
+
+{
+	featured.length > 0 && (
+		<section id="case-studies" aria-labelledby="case-studies-title" class="container-page py-16 md:py-24">
+			<div class="flex flex-col gap-6 pb-12 md:flex-row md:items-end md:justify-between">
+				<div class="flex max-w-3xl flex-col gap-5">
+					<h2 id="case-studies-title" class="text-h2">
+						{t(lang, "featured.heading")}
+					</h2>
+					<p class="text-body-lg text-muted">{t(lang, "featured.intro")}</p>
+				</div>
+				<a
+					href={localizePath("/casos/", lang)}
+					class="shrink-0 font-semibold text-link underline underline-offset-4"
+				>
+					{t(lang, "featured.all")}
+				</a>
+			</div>
+			<ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				{featured.map((entry) => (
+					<CaseCard entry={entry} headingLevel={3} />
+				))}
+			</ul>
+		</section>
+	)
+}

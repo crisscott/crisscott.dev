@@ -8,7 +8,12 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 
 - Node 26 LTS (`.nvmrc`). Usar `nvm use` antes de cualquier comando.
 - Astro 7 (salida estática), islas de React 19, Tailwind CSS 4 vía `@tailwindcss/vite`.
-- Animaciones: `framer-motion`. Íconos: `lucide-react` v1, que ya no trae íconos de marcas; GitHub y LinkedIn están en `src/components/ui/BrandIcons.tsx`.
+- Animaciones: solo CSS, pocas y una sola vez (ver "Movimiento" en `docs/design/direction.md`); `prefers-reduced-motion` las desactiva desde `global.css`. No hay librería de animación.
+- Íconos: `lucide-react` v1, que ya no trae íconos de marcas; GitHub y LinkedIn están en `src/components/ui/BrandIcons.tsx`. Nada de íconos desde CDNs: las tecnologías del stack van como texto.
+- Sistema de diseño "Nocturne Editorial": la referencia es `docs/design/direction.md` y los tokens viven en `src/styles/global.css`. Usa los utilitarios de los tokens (`bg-surface`, `text-muted`, `text-display`, `rounded-lg`, `bg-accent-gradient`…), no colores sueltos de Tailwind. El tema oscuro es el predeterminado (`.dark`/`.light` en `<html>`, aplicado sin parpadeo por `BaseLayout`).
+- Espaciado: escala numérica de Tailwind (`p-6` = 24 px). **No** definir `--spacing-xs…3xl` en `@theme`: pisa `max-w-md`, `max-w-2xl`, etc. Une clases con `cn()` de `@/lib/cn`, que ya conoce los tokens propios.
+- Alias de imports: `@/` apunta a `src/` (por ejemplo `@/components/ui/Button.astro`).
+- Fuentes servidas desde el sitio con Fontsource: Space Grotesk (variable) e Instrument Serif (itálica, solo para énfasis).
 - Gestor de paquetes: **pnpm 12** (fijado en `packageManager` de `package.json`). No usar npm ni yarn para instalar; no debe existir `package-lock.json`.
 
 ## Seguridad de dependencias (pnpm-workspace.yaml)
@@ -21,15 +26,17 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 
 - `pnpm install`: instala dependencias (en CI: `--frozen-lockfile`).
 - `pnpm dev`: servidor local en http://localhost:4321
-- `pnpm build`: build de producción en `dist/`. Es la verificación mínima antes de cualquier commit.
+- `pnpm check`: `astro check` (tipos de TS y contenido). Debe pasar sin errores ni warnings.
+- `pnpm build`: build de producción en `dist/`. `pnpm check && pnpm build` es la verificación mínima antes de cualquier commit.
 - `pnpm preview`: sirve `dist/`
+- `node --test infra/cloudfront/`: pruebas de la CloudFront Function. Si cambias `infra/cloudfront/index-rewrite.js`, hay que volver a publicarla en AWS (no se despliega sola).
 - `pnpm audit --audit-level high`: el CI falla si hay vulnerabilidades altas.
 
 ## Despliegue: cuidado
 
 - **Cada push a `main` se publica en producción**: `.github/workflows/main.yml` construye, sincroniza con S3 e invalida CloudFront.
 - **Nunca hacer commit ni push directo a `main`.** Todo entra por Pull Request.
-- `.github/workflows/ci.yml` corre audit y build en cada PR. No se hace merge si está en rojo.
+- `.github/workflows/ci.yml` corre audit, check y build en cada PR. No se hace merge si está en rojo.
 
 ## Flujo de trabajo (desarrollo guiado por specs con IA)
 
@@ -48,5 +55,5 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 
 - Componentes interactivos en `.tsx` (islas de React). Componentes estáticos en `.astro`.
 - Los datos del contenido (stack, experiencia, proyectos) viven en `src/data/` y no se escriben a mano dentro de los componentes.
-- Contenido en español. Tono profesional y directo.
+- Contenido bilingüe: español en `/` (idioma por omisión) e inglés en `/en/`, con el i18n routing de Astro. Los textos de interfaz viven en `src/i18n/{es,en}.ts` y se leen con `t(lang, "clave")` de `@/i18n/utils`; `en.ts` está tipado con las claves de `es.ts`, así que una clave faltante rompe `pnpm check`. **ES y EN se cambian en el mismo PR.** Tono profesional y directo.
 - Accesibilidad: íconos decorativos con `aria-hidden`, enlaces con texto o `aria-label`, contraste AA en tema claro y oscuro.

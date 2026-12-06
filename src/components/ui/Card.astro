@@ -1,0 +1,28 @@
+---
+// Tarjeta: capa tonal `surface` con borde fantasma; el borde pasa a lima en hover si es interactiva.
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Tarjeta destacada: radio mayor (20 px). */
+	featured?: boolean;
+	/** Activa el borde lima en hover; úsalo solo si toda la tarjeta es un enlace. */
+	interactive?: boolean;
+	as?: "div" | "article" | "li";
+	class?: string;
+};
+
+const { featured = false, interactive = false, as: Tag = "div", class: className, ...rest } = Astro.props;
+---
+
+<Tag
+	class={cn(
+		"border border-border bg-surface p-6",
+		featured ? "rounded-xl" : "rounded-lg",
+		interactive && "transition-colors duration-200 hover:border-[color-mix(in_oklab,var(--color-signal)_35%,transparent)]",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</Tag>

@@ -1,0 +1,47 @@
+---
+import "@/styles/global.css";
+import Seo from "@/components/Seo.astro";
+import { getLang } from "@/i18n/utils";
+
+interface Props {
+	title: string;
+	description: string;
+	/** Ruta de esta página en el otro idioma si no se deduce de la URL; `null` si no tiene traducción. */
+	alternateHref?: string | null;
+	noindex?: boolean;
+}
+
+const { title, description, alternateHref, noindex } = Astro.props;
+// El idioma sale de la URL (`/en/...`), igual que en Navbar, Footer y Seo.
+const lang = getLang(Astro.url);
+---
+
+<!doctype html>
+<html lang={lang} class="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="color-scheme" content="dark light" />
+		<Seo title={title} description={description} alternateHref={alternateHref} noindex={noindex} />
+		<!--
+			Tema sin parpadeo: corre antes de pintar. Oscuro por defecto (direction.md);
+			solo cambia a claro si el usuario lo eligió antes y quedó guardado.
+		-->
+		<script is:inline>
+			(() => {
+				let theme = "dark";
+				try {
+					if (localStorage.getItem("theme") === "light") theme = "light";
+				} catch {}
+				const root = document.documentElement;
+				root.classList.toggle("dark", theme === "dark");
+				root.classList.toggle("light", theme === "light");
+			})();
+		</script>
+		<slot name="head" />
+	</head>
+	<body class="min-h-dvh bg-bg font-sans text-text antialiased">
+		<slot />
+	</body>
+</html>

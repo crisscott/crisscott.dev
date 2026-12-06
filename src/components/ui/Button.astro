@@ -1,0 +1,40 @@
+---
+// Botón o enlace con forma de botón (direction.md › Componentes de referencia).
+// Si recibe `href` se renderiza como <a>; si no, como <button>.
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+type Variant = "primary" | "secondary";
+
+type Props = (HTMLAttributes<"a"> | HTMLAttributes<"button">) & {
+	variant?: Variant;
+	href?: string;
+	class?: string;
+};
+
+const { variant = "primary", href, class: className, ...rest } = Astro.props;
+
+const variants: Record<Variant, string> = {
+	primary:
+		"bg-accent-gradient text-on-accent hover:shadow-[0_8px_24px_-4px_color-mix(in_oklab,var(--color-accent-from)_35%,transparent)]",
+	secondary: "bg-surface text-text border border-border-strong hover:bg-surface-2",
+};
+
+const classes = cn(
+	"inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-base font-semibold transition-[background-color,box-shadow] duration-200",
+	variants[variant],
+	className,
+);
+---
+
+{
+	href ? (
+		<a href={href} class={classes} {...(rest as HTMLAttributes<"a">)}>
+			<slot />
+		</a>
+	) : (
+		<button type="button" class={classes} {...(rest as HTMLAttributes<"button">)}>
+			<slot />
+		</button>
+	)
+}

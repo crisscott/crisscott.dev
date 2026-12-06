@@ -1,0 +1,32 @@
+---
+// Layout de textos largos (casos y notas): encabezado en el slot "header",
+// cuerpo MDX con estilos de lectura y un slot "aside" opcional al final.
+import PageLayout from "@/layouts/PageLayout.astro";
+
+interface Props {
+	title: string;
+	description: string;
+	alternateHref?: string | null;
+}
+
+const { title, description, alternateHref } = Astro.props;
+---
+
+<PageLayout title={title} description={description} alternateHref={alternateHref}>
+	<slot name="head" slot="head" />
+	<article class="container-page py-16 md:py-24">
+		<header class="flex flex-col gap-8 border-b border-border pb-12">
+			<slot name="header" />
+		</header>
+		<div class="prose-nc pt-12">
+			<slot />
+		</div>
+		{
+			Astro.slots.has("aside") && (
+				<footer class="mt-16 flex flex-col gap-10 border-t border-border pt-12">
+					<slot name="aside" />
+				</footer>
+			)
+		}
+	</article>
+</PageLayout>
