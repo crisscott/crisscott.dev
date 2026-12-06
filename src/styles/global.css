@@ -101,6 +101,9 @@
 		color: var(--color-text);
 		font-family: var(--font-sans);
 		-webkit-font-smoothing: antialiased;
+		/* La barra de navegación es sticky (h-16): las anclas no deben quedar debajo. */
+		scroll-padding-top: 5rem;
+		scroll-behavior: smooth;
 	}
 
 	:focus-visible {

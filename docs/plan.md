@@ -77,7 +77,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Archivos:** `astro.config.mjs`, `src/i18n/{es,en,utils}.ts`, `src/pages/en/index.astro`, `AGENTS.md`. · **Tamaño:** M
   - **Depende de:** T1
 
-- [ ] **T6 · `feat/navigation`: barra de navegación, selector de idioma y footer**
+- [x] **T6 · `feat/navigation`: barra de navegación, selector de idioma y footer**
   - Navbar, menú móvil, ThemeToggle, LanguagePicker (lleva a la página equivalente) y Footer rehechos con los tokens y las traducciones. La navegación oculta "Notas" si no hay ninguna publicada.
   - **Acepta:** desde cualquier página, el selector lleva a su par en el otro idioma; el menú móvil funciona con teclado.
   - **Verifica:** revisión en navegador ES/EN, 375 y 1280 px, solo con teclado.

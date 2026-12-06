@@ -5,7 +5,25 @@ export const es = {
 	"site.role": "Desarrollador fullstack",
 
 	"lang.name": "Español",
-	"lang.switch": "Cambiar idioma",
+
+	"a11y.skipToContent": "Saltar al contenido",
+
+	"nav.label": "Principal",
+	"nav.home": "Inicio",
+	"nav.howIWork": "Cómo trabajo",
+	"nav.cases": "Casos",
+	"nav.notes": "Notas",
+	"nav.contact": "Contacto",
+	"nav.openMenu": "Abrir menú",
+	"nav.closeMenu": "Cerrar menú",
+
+	"theme.dark": "Tema oscuro",
+
+	"lang.switchTo": "Read in English",
+
+	"footer.rights": "Cristopher Scott",
+	"footer.source": "Código del sitio en GitHub",
+	"footer.social": "Redes y contacto",
 
 	"home.title": "Cristopher Scott · Desarrollador fullstack",
 	"home.description":
