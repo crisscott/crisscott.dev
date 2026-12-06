@@ -147,3 +147,67 @@
 		padding-inline: 2.5rem;
 	}
 }
+
+/* Texto largo de casos y notas (MDX). Sin @tailwindcss/typography: solo lo que usa el contenido. */
+@layer components {
+	.prose-nc {
+		max-width: 42rem;
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		color: var(--color-text);
+	}
+	.prose-nc > * + * {
+		margin-top: 1.25em;
+	}
+	.prose-nc h2 {
+		margin-top: 2.5em;
+		font-size: var(--text-h3);
+		line-height: var(--text-h3--line-height);
+		letter-spacing: var(--text-h3--letter-spacing);
+		font-weight: 600;
+	}
+	.prose-nc h3 {
+		margin-top: 2em;
+		font-size: 1.25rem;
+		font-weight: 600;
+	}
+	.prose-nc h2 + *,
+	.prose-nc h3 + * {
+		margin-top: 0.75em;
+	}
+	.prose-nc a {
+		color: var(--color-link);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.prose-nc strong {
+		font-weight: 600;
+	}
+	.prose-nc ul,
+	.prose-nc ol {
+		padding-left: 1.25em;
+	}
+	.prose-nc ul {
+		list-style: disc;
+	}
+	.prose-nc ol {
+		list-style: decimal;
+	}
+	.prose-nc li + li {
+		margin-top: 0.5em;
+	}
+	.prose-nc li::marker {
+		color: var(--color-muted);
+	}
+	.prose-nc code {
+		font-size: 0.9em;
+		padding: 0.1em 0.35em;
+		border-radius: var(--radius-sm);
+		background: var(--color-surface-2);
+	}
+	.prose-nc blockquote {
+		border-left: 2px solid var(--color-border-strong);
+		padding-left: 1em;
+		color: var(--color-muted);
+	}
+}

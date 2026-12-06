@@ -1,0 +1,13 @@
+---
+import CasePage from "@/components/cases/CasePage.astro";
+import { caseSlug, getCases } from "@/lib/cases";
+
+export async function getStaticPaths() {
+	const entries = await getCases("en");
+	return entries.map((entry) => ({ params: { slug: caseSlug(entry) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<CasePage entry={entry} />
