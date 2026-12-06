@@ -160,14 +160,15 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Depende de:** T15
 
 #### ✅ Checkpoint C: landing completa
-- [ ] `/` y `/en/` tienen todas las secciones de la spec §4.2.
-- [ ] Recorrido completo en ES y EN, ambos temas, 375 y 1280 px.
+- [x] `/` y `/en/` tienen todas las secciones de la spec §4.2.
+- [x] Recorrido completo en ES y EN, ambos temas, 375 y 1280 px.
 
 ### Fase 4: Pulido y lanzamiento
 
-- [ ] **T17 · `fix/a11y-perf`: accesibilidad, rendimiento y Lighthouse**
+- [x] **T17 · `fix/a11y-perf`: accesibilidad, rendimiento y Lighthouse**
   - Recorrido con teclado, contraste AA, `prefers-reduced-motion` y Lighthouse móvil en `/`, `/en/`, un caso y una nota, corrigiendo hasta cumplir la spec §11.
   - **Acepta:** Performance ≥ 95, Accessibility 100, Best Practices ≥ 95, SEO 100; LCP < 2.5 s; CLS < 0.1.
+  - **Resultado (2026-12-05):** Lighthouse 13.6.0 móvil sobre `pnpm preview` da 100/100/100/100 en `/`, `/en/`, `/casos/delivery-pos/`, `/en/case-studies/` y una nota publicada a modo de prueba (LCP ≤ 1.8 s, CLS ≤ 0.021). El recorrido con teclado sigue un orden lógico y todos los elementos muestran el foco. Correcciones: el botón de email ya no se sale de la tarjeta a 375 px, y con movimiento reducido la constelación aparece sin retraso.
   - **Tamaño:** S–M (depende de lo que salga)
 
 - [ ] **T18 · Lanzamiento: PR `redesign/ai-first` → `main`**

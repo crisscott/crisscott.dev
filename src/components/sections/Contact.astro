@@ -12,6 +12,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t(lang, "hero.contactSubject"))}`;
+const [emailUser, emailDomain] = site.email.split("@");
 const links = [
 	{ href: site.linkedin, label: "LinkedIn", Icon: Linkedin },
 	{ href: site.github, label: "GitHub", Icon: Github },
@@ -26,9 +27,10 @@ const links = [
 		</div>
 
 		<div class="flex flex-wrap items-center gap-3">
-			<Button href={mailto}>
-				<Mail size={18} aria-hidden="true" />
-				{site.email}
+			<Button href={mailto} class="max-w-full">
+				<Mail size={18} aria-hidden="true" className="shrink-0" />
+				{/* En pantallas angostas el correo no cabe en una línea: que se parta después de la @. */}
+				<span class="min-w-0">{emailUser}@<wbr />{emailDomain}</span>
 			</Button>
 			<Button href="/cv.pdf" variant="secondary" hreflang="es">
 				<Download size={18} aria-hidden="true" />
