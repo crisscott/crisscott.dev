@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Constelación mínima de direction.md: nodo agente (gradiente) unido a tres sistemas, uno en lima. -->
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF2E93"/>
+      <stop offset="1" stop-color="#FF6B4A"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#120B24"/>
+  <g stroke="#B8B0D0" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M16 17 L8 9"/>
+    <path d="M16 17 L24.5 10"/>
+    <path d="M16 17 L16 26"/>
+  </g>
+  <circle cx="8" cy="9" r="2.6" fill="#F8F7FF"/>
+  <circle cx="24.5" cy="10" r="2.6" fill="#D9FF00"/>
+  <circle cx="16" cy="26" r="2.6" fill="#F8F7FF"/>
+  <circle cx="16" cy="17" r="5" fill="url(#a)"/>
+</svg>

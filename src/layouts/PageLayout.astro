@@ -10,13 +10,14 @@ interface Props {
 	description: string;
 	/** Ruta de esta página en el otro idioma, si no se puede deducir de la URL. */
 	alternateHref?: string;
+	noindex?: boolean;
 }
 
-const { title, description, alternateHref } = Astro.props;
+const { title, description, alternateHref, noindex } = Astro.props;
 const lang = getLang(Astro.url);
 ---
 
-<BaseLayout lang={lang} title={title} description={description}>
+<BaseLayout title={title} description={description} alternateHref={alternateHref} noindex={noindex}>
 	<slot name="head" slot="head" />
 	<a
 		href="#main"

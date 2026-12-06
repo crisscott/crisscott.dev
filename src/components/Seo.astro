@@ -1,0 +1,73 @@
+---
+// <head> de SEO (spec §4.1): title, description, canonical, hreflang cruzado, Open Graph y Twitter.
+import { defaultLang, getLang, languages, t, translatePath, type Lang } from "@/i18n/utils";
+
+interface Props {
+	title: string;
+	description: string;
+	/** Ruta de esta página en el otro idioma, si no se puede deducir de la URL. */
+	alternateHref?: string;
+	/** Imagen para compartir (ruta pública); por omisión, la del idioma. */
+	image?: string;
+	imageAlt?: string;
+	/** Para páginas que no deben indexarse (404). Omite canonical y hreflang. */
+	noindex?: boolean;
+}
+
+const { title, description, alternateHref, image, imageAlt, noindex = false } = Astro.props;
+
+const lang = getLang(Astro.url);
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const ogLocale: Record<Lang, string> = { es: "es_MX", en: "en_US" };
+const otherLangs = (Object.keys(languages) as Lang[]).filter((code) => code !== lang);
+const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
+	lang: code,
+	href: new URL(
+		code === lang ? Astro.url.pathname : (alternateHref ?? translatePath(Astro.url, code)),
+		site,
+	).href,
+}));
+const xDefault = alternates.find((alt) => alt.lang === defaultLang)?.href;
+
+const imageUrl = new URL(image ?? `/og-${lang}.png`, site).href;
+const alt = imageAlt ?? t(lang, "og.alt");
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+{
+	!noindex && (
+		<>
+			<link rel="canonical" href={canonical} />
+			{alternates.map((alt) => (
+				<link rel="alternate" hreflang={alt.lang} href={alt.href} />
+			))}
+			<link rel="alternate" hreflang="x-default" href={xDefault} />
+		</>
+	)
+}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={t(lang, "site.name")} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{!noindex && <meta property="og:url" content={canonical} />}
+<meta property="og:locale" content={ogLocale[lang]} />
+{otherLangs.map((code) => <meta property="og:locale:alternate" content={ogLocale[code]} />)}
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={alt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={alt} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="sitemap" href="/sitemap-index.xml" />

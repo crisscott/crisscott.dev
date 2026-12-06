@@ -84,7 +84,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Archivos:** `src/components/layout/{Navbar,MobileMenu,LanguagePicker,ThemeToggle,Footer}.*`. · **Tamaño:** M
   - **Depende de:** T4, T5
 
-- [ ] **T7 · `feat/seo-base`: SEO, favicon y sitemap**
+- [x] **T7 · `feat/seo-base`: SEO, favicon y sitemap**
   - Componente `Seo.astro` (title, description, canonical, `hreflang` en ambos sentidos, Open Graph y Twitter), favicon SVG más `apple-touch-icon`, `robots.txt`, `@astrojs/sitemap`, imagen OG por idioma y `404.astro`.
   - **Acepta:** el `<head>` de `/` y `/en/` tiene hreflang cruzado y canonical; existe `sitemap-index.xml`; la consola ya no muestra el 404 del favicon.
   - **Verifica:** `pnpm build` e inspección de `dist/`; validación del HTML del `<head>`.

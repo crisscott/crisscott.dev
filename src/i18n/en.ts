@@ -7,6 +7,14 @@ export const en: Record<UiKey, string> = {
 
 	"lang.name": "English",
 
+	"site.tagline": "I build enterprise software with AI as my main tool, and bring AI into your systems.",
+	"og.alt": "Cristopher Scott: I build enterprise software with AI as my main tool, and bring AI into your systems.",
+
+	"notFound.title": "Page not found · Cristopher Scott",
+	"notFound.heading": "This page doesn’t exist",
+	"notFound.body": "The link may be broken, or the page may have moved.",
+	"notFound.home": "Go to the home page",
+
 	"a11y.skipToContent": "Skip to content",
 
 	"nav.label": "Main",
