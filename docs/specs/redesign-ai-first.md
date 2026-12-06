@@ -1,6 +1,6 @@
 # Spec: Rediseño AI-first de crisscott.dev
 
-> Estado: **en revisión. Preguntas resueltas salvo métricas publicables (ver §13)**. Rama de integración: `redesign/ai-first`.
+> Estado: **aprobada. Sin preguntas abiertas (ver §13)**. Rama de integración: `redesign/ai-first`.
 
 ## 1. Objetivo
 
@@ -188,7 +188,7 @@ El proyecto no tiene tests y no se agregará un framework de pruebas. La verific
 
 ## 13. Preguntas abiertas
 
-1. **Métricas:** falta confirmar 2 h → 15 min (facturación, T10). Las de delivery-POS ya están decididas (§14, #8).
+Ninguna por ahora. Las métricas quedaron decididas (§14, #8 y #10).
 
 ## 14. Decisiones registradas
 
@@ -203,3 +203,4 @@ El proyecto no tiene tests y no se agregará un framework de pruebas. La verific
 | 7 | Años | "+7 años" |
 | 8 | Métricas de delivery-POS | Se publican "−90 % de latencia (90 s → 10 s)" y "50+ pedidos/min", que ya eran públicas |
 | 9 | Empleador en los casos | Nombre real ("Proyecto para Grupo Telnet"); las plataformas de delivery (DiDi, Rappi, Uber Eats) se nombran |
+| 10 | Casos de Criteria (2019–2022) | Se publica "2 h → 15 min" de facturación; nombre real de la empresa; IA: ninguno en CRM y facturación |
