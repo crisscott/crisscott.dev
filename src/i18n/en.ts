@@ -15,6 +15,28 @@ export const en: Record<UiKey, string> = {
 	"notFound.body": "The link may be broken, or the page may have moved.",
 	"notFound.home": "Go to the home page",
 
+	"hero.greeting": "Hi, I’m Cristopher Scott.",
+	"hero.titleBefore": "I build enterprise software with ",
+	"hero.titleEmphasis": "AI",
+	"hero.titleAfter": " as my main tool, and bring AI into your systems.",
+	"hero.subtitle":
+		"7+ years building and integrating enterprise systems: points of sale, ERPs, electronic invoicing and delivery platforms. Today I work with AI agents across the whole development cycle.",
+	"hero.ctaContact": "Let’s talk about a project",
+	"hero.contactSubject": "Project from crisscott.dev",
+	"constellation.label": "An AI agent at the center, connected to a point of sale, delivery platforms, an ERP and CFDI invoicing.",
+	"constellation.agent": "Agent",
+
+	"whatIDo.heading": "What I do",
+	"whatIDo.fullstack.title": "AI-accelerated full-stack development",
+	"whatIDo.fullstack.body":
+		"Complete web apps and backends, with AI agents in the design, the code, the tests and the review. Faster, without losing control of what ships.",
+	"whatIDo.ai.title": "AI integration into your systems",
+	"whatIDo.ai.body":
+		"LLMs, agents and MCP servers connected to your data and processes, with deterministic checks where mistakes are costly.",
+	"whatIDo.systems.title": "Enterprise systems integration",
+	"whatIDo.systems.body":
+		"Points of sale, ERPs, electronic invoicing (CFDI) and delivery platforms talking to each other, in real time.",
+
 	"a11y.skipToContent": "Skip to content",
 
 	"nav.label": "Main",
@@ -38,8 +60,6 @@ export const en: Record<UiKey, string> = {
 	"home.description":
 		"Portfolio of Cristopher Scott, a full-stack developer who uses AI as the main development tool and integrates AI into enterprise systems.",
 
-	"wip.body": "This site is being rebuilt. For now, the full content is in Spanish.",
-	"wip.otherVersion": "See the Spanish version",
 
 	"cases.title": "Case studies · Cristopher Scott",
 	"cases.description":

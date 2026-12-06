@@ -1,0 +1,35 @@
+---
+// "Qué hago" (spec §4.2.2): tres tarjetas en fila en escritorio y apiladas en móvil.
+import { Bot, Code, Network } from "lucide-react";
+import Card from "@/components/ui/Card.astro";
+import { t, type Lang, type UiKey } from "@/i18n/utils";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const items: { icon: typeof Code; title: UiKey; body: UiKey }[] = [
+	{ icon: Code, title: "whatIDo.fullstack.title", body: "whatIDo.fullstack.body" },
+	{ icon: Bot, title: "whatIDo.ai.title", body: "whatIDo.ai.body" },
+	{ icon: Network, title: "whatIDo.systems.title", body: "whatIDo.systems.body" },
+];
+---
+
+<section id="what-i-do" aria-labelledby="what-i-do-title" class="container-page py-16 md:py-24">
+	<h2 id="what-i-do-title" class="pb-10 text-h2">{t(lang, "whatIDo.heading")}</h2>
+	<ul class="grid gap-6 md:grid-cols-3">
+		{
+			items.map(({ icon: Icon, title, body }) => (
+				<Card as="li" class="flex flex-col gap-4">
+					<span class="inline-flex size-10 items-center justify-center rounded-md bg-surface-2 text-link">
+						<Icon size={20} aria-hidden="true" />
+					</span>
+					<h3 class="text-h3">{t(lang, title)}</h3>
+					<p class="text-muted">{t(lang, body)}</p>
+				</Card>
+			))
+		}
+	</ul>
+</section>

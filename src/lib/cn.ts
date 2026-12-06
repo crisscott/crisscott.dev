@@ -10,7 +10,7 @@ const twMerge = extendTailwindMerge({
 				"bg", "surface", "surface-2", "text", "muted", "border", "border-strong",
 				"accent-from", "accent-to", "link", "signal", "on-accent",
 			],
-			text: ["display", "h2", "h3", "body-lg", "label"],
+			text: ["display", "display-sm", "h2", "h3", "body-lg", "label"],
 			radius: ["sm", "md", "lg", "xl"],
 		},
 	},

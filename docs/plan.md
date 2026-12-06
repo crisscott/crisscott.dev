@@ -135,7 +135,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
 
 ### Fase 3: Landing (`landing`)
 
-- [ ] **T13 · `feat/landing-hero`: hero y "Qué hago"**
+- [x] **T13 · `feat/landing-hero`: hero y "Qué hago"**
   - Hero con el mensaje central, "+7 años" y CTAs ("Hablemos de un proyecto" y CV), más 3 tarjetas de "Qué hago". Reemplaza el hero y la terminal actuales en `/` y `/en/`.
   - **Acepta:** se entiende la propuesta sin hacer scroll en 375 px; los CTAs funcionan; en EN el CV dice "(Spanish)".
   - **Archivos:** `src/components/sections/{Hero,WhatIDo}.astro`, `src/pages/index.astro`, `src/pages/en/index.astro`, `src/i18n/{es,en}.ts`. · **Tamaño:** M
