@@ -112,7 +112,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Archivos:** `src/pages/casos/index.astro`, `src/pages/en/case-studies/index.astro`, `src/content/cases/{es,en}/adf-migration.mdx`. · **Tamaño:** M
   - **Depende de:** T8
 
-- [ ] **T10 · `docs/case-studies-content`: casos CRM y facturación**
+- [x] **T10 · `docs/case-studies-content`: casos CRM y facturación**
   - Redactar en ES y EN los casos **CRM integral** y **automatización de facturación** (CFDI y SAP).
   - **Acepta:** 4 casos en ambos idiomas, ningún enlace `#` y métricas solo si están confirmadas (spec §13).
   - **Verifica:** Cristopher revisa la exactitud y la confidencialidad.

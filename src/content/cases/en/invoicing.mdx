@@ -1,0 +1,41 @@
+---
+title: Automated electronic invoicing with SAP
+summary: A PHP system that builds CFDI invoices with their addenda from SAP data and stamps them automatically. The invoicing process went from 2 hours to 15 minutes.
+client: Criteria Inteligencia de Negocios
+role: Software developer
+period: 2019 – 2022
+stack: [PHP, XML, CFDI, SAP]
+aiRole: none
+metrics:
+  - value: "−87%"
+    label: Invoicing process time (from 2 h to 15 min)
+featured: false
+order: 3
+lang: en
+translationKey: invoicing
+---
+
+## Context
+
+In Mexico, every invoice is a **CFDI**: an XML document with a structure defined by the tax authority (SAT) that must be stamped before it is valid. Some customers also require an **addenda**, an extra block with data specific to their purchasing process. The data needed for invoicing lived in **SAP**.
+
+## Problem
+
+Building the invoices with their addenda and stamping them was a manual process that took about **2 hours** per cycle. Every manual step was a chance for errors in data that the SAT and the customers validate strictly.
+
+## Solution
+
+I built a PHP system that automates the whole flow:
+
+1. It pulls each invoice's data from SAP.
+2. It generates the CFDI XML with the addenda each customer requires.
+3. It sends the document to be stamped and stores the result.
+
+## Results
+
+- The process went from about **2 hours to 15 minutes**.
+- Invoices are always generated with the same structure, with no manual data entry between SAP and the XML.
+
+## Role of AI
+
+**None.** This project predates my use of AI assistants at work.

@@ -1,0 +1,41 @@
+---
+title: Facturación electrónica automatizada con SAP
+summary: Sistema en PHP que genera los CFDI con su addenda a partir de los datos de SAP y los timbra de forma automática. El proceso de facturación pasó de 2 horas a 15 minutos.
+client: Criteria Inteligencia de Negocios
+role: Desarrollador de software
+period: 2019 – 2022
+stack: [PHP, XML, CFDI, SAP]
+aiRole: none
+metrics:
+  - value: "−87 %"
+    label: Tiempo del proceso de facturación (de 2 h a 15 min)
+featured: false
+order: 3
+lang: es
+translationKey: invoicing
+---
+
+## Contexto
+
+En México, cada factura es un **CFDI**: un XML con estructura definida por el SAT que debe timbrarse antes de ser válido. Algunos clientes exigen además una **addenda**, un bloque extra con datos propios de su proceso de compra. La información para facturar vivía en **SAP**.
+
+## Problema
+
+Armar las facturas con su addenda y timbrarlas era un proceso manual que tomaba alrededor de **2 horas** por ciclo. Cada paso a mano era una oportunidad de error en datos que el SAT y los clientes validan con rigor.
+
+## Solución
+
+Construí un sistema en PHP que automatiza el flujo completo:
+
+1. Obtiene de SAP los datos de cada factura.
+2. Genera el XML del CFDI con la addenda que corresponde a cada cliente.
+3. Envía el comprobante a timbrar y guarda el resultado.
+
+## Resultado
+
+- El proceso pasó de unas **2 horas a 15 minutos**.
+- Las facturas se generan siempre con la misma estructura, sin capturas a mano entre SAP y el XML.
+
+## Papel de la IA
+
+**Ninguno.** El proyecto es anterior a que usara asistentes de IA en mi trabajo.
