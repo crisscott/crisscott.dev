@@ -48,6 +48,18 @@ export const es = {
 	"cases.read": "Leer el caso",
 	"cases.otherVersion": "Read in English",
 
+	"notes.title": "Notas · Cristopher Scott",
+	"notes.description": "Notas de Cristopher Scott sobre desarrollo de software con IA, agentes e integración de sistemas.",
+	"notes.heading": "Notas",
+	"notes.intro": "Lo que aprendo construyendo software con IA: flujos de trabajo, agentes, integraciones y errores que vale la pena contar.",
+	"notes.rss": "Suscribirse por RSS",
+	"notes.rssTitle": "Notas de Cristopher Scott",
+	"note.published": "Publicado el",
+	"note.updated": "Actualizado el",
+	"note.tags": "Temas",
+	"note.titleSuffix": "Notas · Cristopher Scott",
+	"note.otherVersion": "Read in English",
+
 	"case.projectFor": "Proyecto para",
 	"case.ownProject": "Proyecto propio",
 	"case.role": "Rol",

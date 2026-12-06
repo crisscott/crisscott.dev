@@ -49,6 +49,18 @@ export const en: Record<UiKey, string> = {
 	"cases.read": "Read the case study",
 	"cases.otherVersion": "Leer en español",
 
+	"notes.title": "Notes · Cristopher Scott",
+	"notes.description": "Notes by Cristopher Scott on building software with AI, agents and systems integration.",
+	"notes.heading": "Notes",
+	"notes.intro": "What I learn building software with AI: workflows, agents, integrations and mistakes worth sharing.",
+	"notes.rss": "Subscribe via RSS",
+	"notes.rssTitle": "Notes by Cristopher Scott",
+	"note.published": "Published on",
+	"note.updated": "Updated on",
+	"note.tags": "Topics",
+	"note.titleSuffix": "Notes · Cristopher Scott",
+	"note.otherVersion": "Leer en español",
+
 	"case.projectFor": "Project for",
 	"case.ownProject": "Personal project",
 	"case.role": "Role",

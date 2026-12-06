@@ -1,0 +1,13 @@
+---
+import NotePage from "@/components/notes/NotePage.astro";
+import { getNotes, noteSlug } from "@/lib/notes";
+
+export async function getStaticPaths() {
+	const entries = await getNotes("es");
+	return entries.map((entry) => ({ params: { slug: noteSlug(entry) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<NotePage entry={entry} />

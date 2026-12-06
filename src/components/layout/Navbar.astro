@@ -1,19 +1,20 @@
 ---
 import { navItems } from "@/data/navigation";
 import { getLang, localizePath, t } from "@/i18n/utils";
+import { getNotes } from "@/lib/notes";
 import LanguagePicker from "./LanguagePicker.astro";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface Props {
 	/** Ruta alterna para el selector de idioma (ver LanguagePicker). */
-	alternateHref?: string;
-	/** Muestra "Notas" solo si hay notas publicadas; T11 lo conecta con la colección. */
-	showNotes?: boolean;
+	alternateHref?: string | null;
 }
 
-const { alternateHref, showNotes = false } = Astro.props;
+const { alternateHref } = Astro.props;
 const lang = getLang(Astro.url);
+// "Notas" aparece solo si hay notas publicadas en este idioma (spec §4.4).
+const showNotes = (await getNotes(lang)).length > 0;
 
 const links = navItems
 	.filter((item) => showNotes || !item.requiresNotes)

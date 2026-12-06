@@ -118,7 +118,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Verifica:** Cristopher revisa la exactitud y la confidencialidad.
   - **Archivos:** `src/content/cases/{es,en}/{crm,invoicing}.mdx`. · **Tamaño:** S
 
-- [ ] **T11 · `feat/notes`: notas con RSS**
+- [x] **T11 · `feat/notes`: notas con RSS**
   - Esquema `notes`, `@astrojs/rss`, páginas de índice y detalle ES/EN y `rss.xml` por idioma, con `draft` respetado. Se incluye una nota de ejemplo en `draft: true` para probar el flujo.
   - **Acepta:** con 0 notas publicadas no hay enlace "Notas" ni páginas generadas; con 1 nota publicada aparecen el índice, el detalle y el RSS.
   - **Verifica:** construir con la nota en borrador y publicada; validar el RSS.

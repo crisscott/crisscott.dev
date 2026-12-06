@@ -6,8 +6,8 @@ import { getLang } from "@/i18n/utils";
 interface Props {
 	title: string;
 	description: string;
-	/** Ruta de esta página en el otro idioma, si no se puede deducir de la URL. */
-	alternateHref?: string;
+	/** Ruta de esta página en el otro idioma si no se deduce de la URL; `null` si no tiene traducción. */
+	alternateHref?: string | null;
 	noindex?: boolean;
 }
 

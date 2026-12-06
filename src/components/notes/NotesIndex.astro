@@ -1,0 +1,62 @@
+---
+// Índice de notas publicadas de un idioma (spec §4.4). Las notas que solo existen en el otro idioma no aparecen.
+import Tag from "@/components/ui/Tag.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { localizePath, t, type Lang } from "@/i18n/utils";
+import { formatDate, getNotes, notePath } from "@/lib/notes";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const otherLang: Lang = lang === "es" ? "en" : "es";
+const notes = await getNotes(lang);
+// Si el otro idioma no tiene notas, su índice no existe: el selector lleva a su portada.
+const hasOtherIndex = (await getNotes(otherLang)).length > 0;
+const rssHref = localizePath("/rss.xml", lang);
+---
+
+<PageLayout
+	title={t(lang, "notes.title")}
+	description={t(lang, "notes.description")}
+	alternateHref={hasOtherIndex ? undefined : null}
+>
+	<link slot="head" rel="alternate" type="application/rss+xml" title={t(lang, "notes.rssTitle")} href={rssHref} />
+	<section class="container-page py-16 md:py-24" aria-labelledby="notes-heading">
+		<header class="flex max-w-3xl flex-col gap-5 pb-12">
+			<h1 id="notes-heading" class="text-h2 md:text-display">{t(lang, "notes.heading")}</h1>
+			<p class="text-body-lg text-muted">{t(lang, "notes.intro")}</p>
+			<p>
+				<a href={rssHref} class="text-sm font-semibold text-link underline underline-offset-4">{t(lang, "notes.rss")}</a>
+			</p>
+		</header>
+
+		<ul class="flex max-w-3xl flex-col divide-y divide-border border-y border-border">
+			{
+				notes.map((note) => (
+					<li class="flex flex-col gap-3 py-8">
+						<time datetime={note.data.pubDate.toISOString()} class="text-sm text-muted">
+							{formatDate(note.data.pubDate, lang)}
+						</time>
+						<h2 class="text-h3">
+							<a href={notePath(note)} class="transition-colors hover:text-link">
+								{note.data.title}
+							</a>
+						</h2>
+						<p class="text-muted">{note.data.description}</p>
+						{note.data.tags.length > 0 && (
+							<ul class="flex flex-wrap gap-2" aria-label={t(lang, "note.tags")}>
+								{note.data.tags.map((tag) => (
+									<li>
+										<Tag>{tag}</Tag>
+									</li>
+								))}
+							</ul>
+						)}
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</PageLayout>

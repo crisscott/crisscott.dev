@@ -28,7 +28,7 @@ const facts = [
 <ArticleLayout
 	title={`${data.title} · ${t(lang, "case.titleSuffix")}`}
 	description={data.summary}
-	alternateHref={translation ? casePath(translation) : undefined}
+	alternateHref={translation ? casePath(translation) : null}
 >
 	<Fragment slot="header">
 		<p class="text-sm font-medium text-muted">
