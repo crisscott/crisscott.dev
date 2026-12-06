@@ -1,0 +1,11 @@
+---
+// Índice de notas. Ruta dinámica para no generarse cuando no hay notas publicadas (spec §4.4).
+import NotesIndex from "@/components/notes/NotesIndex.astro";
+import { getNotes } from "@/lib/notes";
+
+export async function getStaticPaths() {
+	return (await getNotes("es")).length > 0 ? [{ params: { index: undefined } }] : [];
+}
+---
+
+<NotesIndex lang="es" />

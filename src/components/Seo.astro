@@ -5,8 +5,8 @@ import { defaultLang, getLang, languages, t, translatePath, type Lang } from "@/
 interface Props {
 	title: string;
 	description: string;
-	/** Ruta de esta página en el otro idioma, si no se puede deducir de la URL. */
-	alternateHref?: string;
+	/** Ruta de esta página en el otro idioma si no se deduce de la URL; `null` si no tiene traducción. */
+	alternateHref?: string | null;
 	/** Imagen para compartir (ruta pública); por omisión, la del idioma. */
 	image?: string;
 	imageAlt?: string;
@@ -22,13 +22,17 @@ const canonical = new URL(Astro.url.pathname, site).href;
 
 const ogLocale: Record<Lang, string> = { es: "es_MX", en: "en_US" };
 const otherLangs = (Object.keys(languages) as Lang[]).filter((code) => code !== lang);
-const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
-	lang: code,
-	href: new URL(
-		code === lang ? Astro.url.pathname : (alternateHref ?? translatePath(Astro.url, code)),
-		site,
-	).href,
-}));
+// Sin traducción (`alternateHref === null`) no se declaran alternas: hreflang solo enlaza pares reales.
+const alternates =
+	alternateHref === null
+		? []
+		: (Object.keys(languages) as Lang[]).map((code) => ({
+				lang: code,
+				href: new URL(
+					code === lang ? Astro.url.pathname : (alternateHref ?? translatePath(Astro.url, code)),
+					site,
+				).href,
+			}));
 const xDefault = alternates.find((alt) => alt.lang === defaultLang)?.href;
 
 const imageUrl = new URL(image ?? `/og-${lang}.png`, site).href;
@@ -45,7 +49,7 @@ const alt = imageAlt ?? t(lang, "og.alt");
 			{alternates.map((alt) => (
 				<link rel="alternate" hreflang={alt.lang} href={alt.href} />
 			))}
-			<link rel="alternate" hreflang="x-default" href={xDefault} />
+			{xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
 		</>
 	)
 }

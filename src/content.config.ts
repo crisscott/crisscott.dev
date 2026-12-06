@@ -35,4 +35,20 @@ const cases = defineCollection({
 	}),
 });
 
-export const collections = { cases };
+// Notas del blog (spec §4.4). Pueden existir en un solo idioma; `translationKey` empareja las traducidas.
+const notes = defineCollection({
+	loader: glob({ base: "./src/content/notes", pattern: "{es,en}/*.{md,mdx}" }),
+	schema: z.object({
+		title: z.string().min(1),
+		description: z.string().min(1),
+		pubDate: z.coerce.date(),
+		updatedDate: z.coerce.date().optional(),
+		tags: z.array(z.string().min(1)).default([]),
+		lang: z.enum(["es", "en"]),
+		translationKey: z.string().min(1).optional(),
+		/** Las notas en borrador no generan páginas, ni aparecen en índices, RSS o navegación. */
+		draft: z.boolean().default(false),
+	}),
+});
+
+export const collections = { cases, notes };
