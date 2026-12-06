@@ -55,8 +55,9 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
 
 ### Fase 1: Base (`foundation`)
 
-- [ ] **T3 · `docs/visual-direction`: elegir la dirección visual**
+- [x] **T3 · `docs/visual-direction`: elegir la dirección visual**
   - Proponer 2 direcciones (paleta clara/oscura, tipografía, tono y un hero de muestra) como maquetas que no se publican. Cristopher elige una y la decisión se anota en `docs/design/direction.md`.
+  - **Hecho:** se eligió "Nocturne Editorial" (generada en Google Stitch) después de descartar dos maquetas propias y una propuesta de Stitch. Ver `docs/design/direction.md`.
   - **Acepta:** existe `direction.md` con la dirección elegida, los tokens de color, las fuentes y su escala.
   - **Verifica:** Cristopher aprueba la dirección.
   - **Archivos:** `docs/design/direction.md`. · **Tamaño:** S
