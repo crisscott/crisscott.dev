@@ -62,7 +62,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Verifica:** Cristopher aprueba la dirección.
   - **Archivos:** `docs/design/direction.md`. · **Tamaño:** S
 
-- [ ] **T4 · `feat/design-tokens`: sistema de diseño y layout base**
+- [x] **T4 · `feat/design-tokens`: sistema de diseño y layout base**
   - Tokens en `global.css` (`@theme` de Tailwind 4), fuentes servidas por el propio sitio, `BaseLayout.astro` con tema claro/oscuro sin parpadeo y piezas `ui/` (Button, Card, Tag, `cn()`).
   - **Acepta:** el sitio actual se renderiza con los tokens nuevos sin romperse; el tema persiste y no parpadea al cargar.
   - **Verifica:** `pnpm check && pnpm build`; revisión visual a 375 y 1280 px en ambos temas.
