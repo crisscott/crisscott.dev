@@ -146,7 +146,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Archivos:** `src/components/sections/HowIWork.astro`, `src/i18n/{es,en}.ts`, páginas index. · **Tamaño:** S
   - **Depende de:** T13
 
-- [ ] **T15 · `feat/landing-cases-stack`: casos destacados y stacks**
+- [x] **T15 · `feat/landing-cases-stack`: casos destacados y stacks**
   - 3 casos destacados leídos de la colección (`featured: true`), stack técnico revisado y stack de IA (Claude Code, Claude Desktop, Codex, MCP), con íconos propios (sin `cdn.simpleicons.org`).
   - **Acepta:** no hay peticiones a CDNs de íconos; las tarjetas enlazan a los casos.
   - **Archivos:** `src/components/sections/{FeaturedCases,Stack}.astro`, `src/data/{techStack,aiStack}.ts`, `src/assets/icons/*`. · **Tamaño:** M

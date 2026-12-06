@@ -27,3 +27,8 @@ export async function getTranslation(entry: CaseEntry, lang: Lang): Promise<Case
 	);
 	return match;
 }
+
+/** Casos destacados de un idioma (`featured: true`), en el orden del índice. Máximo 3 (spec §4.2.4). */
+export async function getFeaturedCases(lang: Lang): Promise<CaseEntry[]> {
+	return (await getCases(lang)).filter((entry) => entry.data.featured).slice(0, 3);
+}

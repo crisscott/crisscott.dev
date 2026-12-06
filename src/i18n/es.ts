@@ -54,6 +54,25 @@ export const es = {
 	"howIWork.ci.body": "Auditoría de dependencias, tipos y build en cada PR. Si está en rojo, no se fusiona.",
 	"howIWork.repoLink": "Ver el repositorio de este sitio",
 
+	"featured.heading": "Casos destacados",
+	"featured.intro": "Problemas reales, cómo los resolví y qué papel tuvo la IA.",
+	"featured.all": "Ver todos los casos",
+
+	"stack.heading": "Stack",
+	"stack.tech": "Stack técnico",
+	"stack.tech.intro": "Con lo que construyo hoy. Los marcados con punto son los que más uso.",
+	"stack.main": "De uso principal",
+	"stack.backend": "Backend",
+	"stack.frontend": "Frontend",
+	"stack.data": "Bases de datos",
+	"stack.ops": "Infraestructura y herramientas",
+	"stack.ai": "Stack de IA",
+	"stack.ai.intro": "Las herramientas de IA con las que trabajo a diario.",
+	"stack.ai.claudeCode": "Agente de desarrollo principal, en terminal y en la app de escritorio: implementa tareas desde la spec, prueba en el navegador y abre PRs.",
+	"stack.ai.claudeDesktop": "Investigación, diseño de soluciones y redacción, conectado a mis herramientas por MCP.",
+	"stack.ai.codex": "Segundo agente para implementar y revisar cambios, con las mismas instrucciones del repositorio.",
+	"stack.ai.mcp": "Servidores MCP que conectan a los agentes con el navegador, AWS y herramientas de diseño como Google Stitch.",
+
 	"a11y.skipToContent": "Saltar al contenido",
 
 	"nav.label": "Principal",

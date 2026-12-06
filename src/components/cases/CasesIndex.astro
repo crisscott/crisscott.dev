@@ -1,24 +1,16 @@
 ---
 // Índice de casos de un idioma (spec §4.3). Cada tarjeta enlaza al caso y, si existe, a su versión en el otro idioma.
-import Tag from "@/components/ui/Tag.astro";
+import CaseCard from "@/components/cases/CaseCard.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
-import { t, type Lang, type UiKey } from "@/i18n/utils";
-import { casePath, getCases, getTranslation } from "@/lib/cases";
+import { t, type Lang } from "@/i18n/utils";
+import { getCases } from "@/lib/cases";
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
-const otherLang: Lang = lang === "es" ? "en" : "es";
-
-const items = await Promise.all(
-	(await getCases(lang)).map(async (entry) => ({
-		entry,
-		href: casePath(entry),
-		translation: await getTranslation(entry, otherLang),
-	})),
-);
+const entries = await getCases(lang);
 ---
 
 <PageLayout title={t(lang, "cases.title")} description={t(lang, "cases.description")}>
@@ -29,53 +21,7 @@ const items = await Promise.all(
 		</header>
 
 		<ul class="grid gap-6 md:grid-cols-2">
-			{
-				items.map(({ entry, href, translation }) => {
-					const { data } = entry;
-					const headingId = `case-${data.translationKey}`;
-					return (
-						<li class="flex flex-col gap-5 rounded-lg border border-border bg-surface p-6 md:p-8">
-							<p class="text-sm font-medium text-muted">
-								{data.client ? `${t(lang, "case.projectFor")} ${data.client}` : t(lang, "case.ownProject")}
-								{" · "}
-								{data.period}
-							</p>
-							<h2 id={headingId} class="text-h3">
-								<a href={href} class="transition-colors hover:text-link">
-									{data.title}
-								</a>
-							</h2>
-							<p class="text-muted">{data.summary}</p>
-							<ul class="flex flex-wrap gap-2" aria-label={t(lang, "case.stack")}>
-								<li>
-									<Tag status={data.aiRole !== "none"}>{t(lang, `case.aiRole.${data.aiRole}` as UiKey)}</Tag>
-								</li>
-								{data.stack.map((item) => (
-									<li>
-										<Tag>{item}</Tag>
-									</li>
-								))}
-							</ul>
-							<div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm font-semibold">
-								<a href={href} aria-describedby={headingId} class="text-link underline underline-offset-4">
-									{t(lang, "cases.read")}
-								</a>
-								{translation && (
-									<a
-										href={casePath(translation)}
-										hreflang={otherLang}
-										lang={otherLang}
-										aria-describedby={headingId}
-										class="text-muted transition-colors hover:text-text"
-									>
-										{t(lang, "cases.otherVersion")}
-									</a>
-								)}
-							</div>
-						</li>
-					);
-				})
-			}
+			{entries.map((entry) => <CaseCard entry={entry} showTranslation />)}
 		</ul>
 	</section>
 </PageLayout>
