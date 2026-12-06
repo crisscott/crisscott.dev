@@ -1,0 +1,32 @@
+---
+// Chip/etiqueta (stack, categorías). Con `status` muestra el punto de estado lima.
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/cn";
+
+type Props = HTMLAttributes<"span"> & {
+	status?: boolean;
+	pill?: boolean;
+	class?: string;
+};
+
+const { status = false, pill = true, class: className, ...rest } = Astro.props;
+---
+
+<span
+	class={cn(
+		"inline-flex items-center gap-2 bg-surface-2 px-3 py-1 text-sm font-medium text-muted",
+		pill ? "rounded-full" : "rounded-md",
+		className,
+	)}
+	{...rest}
+>
+	{
+		status && (
+			<span
+				aria-hidden="true"
+				class="size-1.5 shrink-0 rounded-full bg-signal outline outline-1 outline-[var(--nc-signal-outline)]"
+			/>
+		)
+	}
+	<slot />
+</span>

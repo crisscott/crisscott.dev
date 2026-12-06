@@ -9,7 +9,10 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 - Node 26 LTS (`.nvmrc`). Usar `nvm use` antes de cualquier comando.
 - Astro 7 (salida estática), islas de React 19, Tailwind CSS 4 vía `@tailwindcss/vite`.
 - Animaciones: `framer-motion`. Íconos: `lucide-react` v1, que ya no trae íconos de marcas; GitHub y LinkedIn están en `src/components/ui/BrandIcons.tsx`.
+- Sistema de diseño "Nocturne Editorial": la referencia es `docs/design/direction.md` y los tokens viven en `src/styles/global.css`. Usa los utilitarios de los tokens (`bg-surface`, `text-muted`, `text-display`, `rounded-lg`, `bg-accent-gradient`…), no colores sueltos de Tailwind. El tema oscuro es el predeterminado (`.dark`/`.light` en `<html>`, aplicado sin parpadeo por `BaseLayout`).
+- Espaciado: escala numérica de Tailwind (`p-6` = 24 px). **No** definir `--spacing-xs…3xl` en `@theme`: pisa `max-w-md`, `max-w-2xl`, etc. Une clases con `cn()` de `@/lib/cn`, que ya conoce los tokens propios.
 - Alias de imports: `@/` apunta a `src/` (por ejemplo `@/components/ui/Button.astro`).
+- Fuentes servidas desde el sitio con Fontsource: Space Grotesk (variable) e Instrument Serif (itálica, solo para énfasis).
 - Gestor de paquetes: **pnpm 12** (fijado en `packageManager` de `package.json`). No usar npm ni yarn para instalar; no debe existir `package-lock.json`.
 
 ## Seguridad de dependencias (pnpm-workspace.yaml)

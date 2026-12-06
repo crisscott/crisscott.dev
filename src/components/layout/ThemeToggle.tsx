@@ -7,27 +7,16 @@ export const ThemeToggle = () => {
 
 	useEffect(() => {
 		setMounted(true);
-		const stored = localStorage.getItem("theme");
-		if (stored) {
-			setTheme(stored);
-			if (stored === "dark") {
-				document.documentElement.classList.add("dark");
-			}
-		} else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-			setTheme("dark");
-			document.documentElement.classList.add("dark");
-		}
+		// BaseLayout ya aplicó el tema antes de pintar; aquí solo se lee.
+		setTheme(document.documentElement.classList.contains("light") ? "light" : "dark");
 	}, []);
 
 	const toggleTheme = () => {
 		const newTheme = theme === "dark" ? "light" : "dark";
 		setTheme(newTheme);
 		localStorage.setItem("theme", newTheme);
-		if (newTheme === "dark") {
-			document.documentElement.classList.add("dark");
-		} else {
-			document.documentElement.classList.remove("dark");
-		}
+		document.documentElement.classList.toggle("dark", newTheme === "dark");
+		document.documentElement.classList.toggle("light", newTheme === "light");
 	};
 
 	if (!mounted) return null;
@@ -36,7 +25,7 @@ export const ThemeToggle = () => {
 		<button
 			onClick={toggleTheme}
 			className="p-2 rounded-full hover:bg-zinc-200 dark:hover:bg-zinc-800 transition cursor-pointer"
-			aria-label="Toggle theme"
+			aria-label={theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
 		>
 			{theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
 		</button>
