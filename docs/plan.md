@@ -125,12 +125,13 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Archivos:** `src/content.config.ts`, `src/pages/notas/{index,[slug]}.astro`, `src/pages/en/notes/{index,[slug]}.astro`, `src/pages/{rss.xml,en/rss.xml}.ts`. · **Tamaño:** M
   - **Depende de:** Checkpoint A (puede ir en paralelo a T8–T10)
 
-- [ ] **T12 · Contenido: 1 o 2 notas** *(Cristopher, con ayuda de la IA)*
+- [x] **T12 · Contenido: 1 o 2 notas** *(Cristopher, con ayuda de la IA)*
   - **Acepta:** al menos una nota publicada, o la decisión explícita de lanzar sin notas.
+  - **Decisión (2026-12-05):** se lanza sin notas. `como-construyo-este-sitio` sigue como borrador; el enlace "Notas", el índice y el RSS aparecen solos al publicar la primera nota.
   - **Depende de:** T11
 
 #### ✅ Checkpoint B: contenido
-- [ ] 4 casos en ES/EN; notas funcionando (o desactivadas a propósito).
+- [x] 4 casos en ES/EN; notas funcionando (o desactivadas a propósito).
 - [ ] Cristopher revisa la confidencialidad de los casos.
 
 ### Fase 3: Landing (`landing`)
@@ -172,6 +173,7 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
   - **Tamaño:** S–M (depende de lo que salga)
 
 - [ ] **T18 · Lanzamiento: PR `redesign/ai-first` → `main`**
+  - `public/cv.pdf` reemplazado por una versión sin teléfono: se eliminó el texto (no solo se tapó) y la línea de contacto se recentró.
   - Requiere T2 aplicado. Verificar que la respuesta de error 403 → `/404.html` (estado 404) funciona justo después del deploy. Fusionar, seguir el deploy y verificar en producción todas las rutas, `sitemap`, `robots`, OG y 404.
   - **Acepta:** todos los criterios de la spec §11 verificados en producción.
 
