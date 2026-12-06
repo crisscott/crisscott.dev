@@ -33,6 +33,9 @@ jobs:
       - name: Audit dependencies
         run: pnpm audit --audit-level high
 
+      - name: Infra tests (CloudFront Function)
+        run: node --test infra/cloudfront/
+
       - name: Type and content check
         run: pnpm check
 
