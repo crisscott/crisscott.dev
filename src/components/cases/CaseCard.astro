@@ -1,0 +1,78 @@
+---
+// Tarjeta de un caso: la usan el índice de casos y los destacados de la landing.
+import Tag from "@/components/ui/Tag.astro";
+import { t, type Lang, type UiKey } from "@/i18n/utils";
+import { casePath, getTranslation, type CaseEntry } from "@/lib/cases";
+
+interface Props {
+	entry: CaseEntry;
+	/** Nivel del título según la página: h2 en el índice, h3 dentro de una sección. */
+	headingLevel?: 2 | 3;
+	/** Muestra el enlace a la versión en el otro idioma (útil en el índice). */
+	showTranslation?: boolean;
+}
+
+const { entry, headingLevel = 2, showTranslation = false } = Astro.props;
+const { data } = entry;
+const lang: Lang = data.lang;
+const otherLang: Lang = lang === "es" ? "en" : "es";
+const href = casePath(entry);
+const translation = showTranslation ? await getTranslation(entry, otherLang) : undefined;
+const headingId = `case-${data.translationKey}`;
+const Heading = headingLevel === 2 ? "h2" : "h3";
+const aiRoleKey: UiKey = `case.aiRole.${data.aiRole}`;
+---
+
+<li class="flex flex-col gap-5 rounded-lg border border-border bg-surface p-6 md:p-8">
+	<p class="text-sm font-medium text-muted">
+		{data.client ? `${t(lang, "case.projectFor")} ${data.client}` : t(lang, "case.ownProject")}
+		{" · "}
+		{data.period}
+	</p>
+	<Heading id={headingId} class="text-h3">
+		<a href={href} class="transition-colors hover:text-link">{data.title}</a>
+	</Heading>
+	<p class="text-muted">{data.summary}</p>
+	{
+		data.metrics.length > 0 && (
+			<p class="flex flex-wrap gap-x-6 gap-y-1">
+				{data.metrics.map((metric) => (
+					<span>
+						<span class="font-semibold text-text">{metric.value}</span>{" "}
+						<span class="text-sm text-muted">{metric.label}</span>
+					</span>
+				))}
+			</p>
+		)
+	}
+	<ul class="flex flex-wrap gap-2" aria-label={t(lang, "case.stack")}>
+		<li>
+			<Tag status={data.aiRole !== "none"}>{t(lang, aiRoleKey)}</Tag>
+		</li>
+		{
+			data.stack.map((item) => (
+				<li>
+					<Tag>{item}</Tag>
+				</li>
+			))
+		}
+	</ul>
+	<div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm font-semibold">
+		<a href={href} aria-describedby={headingId} class="text-link underline underline-offset-4">
+			{t(lang, "cases.read")}
+		</a>
+		{
+			translation && (
+				<a
+					href={casePath(translation)}
+					hreflang={otherLang}
+					lang={otherLang}
+					aria-describedby={headingId}
+					class="text-muted transition-colors hover:text-text"
+				>
+					{t(lang, "cases.otherVersion")}
+				</a>
+			)
+		}
+	</div>
+</li>

@@ -55,6 +55,25 @@ export const en: Record<UiKey, string> = {
 	"howIWork.ci.body": "Dependency audit, type checks and build on every PR. If it’s red, it doesn’t get merged.",
 	"howIWork.repoLink": "See this site’s repository",
 
+	"featured.heading": "Featured case studies",
+	"featured.intro": "Real problems, how I solved them and the role AI played.",
+	"featured.all": "See all case studies",
+
+	"stack.heading": "Stack",
+	"stack.tech": "Tech stack",
+	"stack.tech.intro": "What I build with today. The ones with a dot are the ones I use most.",
+	"stack.main": "Main tool",
+	"stack.backend": "Backend",
+	"stack.frontend": "Frontend",
+	"stack.data": "Databases",
+	"stack.ops": "Infrastructure and tooling",
+	"stack.ai": "AI stack",
+	"stack.ai.intro": "The AI tools I work with every day.",
+	"stack.ai.claudeCode": "My main development agent, in the terminal and the desktop app: it implements tasks from the spec, tests in the browser and opens PRs.",
+	"stack.ai.claudeDesktop": "Research, solution design and writing, connected to my tools through MCP.",
+	"stack.ai.codex": "A second agent to implement and review changes, following the same repository instructions.",
+	"stack.ai.mcp": "MCP servers that connect the agents to the browser, AWS and design tools such as Google Stitch.",
+
 	"a11y.skipToContent": "Skip to content",
 
 	"nav.label": "Main",

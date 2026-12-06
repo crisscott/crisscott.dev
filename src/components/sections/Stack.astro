@@ -1,0 +1,81 @@
+---
+// Stack (spec §4.2.5): técnico por categoría más el stack de IA. Sin logos de marcas ni CDNs:
+// las tecnologías van como etiquetas y los íconos de categoría son de lucide, servidos con el sitio.
+import { Database, LayoutTemplate, Server, Wrench } from "lucide-react";
+import Tag from "@/components/ui/Tag.astro";
+import { aiStack } from "@/data/aiStack";
+import { techStack, type TechGroup } from "@/data/techStack";
+import { t, type Lang } from "@/i18n/utils";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const icons: Record<TechGroup["icon"], typeof Server> = {
+	server: Server,
+	layout: LayoutTemplate,
+	database: Database,
+	wrench: Wrench,
+};
+---
+
+<section id="stack" aria-labelledby="stack-title" class="container-page py-16 md:py-24">
+	<h2 id="stack-title" class="pb-12 text-h2">{t(lang, "stack.heading")}</h2>
+
+	<div class="grid gap-12 lg:grid-cols-12">
+		<div class="flex flex-col gap-6 lg:col-span-7">
+			<div class="flex flex-col gap-2">
+				<h3 class="text-h3">{t(lang, "stack.tech")}</h3>
+				<p class="text-muted">{t(lang, "stack.tech.intro")}</p>
+			</div>
+			<dl class="grid gap-6 sm:grid-cols-2">
+				{
+					techStack.map((group) => {
+						const Icon = icons[group.icon];
+						return (
+							<div class="flex flex-col gap-4 rounded-lg border border-border bg-surface p-6">
+								<dt class="flex items-center gap-3 font-semibold">
+									<span class="inline-flex size-10 items-center justify-center rounded-md bg-surface-2 text-link">
+										<Icon size={20} aria-hidden="true" />
+									</span>
+									{t(lang, group.label)}
+								</dt>
+								<dd>
+									<ul class="flex flex-wrap gap-2">
+										{group.items.map((item) => (
+											<li>
+												<Tag status={item.main}>
+													{item.name}
+													{item.main && <span class="sr-only">({t(lang, "stack.main")})</span>}
+												</Tag>
+											</li>
+										))}
+									</ul>
+								</dd>
+							</div>
+						);
+					})
+				}
+			</dl>
+		</div>
+
+		<div class="flex flex-col gap-6 lg:col-span-5">
+			<div class="flex flex-col gap-2">
+				<h3 class="text-h3">{t(lang, "stack.ai")}</h3>
+				<p class="text-muted">{t(lang, "stack.ai.intro")}</p>
+			</div>
+			<dl class="flex flex-col divide-y divide-border rounded-xl border border-border bg-surface">
+				{
+					aiStack.map((tool) => (
+						<div class="flex flex-col gap-1 p-6">
+							<dt class="font-semibold">{tool.name}</dt>
+							<dd class="text-muted">{t(lang, tool.description)}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</div>
+</section>

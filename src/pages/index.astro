@@ -4,12 +4,11 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import Hero from "@/components/sections/Hero.astro";
 import WhatIDo from "@/components/sections/WhatIDo.astro";
 import HowIWork from "@/components/sections/HowIWork.astro";
-import TechStack from "../components/TechStack.astro";
+import FeaturedCases from "@/components/sections/FeaturedCases.astro";
+import Stack from "@/components/sections/Stack.astro";
 import { ExperienceTimeline } from "../components/ExperienceTimeline";
-import { ProjectsSection } from "../components/ProjectsSection";
 import { AboutSection } from "../components/AboutSection";
 import { ContactSection } from "../components/ContactSection";
-import { RevealOnScroll } from "../components/ui/RevealOnScroll";
 import { t } from "@/i18n/utils";
 ---
 
@@ -17,20 +16,14 @@ import { t } from "@/i18n/utils";
 	<Hero lang="es" />
 	<WhatIDo lang="es" />
 	<HowIWork lang="es" />
+	<FeaturedCases lang="es" />
+	<Stack lang="es" />
 
-	<!-- Secciones de la landing anterior: se reemplazan en T15–T16. -->
+	<!-- Secciones de la landing anterior: se reemplazan en T16. -->
 	<div class="container mx-auto px-4 py-8">
-		<div id="tech-stack">
-			<RevealOnScroll client:visible width="100%">
-				<TechStack />
-			</RevealOnScroll>
-		</div>
-
 		<div id="experience">
 			<ExperienceTimeline client:visible />
 		</div>
-
-		<ProjectsSection client:visible />
 
 		<AboutSection client:visible />
 
