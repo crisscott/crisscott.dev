@@ -1,0 +1,74 @@
+---
+title: Asistente CFDI, validación de facturas del SAT que explica los errores
+summary: Herramienta open source que valida CFDI 4.0 con las reglas oficiales del SAT y explica cada error en lenguaje claro. Se usa desde la terminal o como servidor MCP desde agentes como Claude Code, y la IA solo explica; nunca decide si la factura es válida.
+role: Autor y mantenedor
+period: 2026 – actualidad
+stack: [Java 25, Maven, Saxon-HE, Jackson 3, picocli, MCP Java SDK, Anthropic Java SDK, JUnit, GitHub Actions]
+aiRole: feature
+metrics:
+  - value: "23"
+    label: Códigos de hallazgo, cada uno con su CFDI de prueba
+  - value: "261"
+    label: Pruebas automatizadas en CI
+  - value: "0"
+    label: Datos enviados a la red sin API key
+featured: true
+order: 3
+lang: es
+translationKey: cfdi-assistant
+links:
+  - label: Repositorio en GitHub
+    href: https://github.com/crisscott/cfdi-assistant
+  - label: Release v0.1.0
+    href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.1.0
+  - label: Demo grabada desde Claude Code
+    href: https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md
+---
+
+import { Image } from "astro:assets";
+import demo from "@/assets/cases/cfdi-assistant-demo.png";
+
+## Contexto
+
+En México, cada factura es un CFDI: un XML que debe cumplir el esquema del SAT, llevar un sello digital válido y respetar las reglas del Anexo 20 en totales, impuestos y catálogos. Cuando algo falla, los mensajes de los validadores suelen ser técnicos y no dicen qué corregir.
+
+Este es un proyecto propio y público, con datos ficticios y el certificado de prueba que publica el SAT.
+
+## Problema
+
+Quería una herramienta que diera un veredicto **confiable** y, además, una explicación **comprensible**. Un modelo de lenguaje explica muy bien, pero no puede ser quien decida si una factura es válida: un error ahí tiene consecuencias fiscales. El reto era sumar la IA sin que pudiera cambiar el resultado.
+
+## Solución
+
+Separé el trabajo en capas:
+
+1. **Validación determinista** (`cfdi-core`, sin red ni IA): lectura segura del XML (sin DTD ni entidades externas), esquema con los XSD oficiales, cadena original con el XSLT oficial del SAT, verificación del sello RSA-SHA256 con el certificado y reglas del Anexo 20 de totales, impuestos y catálogos. Cada hallazgo tiene un código estable, como `IMP-002`, y una referencia al Anexo 20.
+2. **Capa de IA opcional** (`cfdi-ai`): con una API key, Claude explica cada hallazgo y sugiere la corrección. Solo recibe los hallazgos y la etiqueta del nodo afectado, nunca el CFDI completo, el sello ni el certificado. Su respuesta va en campos aparte del reporte.
+3. **Dos formas de uso**: una CLI con códigos de salida para scripts y CI, y un **servidor MCP** por stdio para que Claude Code, Claude Desktop o Codex lo usen como herramienta.
+
+<figure class="my-10 flex flex-col gap-3">
+	<a href="https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md">
+		<Image
+			src={demo}
+			alt="Claude Code usa el servidor MCP para validar dos CFDIs: el primero es válido; en el segundo explica el error IMP-002, una retención de 90.00 cuando los conceptos suman 100.00."
+			widths={[640, 960, 1500]}
+			sizes="(min-width: 1024px) 960px, 100vw"
+			class="rounded-lg border border-border"
+		/>
+	</a>
+	<figcaption class="text-sm text-muted">
+		Fragmento de la demo: Claude Code valida dos facturas con el servidor MCP y explica el error. La grabación completa está en el repositorio.
+	</figcaption>
+</figure>
+
+## Resultado
+
+- Versión **v0.1.0** publicada con sus jars y sumas SHA-256, generada por un workflow que corre al crear un tag.
+- 23 códigos de hallazgo en seis grupos (XML, esquema, sello, totales, impuestos y catálogos). Cada uno tiene un CFDI de prueba firmado que lo provoca y una prueba que lo comprueba.
+- Sin API key funciona completo y sin conexión. En el servidor MCP la IA está apagada por omisión, porque el agente que lo llama ya explica el reporte.
+
+## Papel de la IA
+
+Aquí la IA es una **funcionalidad del producto**, con un límite claro: explica, no decide. Una prueba usa un modelo simulado "hostil", que declara válida la factura, inventa hallazgos y repite índices, y comprueba que el veredicto y los hallazgos salen idénticos con o sin IA en todos los CFDIs de prueba. Si la API falla o tarda, el reporte se entrega igual con los mensajes fijos.
+
+También fue mi herramienta de desarrollo. Trabajé con desarrollo guiado por specs: una spec con criterios de aceptación, un plan de 15 tareas y un PR revisado por tarea. Usé agentes de IA para implementar, y cada regla del SAT la verifiqué contra el texto oficial del Anexo 20 y sus catálogos.

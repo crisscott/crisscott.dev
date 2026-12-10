@@ -179,7 +179,8 @@ T1 check ─┬─ T2 CloudFront (infra, lo hace Cristopher)
 
 ### Después del lanzamiento
 
-- [ ] **T19 · Caso Asistente CFDI.** Cuando el proyecto externo (spec §4.5) tenga una versión pública: caso en ES/EN con demo y enlace al repo, marcado como destacado.
+- [x] **T19 · Caso Asistente CFDI.** Cuando el proyecto externo (spec §4.5) tenga una versión pública: caso en ES/EN con demo y enlace al repo, marcado como destacado.
+  - Hecho con la release `v0.1.0` (2026-12-10): `src/content/cases/{es,en}/cfdi-assistant.mdx`, destacado con `order: 3` (facturación y CRM pasan a 4 y 5) e imagen de la demo en `src/assets/cases/`, enlazada a la grabación completa del repo.
 
 ## Paralelización
 
