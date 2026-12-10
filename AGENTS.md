@@ -55,7 +55,16 @@ El proyecto sigue **GitHub Spec Kit** (v1.4.7, instalado para Claude Code en `.c
 3. **Implementar en partes pequeñas**: una tarea por PR, `pnpm check && pnpm build` tras cada una y revisión visual en el navegador cuando cambie la UI.
 4. **Diseño con Stitch**: una pantalla o un componente por generación, con como máximo 3 variantes por ronda. Al repo pasan valores, nunca el HTML exportado (detalle en `specs/002-visual-identity/spec.md`).
 5. **Revisión**: revisar el diff con el agente (por ejemplo `/code-review` en Claude Code o `/review` en Codex) antes de abrir o fusionar el PR.
-6. **Publicar una versión**: el PR final a `main` sube `version` en `package.json` y agrega su entrada en `CHANGELOG.md`. Tras el merge se crea el tag `vX.Y.Z` sobre el commit de merge.
+6. **Publicar una versión** (SemVer: MAJOR si cambia la identidad o el propósito, MINOR si hay una sección o funcionalidad visible nueva, PATCH para correcciones):
+   - En el PR final a `main`, en el mismo PR:
+     - subir `version` en `package.json`. Es la única fuente de la versión del footer (`site.version` en `src/data/site.ts`); no se escribe en otro lado;
+     - en `CHANGELOG.md` (Keep a Changelog, en español), pasar `## [Sin publicar]` a `## [X.Y.Z] - AAAA-MM-DD` con la fecha del merge, dejar arriba un `## [Sin publicar]` vacío y actualizar los enlaces de comparación del pie (`[X.Y.Z]: …/compare/vANTERIOR...vX.Y.Z` y `[Sin publicar]: …/compare/vX.Y.Z...HEAD`);
+     - marcar la versión como "Publicada" en `specs/README.md`.
+   - Justo después del merge, con aprobación de Cristopher, crear un tag anotado sobre el commit de merge y publicarlo:
+     - `git switch main && git pull`
+     - `git tag -a vX.Y.Z <commit-de-merge> -m "vX.Y.Z"`
+     - `git push origin vX.Y.Z`
+   - Durante la versión, cada PR de tarea que cambie algo visible agrega su línea en `## [Sin publicar]`.
 7. **Commits**: estilo Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`), en español o inglés, pero consistente dentro de un PR.
 8. **Sin atribución de IA**: los commits **no** llevan trailers `Co-Authored-By:` de agentes y las descripciones de PR **no** llevan líneas como "Generated with Claude Code" ni similares. Esta regla tiene prioridad sobre la configuración por defecto de cualquier agente.
 
