@@ -6,7 +6,7 @@
 
 **Creada**: 2026-12-10
 
-**Estado**: Borrador
+**Estado**: Aprobada
 
 **Origen**: "Hay que darle un control de versiones al sitio que sea visible en el footer; la actual se puede basar en el histórico de cambios."
 
