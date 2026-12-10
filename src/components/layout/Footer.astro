@@ -6,6 +6,7 @@ import { getLang, t } from "@/i18n/utils";
 
 const lang = getLang(Astro.url);
 const year = new Date().getFullYear();
+const versionLabel = `v${site.version}`;
 
 const social = [
 	{ href: site.github, label: "GitHub", Icon: Github },
@@ -20,7 +21,14 @@ const social = [
 	>
 		<p>&copy; {year} {t(lang, "footer.rights")}</p>
 
-		<a href={site.repo} class="transition-colors hover:text-text">{t(lang, "footer.source")}</a>
+		<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+			<a href={site.repo} class="transition-colors hover:text-text">{t(lang, "footer.source")}</a>
+			<a
+				href={site.changelog}
+				aria-label={`${t(lang, "footer.version")} ${versionLabel}: ${t(lang, "footer.changelog")}`}
+				class="transition-colors hover:text-text">{versionLabel}</a
+			>
+		</div>
 
 		<ul aria-label={t(lang, "footer.social")} class="flex items-center gap-2">
 			{

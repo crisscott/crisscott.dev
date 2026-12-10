@@ -101,6 +101,8 @@ export const en: Record<UiKey, string> = {
 	"footer.rights": "Cristopher Scott",
 	"footer.source": "Site source on GitHub",
 	"footer.social": "Social and contact",
+	"footer.version": "Version",
+	"footer.changelog": "changelog on GitHub",
 
 	"home.title": "Cristopher Scott · Full-stack developer",
 	"home.description":
