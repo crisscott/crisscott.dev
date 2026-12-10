@@ -6,7 +6,7 @@ Principios que rigen todo cambio en este repo. Ninguna spec, plan o tarea puede 
 
 ### I. Primero la spec (Spec Kit)
 
-Todo cambio visible del sitio sigue el flujo **constitución → spec → plan → tareas → implementación** de GitHub Spec Kit (`/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-implement`).
+Todo cambio visible del sitio sigue el flujo **constitución → spec → plan → tareas → implementación** de GitHub Spec Kit (`/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`, `/speckit-implement`).
 
 - Cada versión del sitio tiene **una** spec en `specs/NNN-<tema>/spec.md`, con su `plan.md` y `tasks.md` al lado.
 - No se escribe código de una versión sin que su spec esté aprobada y su plan exista.
@@ -82,4 +82,4 @@ El stack, los comandos y las reglas de dependencias están en `AGENTS.md` y sigu
 - Toda enmienda se hace por PR, explica el motivo y sube la versión de la constitución: MAJOR si quita o cambia un principio, MINOR si agrega uno, PATCH si solo aclara redacción.
 - `/speckit-analyze` se corre antes de implementar cada versión para comprobar que spec, plan y tareas cumplen esta constitución.
 
-**Versión**: 1.0.0 | **Ratificada**: 2026-12-10 | **Última enmienda**: 2026-12-10
+**Versión**: 1.0.1 | **Ratificada**: 2026-12-10 | **Última enmienda**: 2026-12-10
