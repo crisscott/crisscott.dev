@@ -1,6 +1,6 @@
 # Portafolio de Cristopher Scott (crisscott.dev)
 
-Landing personal estática. Se está rediseñando para presentar a un developer que usa la IA como herramienta principal de desarrollo.
+Sitio personal estático. Se está reorientando a **notas técnicas y proyectos públicos** que la gente pueda leer y usar (ver `specs/README.md`).
 
 > **Este archivo es la fuente única de instrucciones para cualquier agente de IA** (Claude Code, Codex, etc.). `CLAUDE.md` solo lo importa; no dupliques reglas ahí.
 
@@ -10,7 +10,7 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 - Astro 7 (salida estática), islas de React 19, Tailwind CSS 4 vía `@tailwindcss/vite`.
 - Animaciones: solo CSS, pocas y una sola vez (ver "Movimiento" en `docs/design/direction.md`); `prefers-reduced-motion` las desactiva desde `global.css`. No hay librería de animación.
 - Íconos: `lucide-react` v1, que ya no trae íconos de marcas; GitHub y LinkedIn están en `src/components/ui/BrandIcons.tsx`. Nada de íconos desde CDNs: las tecnologías del stack van como texto.
-- Sistema de diseño "Nocturne Editorial": la referencia es `docs/design/direction.md` y los tokens viven en `src/styles/global.css`. Usa los utilitarios de los tokens (`bg-surface`, `text-muted`, `text-display`, `rounded-lg`, `bg-accent-gradient`…), no colores sueltos de Tailwind. El tema oscuro es el predeterminado (`.dark`/`.light` en `<html>`, aplicado sin parpadeo por `BaseLayout`).
+- Sistema de diseño "Nocturne Editorial" (vigente hasta v3.0.0, que lo reemplaza por la identidad verde pasto y café de `specs/002-visual-identity/`): la referencia es `docs/design/direction.md` y los tokens viven en `src/styles/global.css`. Usa los utilitarios de los tokens (`bg-surface`, `text-muted`, `text-display`, `rounded-lg`, `bg-accent-gradient`…), no colores sueltos de Tailwind. El tema oscuro es el predeterminado (`.dark`/`.light` en `<html>`, aplicado sin parpadeo por `BaseLayout`).
 - Espaciado: escala numérica de Tailwind (`p-6` = 24 px). **No** definir `--spacing-xs…3xl` en `@theme`: pisa `max-w-md`, `max-w-2xl`, etc. Une clases con `cn()` de `@/lib/cn`, que ya conoce los tokens propios.
 - Alias de imports: `@/` apunta a `src/` (por ejemplo `@/components/ui/Button.astro`).
 - Fuentes servidas desde el sitio con Fontsource: Space Grotesk (variable) e Instrument Serif (itálica, solo para énfasis).
@@ -38,18 +38,26 @@ Landing personal estática. Se está rediseñando para presentar a un developer 
 - **Nunca hacer commit ni push directo a `main`.** Todo entra por Pull Request.
 - `.github/workflows/ci.yml` corre audit, check y build en cada PR. No se hace merge si está en rojo.
 
-## Flujo de trabajo (desarrollo guiado por specs con IA)
+## Flujo de trabajo (GitHub Spec Kit)
 
-1. **Spec**: antes de construir algo grande, escribir o actualizar la spec en `docs/specs/<tema>.md`: objetivo, alcance, fuera de alcance y criterios de aceptación.
-2. **Plan**: dividir la spec en tareas pequeñas en `docs/plan.md`. Cada tarea cabe en un PR y se puede verificar por separado.
-3. **Ramas**:
+El proyecto sigue **GitHub Spec Kit** (v1.4.7, instalado para Claude Code en `.claude/skills/` y para Codex en `.agents/skills/`): constitución → spec → plan → tareas → implementación.
+
+- **Constitución**: `.specify/memory/constitution.md`. Son las reglas no negociables (fases pequeñas, solo proyectos públicos, Stitch con cambios puntuales, privacidad, SemVer visible). Manda sobre todo lo demás.
+- **Roadmap**: `specs/README.md`, con las versiones en orden. Cada versión es una carpeta `specs/NNN-<tema>/` con `spec.md`, `plan.md` y `tasks.md`.
+- **Comandos**: `/speckit-specify` (spec), `/speckit-clarify` (opcional, dudas de la spec), `/speckit-plan` (plan), `/speckit-tasks` (tareas), `/speckit-analyze` (revisión contra la constitución antes de implementar) y `/speckit-implement`.
+- **Historial**: la spec y el plan del rediseño v2 están en `docs/archive/v2/` solo como referencia.
+
+1. **Una versión a la vez**: se trabaja la siguiente versión de `specs/README.md` solo cuando la anterior está publicada.
+2. **Ramas**:
    - `main`: producción.
-   - `redesign/ai-first`: rama de integración del rediseño. Sale de `main` y se fusiona a `main` en un solo PR al terminar.
-   - Ramas de tarea que salen de la de integración y vuelven a ella por PR: `feat/<tema>`, `fix/<tema>`, `chore/<tema>`, `docs/<tema>`.
-4. **Implementar en partes pequeñas**: un cambio a la vez, `pnpm build` tras cada uno y revisión visual en el navegador cuando cambie la UI.
+   - `NNN-<tema>`: rama de integración de cada versión, con el nombre de su carpeta en `specs/`. Sale de `main` y vuelve a `main` en un solo PR al terminar.
+   - Ramas de tarea que salen de la de la versión y vuelven a ella por PR: `feat/<tema>`, `fix/<tema>`, `chore/<tema>`, `docs/<tema>`.
+3. **Implementar en partes pequeñas**: una tarea por PR, `pnpm check && pnpm build` tras cada una y revisión visual en el navegador cuando cambie la UI.
+4. **Diseño con Stitch**: una pantalla o un componente por generación, con como máximo 3 variantes por ronda. Al repo pasan valores, nunca el HTML exportado (detalle en `specs/002-visual-identity/spec.md`).
 5. **Revisión**: revisar el diff con el agente (por ejemplo `/code-review` en Claude Code o `/review` en Codex) antes de abrir o fusionar el PR.
-6. **Commits**: estilo Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`), en español o inglés, pero consistente dentro de un PR.
-7. **Sin atribución de IA**: los commits **no** llevan trailers `Co-Authored-By:` de agentes y las descripciones de PR **no** llevan líneas como "Generated with Claude Code" ni similares. Esta regla tiene prioridad sobre la configuración por defecto de cualquier agente.
+6. **Publicar una versión**: el PR final a `main` sube `version` en `package.json` y agrega su entrada en `CHANGELOG.md`. Tras el merge se crea el tag `vX.Y.Z` sobre el commit de merge.
+7. **Commits**: estilo Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`), en español o inglés, pero consistente dentro de un PR.
+8. **Sin atribución de IA**: los commits **no** llevan trailers `Co-Authored-By:` de agentes y las descripciones de PR **no** llevan líneas como "Generated with Claude Code" ni similares. Esta regla tiene prioridad sobre la configuración por defecto de cualquier agente.
 
 ## Convenciones de código
 
