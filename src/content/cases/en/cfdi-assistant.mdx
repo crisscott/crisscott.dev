@@ -1,0 +1,74 @@
+---
+title: CFDI Assistant, Mexican e-invoice validation that explains the errors
+summary: Open-source tool that validates CFDI 4.0 e-invoices against the official SAT rules and explains each error in plain language. It runs in the terminal or as an MCP server for agents such as Claude Code, and the AI only explains; it never decides whether an invoice is valid.
+role: Author and maintainer
+period: 2026 – present
+stack: [Java 25, Maven, Saxon-HE, Jackson 3, picocli, MCP Java SDK, Anthropic Java SDK, JUnit, GitHub Actions]
+aiRole: feature
+metrics:
+  - value: "23"
+    label: Finding codes, each with its own test invoice
+  - value: "261"
+    label: Automated tests in CI
+  - value: "0"
+    label: Data sent over the network without an API key
+featured: true
+order: 3
+lang: en
+translationKey: cfdi-assistant
+links:
+  - label: GitHub repository
+    href: https://github.com/crisscott/cfdi-assistant
+  - label: Release v0.1.0
+    href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.1.0
+  - label: Demo recorded in Claude Code
+    href: https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md
+---
+
+import { Image } from "astro:assets";
+import demo from "@/assets/cases/cfdi-assistant-demo.png";
+
+## Context
+
+In Mexico every invoice is a CFDI: an XML document that must match the tax authority's (SAT) schema, carry a valid digital seal and follow the Annex 20 rules for totals, taxes and catalogs. When something fails, validators tend to give technical messages that do not say what to fix.
+
+This is a personal, public project, built with fictitious data and the test certificate the SAT publishes.
+
+## Problem
+
+I wanted a tool that gives a **reliable** verdict and also an **understandable** explanation. A language model explains very well, but it cannot be the one deciding whether an invoice is valid: a mistake there has tax consequences. The challenge was to add AI without letting it change the result.
+
+## Solution
+
+I split the work into layers:
+
+1. **Deterministic validation** (`cfdi-core`, no network, no AI): secure XML parsing (no DTDs or external entities), the official XSD schemas, the cadena original from the SAT's official XSLT, RSA-SHA256 seal verification against the certificate, and the Annex 20 rules for totals, taxes and catalogs. Each finding has a stable code, such as `IMP-002`, and an Annex 20 reference.
+2. **Optional AI layer** (`cfdi-ai`): with an API key, Claude explains each finding and suggests a fix. It only receives the findings and the XML tag of the affected node, never the full invoice, the seal or the certificate. Its answer goes into separate fields of the report.
+3. **Two ways to use it**: a CLI with exit codes for scripts and CI, and an **MCP server** over stdio so Claude Code, Claude Desktop or Codex can use it as a tool.
+
+<figure class="my-10 flex flex-col gap-3">
+	<a href="https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md">
+		<Image
+			src={demo}
+			alt="Claude Code uses the MCP server to validate two CFDIs: the first is valid; for the second it explains error IMP-002, a 90.00 withholding where the line items add up to 100.00."
+			widths={[640, 960, 1500]}
+			sizes="(min-width: 1024px) 960px, 100vw"
+			class="rounded-lg border border-border"
+		/>
+	</a>
+	<figcaption class="text-sm text-muted">
+		Excerpt from the demo (in Spanish): Claude Code validates two invoices with the MCP server and explains the error. The full recording is in the repository.
+	</figcaption>
+</figure>
+
+## Result
+
+- Version **v0.1.0** released with its jars and SHA-256 checksums, built by a workflow that runs when a tag is created.
+- 23 finding codes in six groups (XML, schema, seal, totals, taxes and catalogs). Each one has a signed test invoice that triggers it and a test that checks it.
+- Without an API key it is fully functional and works offline. In the MCP server the AI is off by default, because the calling agent already explains the report.
+
+## The role of AI
+
+Here AI is a **product feature** with a clear limit: it explains, it does not decide. One test uses a "hostile" simulated model that declares the invoice valid, invents findings and repeats indexes, and checks that the verdict and findings come out identical with or without AI on every test invoice. If the API fails or is slow, the report is still delivered with the fixed messages.
+
+AI was also my development tool. I worked with spec-driven development: a spec with acceptance criteria, a plan of 15 tasks and one reviewed PR per task. I used AI agents to implement it, and I checked every SAT rule against the official Annex 20 text and its catalogs.
