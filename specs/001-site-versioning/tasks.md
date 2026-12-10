@@ -42,7 +42,7 @@ Toda tarea que abre un PR termina con estos dos pasos (Flujo de desarrollo de la
 
 **Prueba independiente**: pasos 1 a 5 de `quickstart.md`. Antes del PR final el footer muestra `v0.0.1`, y es lo esperado.
 
-- [ ] T001 [US1] Mostrar la versión en el footer, en este orden:
+- [x] T001 [US1] Mostrar la versión en el footer, en este orden:
   1. En `src/data/site.ts`, agregar `site.version` y `site.changelog` según `data-model.md` → Datos del sitio (`site.version`, `site.changelog`) y research.md §1–2: importar `package.json` como JSON (sin `process.env` ni `define`) y armar la URL con `site.repo`.
   2. En `src/i18n/es.ts` y `src/i18n/en.ts`, agregar `footer.version` y `footer.changelog` con los textos de la tabla "Claves de i18n nuevas" de `contracts/footer-version.md`.
   3. En `src/components/layout/Footer.astro`, agregar el enlace de la versión junto al de "Código del sitio en GitHub", cumpliendo las reglas C1 a C6 de `contracts/footer-version.md` (texto `v{site.version}`, `href={site.changelog}`, `aria-label` con `footer.version` y `footer.changelog`, misma clase que el enlace del código fuente).
@@ -59,19 +59,19 @@ Toda tarea que abre un PR termina con estos dos pasos (Flujo de desarrollo de la
 
 **Prueba independiente**: abrir `CHANGELOG.md` en GitHub y encontrar v1.0.0 a v2.1.1 con fecha, más la sección `[Sin publicar]` con lo de v2.2.0. Las 5 versiones con fecha, como pide la spec, se ven al terminar T004.
 
-- [ ] T002 [P] [US2] Crear `CHANGELOG.md` en la raíz en formato Keep a Changelog 1.1.0 en español, según `data-model.md` → Entrada del CHANGELOG (encabezado, grupos, enlace de comparación) y las fechas de research.md §5. Incluir `## [Sin publicar]` con lo de esta versión (versión en el footer, CHANGELOG, tags) y entradas para 2.1.1, 2.1.0, 2.0.0 y 1.0.0, resumidas de los PR #28, #26 y #25, `docs/archive/v2/` y el historial de `specs/README.md`, sin clientes, nombres internos ni métricas (Principio III). Seguir "Antes de abrir cada PR".
+- [x] T002 [P] [US2] Crear `CHANGELOG.md` en la raíz en formato Keep a Changelog 1.1.0 en español, según `data-model.md` → Entrada del CHANGELOG (encabezado, grupos, enlace de comparación) y las fechas de research.md §5. Incluir `## [Sin publicar]` con lo de esta versión (versión en el footer, CHANGELOG, tags) y entradas para 2.1.1, 2.1.0, 2.0.0 y 1.0.0, resumidas de los PR #28, #26 y #25, `docs/archive/v2/` y el historial de `specs/README.md`, sin clientes, nombres internos ni métricas (Principio III). Seguir "Antes de abrir cada PR".
 
 ---
 
 ## Fase 3: Proceso de publicación (FR-007)
 
-- [ ] T003 [P] Ampliar en `AGENTS.md` el punto "Publicar una versión" del flujo de trabajo: subir `version` en `package.json`, pasar `[Sin publicar]` a `[X.Y.Z] - AAAA-MM-DD` en `CHANGELOG.md` con su enlace de comparación, y, tras el merge, `git tag -a vX.Y.Z <merge> -m "vX.Y.Z"` y `git push origin vX.Y.Z`. Agregar en `specs/README.md` que una versión pasa a "Publicada" cuando tiene su tag. Seguir "Antes de abrir cada PR".
+- [x] T003 [P] Ampliar en `AGENTS.md` el punto "Publicar una versión" del flujo de trabajo: subir `version` en `package.json`, pasar `[Sin publicar]` a `[X.Y.Z] - AAAA-MM-DD` en `CHANGELOG.md` con su enlace de comparación, y, tras el merge, `git tag -a vX.Y.Z <merge> -m "vX.Y.Z"` y `git push origin vX.Y.Z`. Agregar en `specs/README.md` que una versión pasa a "Publicada" cuando tiene su tag. Seguir "Antes de abrir cada PR".
 
 ---
 
 ## Fase 4: Publicación de v2.2.0
 
-- [ ] T004 Preparar el PR final de `001-site-versioning` a `main`:
+- [x] T004 Preparar el PR final de `001-site-versioning` a `main`:
   1. `version` a `2.2.0` en `package.json` (`data-model.md` → Versión.version), `[Sin publicar]` a `[2.2.0] - <fecha del merge>` en `CHANGELOG.md` y el estado de 001 a "Publicada" en `specs/README.md`.
   2. Repetir los pasos 1 y 2 de `quickstart.md` buscando `v2.2.0`.
   3. Paso 7 de `quickstart.md`: Lighthouse móvil con `pnpm preview` sobre `/` y una nota, dentro del presupuesto del Principio VI y sin scripts nuevos (SC-004).

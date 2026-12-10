@@ -6,6 +6,8 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [2.2.0] - 2026-12-10
+
 ### Agregado
 
 - La versión del sitio se ve en el footer de todas las páginas, en español e inglés, y enlaza a este historial.
@@ -61,7 +63,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v2.1.1...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/crisscott/crisscott.dev/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/crisscott/crisscott.dev/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/crisscott/crisscott.dev/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/crisscott/crisscott.dev/compare/v1.0.0...v2.0.0
