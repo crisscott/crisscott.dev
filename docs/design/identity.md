@@ -212,10 +212,13 @@ Proyecto: `crisscott.dev v3` (`projects/17685696584201812217`).
 | --- | --- | --- |
 | T003, ronda 1 (2026-12-11) | `500a9147…` (Space Grotesk + Instrument Serif), `7c5fd200…` (Fraunces + Plus Jakarta Sans), `b9fbeb6e…` (Newsreader + DM Sans) | Descartadas: fondo café demasiado dominante y composición muy parecida a v2. Cumplió FR-007 (una variante con la pareja actual y dos con parejas propuestas). |
 
-| T003, ronda 2 (2026-12-11) | `69137af8…` "Campo de señales" (Geist + JetBrains Mono, base neutra) → ajustada en `1d67b546…` (unas 120 partículas, una sola "IA" verde) | **Aprobada** el 2026-12-11. La variante "Terminal" se pidió pero Stitch no la generó; la idea pasa a otra sección (ver abajo). La variante "Retícula" tampoco se generó y se descarta. |
+| T003, ronda 2 (2026-12-11) | `69137af8…` "Campo de señales" (Geist + JetBrains Mono, base neutra) → ajustada en `1d67b546…` (unas 120 partículas, una sola "IA" verde) | **Aprobada** el 2026-12-11. Las variantes "Terminal" (`3ed60572…`) y "Retícula" (`2075c049…`) llegaron tarde, cuando la solicitud ya había expirado. "Retícula" se descarta; "Terminal" no se usa en el hero, pero su ventana de terminal queda como referencia para otra sección (ver abajo). |
+
+| T004, derivadas (2026-12-11) | `b3a84b9c…` hero móvil (375 px, texto alineado a la izquierda), `c591ca2a…` hero en tema claro | Pendientes de aprobación. |
+| T004, hoja de componentes (2026-12-11) | Oscuro: pedida, pendiente de aparecer en el proyecto. Claro: por generar. | Pendientes. |
 
 Las rondas siguientes y las pantallas aprobadas se agregan aquí.
 
 ### Ideas para otras secciones
 
-- **Terminal de agente** (pedida por Cristopher para otra sección, no para el hero): una ventana de terminal plana (`surface`, borde de 1 px, radio 8 px, barra con tres puntos grises) que muestra en JetBrains Mono el registro breve de un agente, por ejemplo `$ agent run --target erp`, `✓ conectado a POS`, `✓ CFDI timbrado`, `→ sincronizando delivery…`, con las palomitas en verde y un punto café. Candidata para "Cómo trabajo" o para la página de un caso. Se diseña en Stitch como pieza aparte cuando toque esa sección; no entra en v3.0.0 salvo que se agregue a sus tareas.
+- **Terminal de agente** (pedida por Cristopher para otra sección, no para el hero): una ventana de terminal plana (`surface`, borde de 1 px, radio 8 px, barra con tres puntos grises) que muestra en JetBrains Mono el registro breve de un agente, por ejemplo `$ agent run --target erp`, `✓ conectado a POS`, `✓ CFDI timbrado`, `→ sincronizando delivery…`, con las palomitas en verde y un punto café. Candidata para "Cómo trabajo" o para la página de un caso. Referencia visual: la pantalla `3ed60572…` ("Portada - Variante Terminal"). Se ajusta en Stitch como pieza aparte cuando toque esa sección; no entra en v3.0.0 salvo que se agregue a sus tareas.
