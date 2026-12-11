@@ -8,9 +8,9 @@ Sitio personal estático. Se está reorientando a **notas técnicas y proyectos 
 
 - Node 26 LTS (`.nvmrc`). Usar `nvm use` antes de cualquier comando.
 - Astro 7 (salida estática), islas de React 19, Tailwind CSS 4 vía `@tailwindcss/vite`.
-- Animaciones: solo CSS, pocas y una sola vez (ver "Movimiento" en `docs/design/direction.md`); `prefers-reduced-motion` las desactiva desde `global.css`. No hay librería de animación.
+- Animaciones: solo CSS, pocas y una sola vez (ver "Movimiento" en `docs/design/identity.md`); `prefers-reduced-motion` las desactiva desde `global.css`. No hay librería de animación.
 - Íconos: `lucide-react` v1, que ya no trae íconos de marcas; GitHub y LinkedIn están en `src/components/ui/BrandIcons.tsx`. Nada de íconos desde CDNs: las tecnologías del stack van como texto.
-- Sistema de diseño "Nocturne Editorial" (vigente hasta v3.0.0, que lo reemplaza por la identidad verde pasto y café de `specs/002-visual-identity/`): la referencia es `docs/design/direction.md` y los tokens viven en `src/styles/global.css`. Usa los utilitarios de los tokens (`bg-surface`, `text-muted`, `text-display`, `rounded-lg`, `bg-accent-gradient`…), no colores sueltos de Tailwind. El tema oscuro es el predeterminado (`.dark`/`.light` en `<html>`, aplicado sin parpadeo por `BaseLayout`).
+- Sistema de diseño: la referencia es `docs/design/identity.md` (identidad verde pasto y café de v3.0.0, `specs/002-visual-identity/`) y los tokens viven en `src/styles/global.css`. Mientras v3.0.0 está en curso, `global.css` conserva los valores de "Nocturne Editorial" (archivada en `docs/archive/v2/direction.md`) hasta que la tarea T005 los reemplace. Usa los utilitarios de los tokens (`bg-surface`, `text-muted`, `text-display`, `rounded-lg`, `bg-accent-gradient`…), no colores sueltos de Tailwind. El tema oscuro es el predeterminado (`.dark`/`.light` en `<html>`, aplicado sin parpadeo por `BaseLayout`).
 - Espaciado: escala numérica de Tailwind (`p-6` = 24 px). **No** definir `--spacing-xs…3xl` en `@theme`: pisa `max-w-md`, `max-w-2xl`, etc. Une clases con `cn()` de `@/lib/cn`, que ya conoce los tokens propios.
 - Alias de imports: `@/` apunta a `src/` (por ejemplo `@/components/ui/Button.astro`).
 - Fuentes servidas desde el sitio con Fontsource: Space Grotesk (variable) e Instrument Serif (itálica, solo para énfasis).
