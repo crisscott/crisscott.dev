@@ -96,6 +96,7 @@ Medido con la fórmula de luminancia relativa. Mínimos: 4,5 para texto normal y
 | oscuro | `accent-to` / `bg` | 5.45 | 3 | AA |
 | oscuro | `signal` / `bg` | 5.94 | 3 | AA |
 | oscuro | `signal` / `surface` | 5.51 | 3 | AA |
+| oscuro | `signal` / `surface-2` (comentarios de código) | 5.00 | 4,5 | AA |
 | oscuro | `border-strong` / `bg` | 3.19 | 3 | AA |
 | claro | `text` / `bg` | 17.01 | 4,5 | AAA |
 | claro | `text` / `surface` | 17.77 | 4,5 | AAA |
@@ -112,12 +113,13 @@ Medido con la fórmula de luminancia relativa. Mínimos: 4,5 para texto normal y
 | claro | `accent-to` / `bg` | 6.81 | 3 | AA |
 | claro | `signal` / `bg` | 5.34 | 3 | AA |
 | claro | `signal` / `surface` | 5.58 | 3 | AA |
+| claro | `signal` / `surface-2` (comentarios de código) | 4.93 | 4,5 | AA |
 | claro | `border-strong` / `bg` | 3.15 | 3 | AA |
 
 Cuidados:
 
 - `accent-from` y `accent-to` de oscuro (`#6CC24A`, `#4C9A2A`) no sirven como texto sobre claro. En claro, el verde para texto es `link`.
-- `signal` es un color de detalle (puntos, bordes). No se usa para texto largo.
+- `signal` es un color de detalle (puntos, bordes). No se usa para texto largo; la única excepción son los comentarios en bloques de código sobre `surface-2`, que pasan 4,5:1. En el código, las cadenas van en `link` y el resto en `text` y `muted`.
 
 ## Tipografía
 
@@ -215,7 +217,7 @@ Proyecto: `crisscott.dev v3` (`projects/17685696584201812217`).
 | T003, ronda 2 (2026-12-11) | `69137af8…` "Campo de señales" (Geist + JetBrains Mono, base neutra) → ajustada en `1d67b546…` (unas 120 partículas, una sola "IA" verde) | **Aprobada** el 2026-12-11. Las variantes "Terminal" (`3ed60572…`) y "Retícula" (`2075c049…`) llegaron tarde, cuando la solicitud ya había expirado. "Retícula" se descarta; "Terminal" no se usa en el hero, pero su ventana de terminal queda como referencia para otra sección (ver abajo). |
 
 | T004, derivadas (2026-12-11) | `b3a84b9c…` hero móvil (375 px, texto alineado a la izquierda), `c591ca2a…` hero en tema claro | **Aprobadas** el 2026-12-11. En móvil el texto va alineado a la izquierda. |
-| T004, hoja de componentes (2026-12-11) | Oscuro: pedida, pendiente de aparecer en el proyecto. Claro: por generar. | Pendientes. |
+| T004, hoja de componentes (2026-12-11) | En dos pantallas por tema. Oscuro: `41a0bf66…` "Componentes 1 · Controles" (navbar, botones, etiquetas, enlaces, footer) y `a957d6e8…` "Componentes 2 · Contenido" (tarjetas y bloque de artículo). Claro: `c618f2c0…` "Componentes 2 · Contenido (claro)"; "Componentes 1 · Controles (claro)" pedida, la solicitud expiró antes de devolver la pantalla. La primera petición de hoja completa en oscuro también expiró y no apareció. | Pendientes de aprobación. |
 
 Las rondas siguientes y las pantallas aprobadas se agregan aquí.
 
