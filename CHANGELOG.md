@@ -15,6 +15,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 - Navbar con el logotipo `crisscott` en mono, enlace activo marcado y fondo que aparece al hacer scroll; etiquetas, footer e idioma en JetBrains Mono; enlaces "Ver todos los casos →" y "Leer el caso →" con flecha.
 - Bloques de código de los artículos con los colores de la identidad.
 - Favicon, ícono para iOS e imágenes para redes sociales (Open Graph) en español e inglés con la identidad nueva.
+- En desarrollo (`pnpm dev`) las notas en borrador aparecen con la etiqueta "Borrador" / "Draft"; en producción siguen sin publicarse.
 
 ## [2.2.0] - 2026-12-10
 

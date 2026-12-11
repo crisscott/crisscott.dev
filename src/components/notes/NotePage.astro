@@ -31,7 +31,8 @@ const { Content } = await render(entry);
 		href={localizePath("/rss.xml", lang)}
 	/>
 	<Fragment slot="header">
-		<p class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+		<p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+			{data.draft && <Tag status>{t(lang, "notes.draft")}</Tag>}
 			<span>
 				{t(lang, "note.published")}{" "}
 				<time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate, lang)}</time>
