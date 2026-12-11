@@ -56,7 +56,7 @@ export const MobileMenu = ({ links, openLabel, closeLabel, navLabel }: Props) =>
 				id={panelId}
 				aria-label={navLabel}
 				hidden={!open}
-				className="absolute inset-x-0 top-full border-b border-border bg-bg"
+				className="absolute inset-x-0 top-full border-y border-border bg-surface"
 			>
 				<ul className="container-page flex flex-col py-4">
 					{links.map((link) => (

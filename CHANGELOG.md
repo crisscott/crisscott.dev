@@ -11,6 +11,9 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 - Nueva identidad visual: base neutra (grafito en oscuro, blanco hueso en claro) con verde pasto como acento y café como color de detalle, en lugar de la paleta violeta y magenta de "Nocturne Editorial".
 - Tipografía: Geist para texto y títulos, y JetBrains Mono para código; reemplazan a Space Grotesk e Instrument Serif.
 - Esquinas más rectas en botones (8 px) y tarjetas (12 px).
+- Hero nuevo "Campo de señales": titular centrado sobre un campo de partículas que derivan despacio (quieto con movimiento reducido), píldora de disponibilidad y fila de dominios. Reemplaza a la constelación.
+- Navbar con el logotipo `crisscott` en mono, enlace activo marcado y fondo que aparece al hacer scroll; etiquetas, footer e idioma en JetBrains Mono; enlaces "Ver todos los casos →" y "Leer el caso →" con flecha.
+- Bloques de código de los artículos con los colores de la identidad.
 
 ## [2.2.0] - 2026-12-10
 

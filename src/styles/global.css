@@ -22,7 +22,6 @@
 	--nc-accent-to: #4c9a2a;
 	--nc-link: #8fd46e;
 	--nc-signal: #b98457;
-	--nc-signal-outline: transparent;
 	--nc-on-accent: #0e0f10;
 }
 
@@ -39,7 +38,6 @@
 	--nc-accent-to: #2e6418;
 	--nc-link: #2e6418;
 	--nc-signal: #8b5e3c;
-	--nc-signal-outline: transparent;
 	--nc-on-accent: #ffffff;
 }
 
@@ -212,16 +210,35 @@
 		border-radius: var(--radius-sm);
 		background: var(--color-surface-2);
 	}
+	/* Bloques de código: Shiki con el tema `css-variables` (astro.config.mjs) toma estos colores. */
+	.prose-nc pre {
+		--astro-code-foreground: var(--color-text);
+		--astro-code-background: var(--color-surface-2);
+		--astro-code-token-comment: var(--color-signal);
+		--astro-code-token-string: var(--color-link);
+		--astro-code-token-string-expression: var(--color-link);
+		--astro-code-token-keyword: var(--color-text);
+		--astro-code-token-constant: var(--color-text);
+		--astro-code-token-function: var(--color-text);
+		--astro-code-token-parameter: var(--color-muted);
+		--astro-code-token-punctuation: var(--color-muted);
+		--astro-code-token-link: var(--color-link);
+		overflow-x: auto;
+		padding: 1em 1.25em;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-surface-2);
+		font-size: 0.875rem;
+		line-height: 1.6;
+	}
+	.prose-nc pre code {
+		padding: 0;
+		background: none;
+		font-size: inherit;
+	}
 	.prose-nc blockquote {
 		border-left: 2px solid var(--color-border-strong);
 		padding-left: 1em;
 		color: var(--color-muted);
-	}
-}
-
-/* Constelación del hero de v2: el trazo se dibuja una vez al cargar. Se quita en T006 con el campo de partículas. */
-@keyframes constellation-draw {
-	to {
-		stroke-dashoffset: 0;
 	}
 }

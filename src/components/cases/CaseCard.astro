@@ -58,8 +58,8 @@ const aiRoleKey: UiKey = `case.aiRole.${data.aiRole}`;
 		}
 	</ul>
 	<div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm font-semibold">
-		<a href={href} aria-describedby={headingId} class="text-link underline underline-offset-4">
-			{t(lang, "cases.read")}
+		<a href={href} aria-describedby={headingId} class="text-link underline-offset-4 hover:underline">
+			{t(lang, "cases.read")} <span aria-hidden="true">→</span>
 		</a>
 		{
 			translation && (
