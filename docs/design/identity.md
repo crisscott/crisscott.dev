@@ -214,7 +214,7 @@ Proyecto: `crisscott.dev v3` (`projects/17685696584201812217`).
 
 | T003, ronda 2 (2026-12-11) | `69137af8…` "Campo de señales" (Geist + JetBrains Mono, base neutra) → ajustada en `1d67b546…` (unas 120 partículas, una sola "IA" verde) | **Aprobada** el 2026-12-11. Las variantes "Terminal" (`3ed60572…`) y "Retícula" (`2075c049…`) llegaron tarde, cuando la solicitud ya había expirado. "Retícula" se descarta; "Terminal" no se usa en el hero, pero su ventana de terminal queda como referencia para otra sección (ver abajo). |
 
-| T004, derivadas (2026-12-11) | `b3a84b9c…` hero móvil (375 px, texto alineado a la izquierda), `c591ca2a…` hero en tema claro | Pendientes de aprobación. |
+| T004, derivadas (2026-12-11) | `b3a84b9c…` hero móvil (375 px, texto alineado a la izquierda), `c591ca2a…` hero en tema claro | **Aprobadas** el 2026-12-11. En móvil el texto va alineado a la izquierda. |
 | T004, hoja de componentes (2026-12-11) | Oscuro: pedida, pendiente de aparecer en el proyecto. Claro: por generar. | Pendientes. |
 
 Las rondas siguientes y las pantallas aprobadas se agregan aquí.
