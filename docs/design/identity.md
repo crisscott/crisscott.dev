@@ -121,10 +121,12 @@ Cuidados:
 
 ## Tipografía
 
-**Candidata** (se decide en la ronda 2 del hero de T003):
+**Elegida en T003 (ronda 2, 2026-12-11)**:
 
-- La ronda 1 ya probó la pareja actual (Space Grotesk + Instrument Serif) y dos parejas editoriales con serif; ninguna convenció.
-- La ronda 2 explora una sans técnica para texto y titulares con una monoespaciada para etiquetas, metadatos y código (por ejemplo Geist + Geist Mono, o Space Grotesk + JetBrains Mono). La serif itálica deja de ser obligatoria.
+- **Geist** (variable) para texto, titulares y UI.
+- **JetBrains Mono** (variable) solo para etiquetas, metadatos, el logotipo `crisscott` y código.
+- Sustituyen a Space Grotesk e Instrument Serif. La ronda 1 probó esa pareja y otras dos editoriales con serif, y ninguna convenció. La serif itálica desaparece: el énfasis del titular es solo color.
+- Paquetes: `@fontsource-variable/geist` y `@fontsource-variable/jetbrains-mono` (OFL-1.1); se instalan en T005.
 
 Reglas para cualquier pareja: como máximo dos familias, con licencia OFL, servidas desde el sitio con Fontsource (`woff2`, subset latino) y sin CDNs.
 
@@ -169,12 +171,20 @@ Son los de v2; la hoja de componentes de T004 puede ajustarlos.
 
 ## Hero
 
-La constelación de v2 se reemplaza por un **campo de partículas**: puntos pequeños sobre el fondo neutro, casi todos en `muted` con baja opacidad y unos pocos en verde (`accent-from`/`link`) y café (`signal`). La composición exacta sale de la ronda de T003 (ver "Referencias").
+La constelación de v2 se reemplaza por un **campo de partículas**: puntos pequeños sobre el fondo neutro, casi todos en `muted` con baja opacidad y unos pocos en verde (`accent-from`/`link`) y café (`signal`). Variante aprobada en T003: **"Campo de señales"** (ver "Stitch").
+
+Composición:
+
+- Navbar mínima y transparente: `crisscott` en mono con un punto verde a la izquierda; enlaces, idioma y tema a la derecha.
+- Hero a pantalla completa, todo centrado: etiqueta mono en píldora con punto café ("Disponible para proyectos"), titular de unos 64 px en Geist 600 con tracking ajustado, párrafo en `muted` y los dos botones.
+- Solo la primera "IA" del titular lleva el degradado verde; la segunda va en `text`.
+- Detrás, a todo lo ancho: retícula de líneas al 4 % y una red de unas 120 partículas unidas por líneas finas (blanco al 10–14 %), más densa en las esquinas. Un velo radial del color `bg` deja limpia la zona del texto.
+- Al pie del hero, una fila en mono gris: "POS · ERP · CFDI · Delivery · Agentes de IA". Reemplaza a la constelación de v2, que se quita junto con `Constellation.astro` en T006.
 
 Reglas del campo:
 
 - Solo CSS: elementos posicionados (o un SVG inline) con `@keyframes`, sin canvas, sin librerías y sin JavaScript para animar.
-- Entre 40 y 80 partículas en escritorio y la mitad en móvil. No tapan el texto: el titular queda sobre una zona despejada o con un velo de `bg`.
+- Unas 120 partículas en escritorio y la mitad en móvil; en CSS solo derivan unas 40, el resto (y las líneas) va en un SVG quieto. No tapan el texto: el titular queda sobre una zona despejada o con un velo de `bg`.
 - Decorativo: `aria-hidden="true"` y sin contenido que haya que leer.
 - No cuenta como LCP ni mueve el layout (posición absoluta, sin CLS).
 
@@ -202,4 +212,10 @@ Proyecto: `crisscott.dev v3` (`projects/17685696584201812217`).
 | --- | --- | --- |
 | T003, ronda 1 (2026-12-11) | `500a9147…` (Space Grotesk + Instrument Serif), `7c5fd200…` (Fraunces + Plus Jakarta Sans), `b9fbeb6e…` (Newsreader + DM Sans) | Descartadas: fondo café demasiado dominante y composición muy parecida a v2. Cumplió FR-007 (una variante con la pareja actual y dos con parejas propuestas). |
 
+| T003, ronda 2 (2026-12-11) | `69137af8…` "Campo de señales" (Geist + JetBrains Mono, base neutra) → ajustada en `1d67b546…` (unas 120 partículas, una sola "IA" verde) | **Aprobada** el 2026-12-11. La variante "Terminal" se pidió pero Stitch no la generó; la idea pasa a otra sección (ver abajo). La variante "Retícula" tampoco se generó y se descarta. |
+
 Las rondas siguientes y las pantallas aprobadas se agregan aquí.
+
+### Ideas para otras secciones
+
+- **Terminal de agente** (pedida por Cristopher para otra sección, no para el hero): una ventana de terminal plana (`surface`, borde de 1 px, radio 8 px, barra con tres puntos grises) que muestra en JetBrains Mono el registro breve de un agente, por ejemplo `$ agent run --target erp`, `✓ conectado a POS`, `✓ CFDI timbrado`, `→ sincronizando delivery…`, con las palomitas en verde y un punto café. Candidata para "Cómo trabajo" o para la página de un caso. Se diseña en Stitch como pieza aparte cuando toque esa sección; no entra en v3.0.0 salvo que se agregue a sus tareas.
