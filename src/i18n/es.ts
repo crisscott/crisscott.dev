@@ -100,6 +100,8 @@ export const es = {
 	"footer.rights": "Cristopher Scott",
 	"footer.source": "Código del sitio en GitHub",
 	"footer.social": "Redes y contacto",
+	"footer.version": "Versión",
+	"footer.changelog": "historial de cambios en GitHub",
 
 	"home.title": "Cristopher Scott · Desarrollador fullstack",
 	"home.description":

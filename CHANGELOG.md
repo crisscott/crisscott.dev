@@ -1,0 +1,71 @@
+# Historial de cambios
+
+Todos los cambios relevantes de crisscott.dev se anotan aquí.
+
+El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0/) y el sitio usa [Versionado Semántico](https://semver.org/lang/es/). La versión publicada se ve en el footer de todas las páginas.
+
+## [Sin publicar]
+
+## [2.2.0] - 2026-12-10
+
+### Agregado
+
+- La versión del sitio se ve en el footer de todas las páginas, en español e inglés, y enlaza a este historial.
+- Este `CHANGELOG.md`, con el historial desde v1.0.0.
+- Tags `vX.Y.Z` en git para cada versión publicada.
+
+## [2.1.1] - 2026-12-10
+
+### Cambiado
+
+- El proyecto se renombra a `crisscott.dev`: nombre del paquete y enlace al repositorio en el footer.
+
+## [2.1.0] - 2026-12-10
+
+### Agregado
+
+- Caso de estudio del Asistente CFDI, proyecto propio y público, en español e inglés, con enlaces al repositorio, a su release v0.1.0 y a una demo grabada.
+
+### Cambiado
+
+- El Asistente CFDI pasa a los casos destacados de la portada.
+
+## [2.0.0] - 2026-12-05
+
+Rediseño completo del sitio.
+
+### Agregado
+
+- Sitio bilingüe: español en `/` e inglés en `/en/`, con selector de idioma y `hreflang`.
+- Sistema de diseño "Nocturne Editorial" con tema oscuro por omisión y tema claro.
+- Portada con presentación, forma de trabajo, casos destacados, stack técnico y de IA, experiencia y contacto.
+- Sección de casos de estudio con índice y cuatro casos en español e inglés.
+- Colección de notas con índice y RSS por idioma, lista para la primera nota.
+- SEO: URL canónica, Open Graph por idioma, sitemap, `robots.txt` y página 404 bilingüe.
+- CI en cada Pull Request: auditoría de dependencias, revisión de tipos y build.
+
+### Cambiado
+
+- La identidad pasa a la de un desarrollador fullstack que usa la IA como herramienta principal y la integra en sistemas empresariales.
+- Node 26 LTS y dependencias al día (Astro 7, React 19).
+- npm se reemplaza por pnpm 12, con antigüedad mínima de 7 días para las dependencias, sin scripts de instalación y con política de confianza `no-downgrade`.
+- Las fuentes se sirven desde el propio sitio; no hay íconos desde CDNs.
+- El CV descargable ya no incluye el teléfono.
+
+### Eliminado
+
+- La plantilla anterior y la librería de animaciones (`framer-motion`).
+
+## [1.0.0] - 2025-11-23
+
+### Agregado
+
+- Primera versión del sitio: una landing con terminal animada, construida con Astro.
+- Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
+
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/crisscott/crisscott.dev/compare/v2.1.1...v2.2.0
+[2.1.1]: https://github.com/crisscott/crisscott.dev/compare/v2.1.0...v2.1.1
+[2.1.0]: https://github.com/crisscott/crisscott.dev/compare/v2.0.0...v2.1.0
+[2.0.0]: https://github.com/crisscott/crisscott.dev/compare/v1.0.0...v2.0.0
+[1.0.0]: https://github.com/crisscott/crisscott.dev/releases/tag/v1.0.0
