@@ -6,6 +6,12 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Nueva identidad visual: base neutra (grafito en oscuro, blanco hueso en claro) con verde pasto como acento y café como color de detalle, en lugar de la paleta violeta y magenta de "Nocturne Editorial".
+- Tipografía: Geist para texto y títulos, y JetBrains Mono para código; reemplazan a Space Grotesk e Instrument Serif.
+- Esquinas más rectas en botones (8 px) y tarjetas (12 px).
+
 ## [2.2.0] - 2026-12-10
 
 ### Agregado
