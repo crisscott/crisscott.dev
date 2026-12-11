@@ -2,7 +2,7 @@
 
 Referencia de diseño del sitio desde v3.0.0 (`specs/002-visual-identity/`). Reemplaza a "Nocturne Editorial", que queda en `docs/archive/v2/direction.md`.
 
-**Estado**: segunda dirección (2026-12-11). La primera ronda del hero en T003 se descartó: el café pesaba demasiado como fondo y el hero se parecía al de v2. Ahora la base es neutra (grafito y blanco hueso) y el verde pasto y el café son colores complementarios. Es la entrada del design system de Stitch; las rondas de T003 y T004 pueden ajustar valores, y cuando lo hagan se actualizan aquí junto con la tabla de contraste.
+**Estado**: aprobada (T004, 2026-12-11). La primera dirección, con fondos café, se descartó en la ronda 1 de T003 porque el café pesaba demasiado y el hero se parecía al de v2. La base es neutra (grafito y blanco hueso) y el verde pasto y el café son complementarios. Estos valores son los que T005 lleva a `global.css`; si después cambia alguno, se actualiza aquí junto con la tabla de contraste.
 
 - **Origen**: "Mis colores preferidos son el verde pasto y un café no tan oscuro."
 - **Para qué sirve el sitio**: notas técnicas y proyectos públicos que la gente lea y use. La identidad tiene que facilitar la lectura antes que llamar la atención.
@@ -132,16 +132,16 @@ Cuidados:
 
 Reglas para cualquier pareja: como máximo dos familias, con licencia OFL, servidas desde el sitio con Fontsource (`woff2`, subset latino) y sin CDNs.
 
-La escala conserva los roles actuales; los valores pueden cambiar con la variante elegida.
+Escala aprobada en T004 (mismos roles que v2; cambian tamaños, pesos y tracking):
 
-| Rol | Escritorio | Móvil (< 768 px) | Peso | Interlineado |
-| --- | --- | --- | --- | --- |
-| `display` | 56 px | 36 px | 700 | 1.1 |
-| `h2` | 36 px | 28 px | 700 | 1.2 |
-| `h3` | 24 px | 20 px | 600 | 1.33 |
-| `body-lg` | 18 px | 18 px | 400 | 1.55 (1.7 en artículos) |
-| `body` | 16 px | 16 px | 400 | 1.5 |
-| `label` | 12 px | 12 px | 500 | 1.33 |
+| Rol | Familia | Escritorio | Móvil (< 768 px) | Peso | Interlineado | Tracking |
+| --- | --- | --- | --- | --- | --- | --- |
+| `display` | Geist | 64 px | 36 px | 600 | 1.05 | -0.03em |
+| `h2` | Geist | 36 px | 28 px | 600 | 1.2 | -0.02em |
+| `h3` | Geist | 24 px | 20 px | 600 | 1.3 | -0.01em |
+| `body-lg` | Geist | 18 px | 18 px | 400 | 1.6 (1.7 en artículos) | 0 |
+| `body` | Geist | 16 px | 16 px | 400 | 1.5 | 0 |
+| `label` | JetBrains Mono | 12 px | 12 px | 500 | 1.33 | 0 |
 
 Títulos y etiquetas en sentence case, nunca en mayúsculas sostenidas.
 
@@ -154,22 +154,28 @@ Sin cambios respecto a v2: base de 4 px (escala numérica de Tailwind), contened
 | Token | Valor | Uso |
 | --- | --- | --- |
 | `sm` | 4 px | Código en línea, detalles |
-| `md` | 12 px | Botones, inputs, chips |
-| `lg` | 16 px | Tarjetas |
-| `xl` | 20 px | Tarjetas destacadas, panel del hero |
+| `md` | 8 px | Botones, inputs, chips, bloques de código |
+| `lg` | 12 px | Tarjetas |
+| `xl` | 16 px | Paneles grandes (reserva; ninguna pieza aprobada lo usa todavía) |
 | `full` | 9999 px | Píldoras, puntos de estado |
 
-Son los de v2; la hoja de componentes de T004 puede ajustarlos.
+Ajustados en T004: más rectos que en v2 (botones de 12 a 8 px, tarjetas de 16 a 12 px). Ya no hay panel en el hero.
 
 ## Componentes de referencia
 
-- **Botón primario**: degradado `accent-from` → `accent-to` a 135°, texto `on-accent` semibold, radio `md`; en hover, halo de `accent-from` al 35 %.
-- **Botón secundario**: `surface` con borde `border-strong`; en hover pasa a `surface-2`.
-- **Tarjeta**: `surface`, borde `border`, radio `lg`, padding de 24 px; en hover, borde `signal` al 35 %.
-- **Etiqueta**: `surface-2`, texto `muted`, radio `md` o píldora, con punto de estado `signal` de 6 px.
-- **Enlace**: `link`, subrayado con offset de 0,2em en artículos.
+Aprobados en la hoja de componentes de T004 (ver "Stitch").
+
+- **Navbar**: `crisscott` en JetBrains Mono con punto `accent-from` de 6 px; enlaces en `muted`, el activo en `link` con subrayado de 2 px; separador vertical antes de idioma y tema. En reposo es transparente; con scroll pasa a `surface` con borde inferior `border`.
+- **Botón primario**: degradado `accent-from` → `accent-to` a 135°, texto `on-accent` en Geist 600, radio `md`; en hover, halo de `accent-from` al 35 %; en foco, el contorno general.
+- **Botón secundario**: `surface` con borde `border-strong` y texto `text`; en hover pasa a `surface-2`.
+- **Enlace con flecha**: `link` con "→" al final, sin subrayado ("Ver todos los casos →", "Leer el caso →").
+- **Tarjeta de caso**: `surface`, borde `border`, radio `lg`, padding de 24 px; título `h3`, una línea en `muted`, fila de etiquetas y enlace con flecha. En hover, borde `signal` al 35 %.
+- **Tarjeta de nota**: igual, con metadatos en `label` (`2026-12-11 · 6 min`) sobre el título.
+- **Etiqueta**: JetBrains Mono 12 px sobre `surface-2`, borde `border`, radio `md`, con punto `signal` de 6 px. La píldora de estado usa radio `full`.
+- **Enlace en texto**: `link`, subrayado con offset de 0,2em.
 - **Foco visible**: contorno de 2 px en `link` con offset de 3 px, en ambos temas.
-- **Artículo**: código en `surface-2`, citas con borde izquierdo `border-strong` y texto `muted`, marcadores de lista en `muted`.
+- **Artículo** (columna de 42rem): `h2` y `body-lg` con interlineado 1.7; viñetas en `muted`; cita con borde izquierdo de 2 px `border-strong` y texto `muted` sin cursiva; código en línea en `surface-2` con radio `sm`; bloque de código en `surface-2`, borde `border`, radio `md`, texto en `text`/`muted`, cadenas en `link` y comentarios en `signal`.
+- **Footer**: borde superior `border`; "© 2026 Cristopher Scott" en `muted` a la izquierda; GitHub, LinkedIn, código fuente y la versión en JetBrains Mono `muted` a la derecha.
 
 ## Hero
 
@@ -217,7 +223,7 @@ Proyecto: `crisscott.dev v3` (`projects/17685696584201812217`).
 | T003, ronda 2 (2026-12-11) | `69137af8…` "Campo de señales" (Geist + JetBrains Mono, base neutra) → ajustada en `1d67b546…` (unas 120 partículas, una sola "IA" verde) | **Aprobada** el 2026-12-11. Las variantes "Terminal" (`3ed60572…`) y "Retícula" (`2075c049…`) llegaron tarde, cuando la solicitud ya había expirado. "Retícula" se descarta; "Terminal" no se usa en el hero, pero su ventana de terminal queda como referencia para otra sección (ver abajo). |
 
 | T004, derivadas (2026-12-11) | `b3a84b9c…` hero móvil (375 px, texto alineado a la izquierda), `c591ca2a…` hero en tema claro | **Aprobadas** el 2026-12-11. En móvil el texto va alineado a la izquierda. |
-| T004, hoja de componentes (2026-12-11) | En dos pantallas por tema. Oscuro: `41a0bf66…` "Componentes 1 · Controles" (navbar, botones, etiquetas, enlaces, footer) y `a957d6e8…` "Componentes 2 · Contenido" (tarjetas y bloque de artículo). Claro: `c618f2c0…` "Componentes 2 · Contenido (claro)"; "Componentes 1 · Controles (claro)" pedida, la solicitud expiró antes de devolver la pantalla. La primera petición de hoja completa en oscuro también expiró y no apareció. | Pendientes de aprobación. |
+| T004, hoja de componentes (2026-12-11) | En dos pantallas por tema. Oscuro: `41a0bf66…` "Componentes 1 · Controles" (navbar, botones, etiquetas, enlaces, footer) y `a957d6e8…` "Componentes 2 · Contenido" (tarjetas y bloque de artículo). Claro: `c618f2c0…` "Componentes 2 · Contenido (claro)"; "Componentes 1 · Controles (claro)" pedida, la solicitud expiró antes de devolver la pantalla. La primera petición de hoja completa en oscuro también expiró y no apareció. | **Aprobada** el 2026-12-11. "Componentes 1 · Controles (claro)" no llegó a aparecer en el proyecto; sus valores salen de la paleta clara, ya aprobada con el hero claro y "Componentes 2 · Contenido (claro)". |
 
 Las rondas siguientes y las pantallas aprobadas se agregan aquí.
 
