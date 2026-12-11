@@ -84,6 +84,7 @@ export const es = {
 
 	"a11y.skipToContent": "Saltar al contenido",
 
+	"notes.draft": "Borrador",
 	"nav.label": "Principal",
 	"nav.home": "Inicio",
 	"nav.howIWork": "Cómo trabajo",

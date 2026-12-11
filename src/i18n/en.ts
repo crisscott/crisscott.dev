@@ -85,6 +85,7 @@ export const en: Record<UiKey, string> = {
 
 	"a11y.skipToContent": "Skip to content",
 
+	"notes.draft": "Draft",
 	"nav.label": "Main",
 	"nav.home": "Home",
 	"nav.howIWork": "How I work",
