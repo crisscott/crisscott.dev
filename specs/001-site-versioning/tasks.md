@@ -76,7 +76,7 @@ Toda tarea que abre un PR termina con estos dos pasos (Flujo de desarrollo de la
   2. Repetir los pasos 1 y 2 de `quickstart.md` buscando `v2.2.0`.
   3. Paso 7 de `quickstart.md`: Lighthouse móvil con `pnpm preview` sobre `/` y una nota, dentro del presupuesto del Principio VI y sin scripts nuevos (SC-004).
   4. Seguir "Antes de abrir cada PR".
-- [ ] T005 Justo después del merge de T004 y con aprobación de Cristopher, crear los tags anotados de `data-model.md` → Tag de git (`v1.0.0`, `v2.0.0`, `v2.1.0`, `v2.1.1` y `v2.2.0` sobre el commit de merge), publicarlos con `git push origin <tags>` y comprobar el paso 6 de `quickstart.md` (exactamente 5 tags, SC-002). Hasta este paso, los enlaces de comparación del CHANGELOG apuntan a tags que aún no existen.
+- [x] T005 Justo después del merge de T004 y con aprobación de Cristopher, crear los tags anotados de `data-model.md` → Tag de git (`v1.0.0`, `v2.0.0`, `v2.1.0`, `v2.1.1` y `v2.2.0` sobre el commit de merge), publicarlos con `git push origin <tags>` y comprobar el paso 6 de `quickstart.md` (exactamente 5 tags, SC-002). Hasta este paso, los enlaces de comparación del CHANGELOG apuntan a tags que aún no existen.
 
 ---
 
