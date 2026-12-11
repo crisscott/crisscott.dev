@@ -17,6 +17,10 @@ export default defineConfig({
 		locales: ["es", "en"],
 		routing: { prefixDefaultLocale: false },
 	},
+	// Bloques de código con colores de los tokens: global.css (.prose-nc pre) define las variables.
+	markdown: {
+		shikiConfig: { theme: "css-variables" },
+	},
 	integrations: [
 		react(),
 		mdx(),

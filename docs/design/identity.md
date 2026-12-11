@@ -1,0 +1,254 @@
+# Identidad visual: verde pasto y café
+
+Referencia de diseño del sitio desde v3.0.0 (`specs/002-visual-identity/`). Reemplaza a "Nocturne Editorial", que queda en `docs/archive/v2/direction.md`.
+
+**Estado**: aprobada (T004, 2026-12-11). La primera dirección, con fondos café, se descartó en la ronda 1 de T003 porque el café pesaba demasiado y el hero se parecía al de v2. La base es neutra (grafito y blanco hueso) y el verde pasto y el café son complementarios. Estos valores son los que T005 lleva a `global.css`; si después cambia alguno, se actualiza aquí junto con la tabla de contraste.
+
+- **Origen**: "Mis colores preferidos son el verde pasto y un café no tan oscuro."
+- **Para qué sirve el sitio**: notas técnicas y proyectos públicos que la gente lea y use. La identidad tiene que facilitar la lectura antes que llamar la atención.
+- **Lo que no se copia de Stitch**: el HTML exportado no entra al repo. Solo pasan los valores de este documento.
+
+## Principios
+
+1. **Base neutra, color con intención.** Fondos y texto en grises neutros (grafito en oscuro, blanco hueso en claro). El verde y el café no tiñen superficies grandes: aparecen en puntos, líneas, partículas y unas pocas palabras. El texto largo es lo más importante de la página.
+2. **Dos complementarios, un acento.** El verde pasto es el acento (acción, estado activo, énfasis). El café es el complementario de detalle (puntos de estado, partículas, bordes en hover). Ninguno es color de fondo. No hay tercer color.
+3. **El verde se gana su lugar.** El degradado verde se reserva para el botón principal, la palabra destacada del titular y los indicadores activos.
+4. **Dos verdes con funciones distintas.** El de acento vive en superficies, íconos y texto grande; el "para texto" (`link`) es el único verde para texto normal. El verde pasto `#4C9A2A` contra blanco da unos 3,6:1, así que no se usa para texto pequeño sobre claro.
+5. **Oscuro por defecto.** El tema oscuro sigue siendo el predeterminado; el claro es una versión fiel, no otro diseño.
+6. **Profundidad por tonos, no por sombras.** Cada superficie sube un tono y lleva un borde de 1 px. La única sombra es el halo suave del botón principal.
+7. **Contraste AA en ambos temas.** Cada pareja de la tabla se mide antes de usarse.
+
+## Referencias (research de sitios tech/dev, 2026-12-11)
+
+Lo que se toma de cada uno, no su diseño:
+
+| Sitio | Qué se toma |
+| --- | --- |
+| [Supabase](https://supabase.com) | Base casi negra neutra con un solo verde como acento: el verde destaca porque ocupa poco. Es el caso más cercano a esta paleta. |
+| [Linear](https://linear.app) | Titular corto y grande, mucho espacio negativo, color solo en detalles. |
+| [Vercel](https://vercel.com) | Retícula de líneas finas como fondo y tipografía sans + mono. |
+| [Resend](https://resend.com) | Hero con un solo objeto visual fuerte sobre fondo neutro. |
+| [GitHub](https://github.com/home) | Partículas y puntos como metáfora de actividad y conexiones. |
+| Portafolios personales ([Brittany Chiang](https://brittanychiang.com), [Lee Robinson](https://leerob.com)) | En un sitio personal el nombre, una frase y un CTA bastan; el resto es contenido. |
+
+Patrones comunes en estas referencias, según el [estudio de Evil Martians de 100 landing pages de dev tools](https://evilmartians.com/chronicles/we-studied-100-devtool-landing-pages-here-is-what-actually-works-in-2025): oscuro por defecto, hero centrado o con un solo objeto visual, texto sin tono de venta, y etiquetas en monoespaciada como detalle técnico. Las bento grids ya se ven como tendencia gastada, así que se evitan.
+
+Para las partículas: con menos de unas 50 a 80, elementos con animación CSS escalonada bastan y no ocupan el hilo principal; el canvas solo compensa con cientos o miles. Con movimiento reducido se muestra un fotograma quieto en lugar de quitar el campo ([web.dev, prefers-reduced-motion](https://web.dev/articles/prefers-reduced-motion)).
+
+## Paleta
+
+### Oscuro (por defecto)
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `bg` | `#0E0F10` | Lienzo: grafito casi negro, neutro |
+| `surface` | `#16181A` | Tarjetas, navbar |
+| `surface-2` | `#1F2124` | Hover, paneles anidados, chips, código |
+| `text` | `#EDEDEB` | Titulares y texto principal |
+| `muted` | `#A3A4A6` | Descripciones y metadatos |
+| `border` | `rgb(237 237 235 / 0.08)` | Bordes decorativos, líneas de la retícula |
+| `border-strong` | `rgb(237 237 235 / 0.38)` | Bordes de controles (≥ 3:1) |
+| `accent-from` | `#6CC24A` | Inicio del degradado (verde pasto claro) |
+| `accent-to` | `#4C9A2A` | Fin del degradado (verde pasto) |
+| `link` | `#8FD46E` | Enlaces, estado activo y foco |
+| `signal` | `#B98457` | Café: puntos de estado, partículas, borde de tarjeta en hover |
+| `on-accent` | `#0E0F10` | Texto sobre el degradado |
+
+### Claro
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `bg` | `#FAFAF9` | Lienzo blanco hueso |
+| `surface` | `#FFFFFF` | Tarjetas, navbar |
+| `surface-2` | `#F1F1EF` | Hover, chips, código |
+| `text` | `#17181A` | Titulares y texto principal |
+| `muted` | `#5E6064` | Descripciones y metadatos |
+| `border` | `rgb(23 24 26 / 0.10)` | Bordes decorativos, líneas de la retícula |
+| `border-strong` | `rgb(23 24 26 / 0.48)` | Bordes de controles (≥ 3:1) |
+| `accent-from` | `#3D7A21` | Inicio del degradado (verde oscurecido para texto blanco) |
+| `accent-to` | `#2E6418` | Fin del degradado |
+| `link` | `#2E6418` | Enlaces, estado activo y foco |
+| `signal` | `#8B5E3C` | Café medio: puntos de estado, partículas, borde en hover |
+| `on-accent` | `#FFFFFF` | Texto sobre el degradado |
+
+Los verdes y cafés son los mismos de la primera dirección; solo cambian los neutros. En claro el degradado es más oscuro que en oscuro para que el texto blanco del botón pase AA. El café medio de partida (`#8B5E3C`) se usa tal cual en claro; en oscuro sube a `#B98457` para destacar sobre el fondo.
+
+**Proporción de color** (guía para Stitch y la revisión visual): alrededor de 90 % neutros, 7 % verde y 3 % café en cualquier pantalla. Si el café se nota antes que el verde, sobra café.
+
+### Contraste (WCAG 2.x)
+
+Medido con la fórmula de luminancia relativa. Mínimos: 4,5 para texto normal y 3 para texto grande (≥ 24 px, o ≥ 18,66 px en negrita), íconos y bordes de controles. Los bordes translúcidos se miden ya compuestos sobre `bg`.
+
+| Tema | Texto / fondo | Ratio | Mínimo | Resultado |
+| --- | --- | --- | --- | --- |
+| oscuro | `text` / `bg` | 16.37 | 4,5 | AAA |
+| oscuro | `text` / `surface` | 15.19 | 4,5 | AAA |
+| oscuro | `text` / `surface-2` | 13.77 | 4,5 | AAA |
+| oscuro | `muted` / `bg` | 7.69 | 4,5 | AAA |
+| oscuro | `muted` / `surface` | 7.14 | 4,5 | AAA |
+| oscuro | `muted` / `surface-2` | 6.47 | 4,5 | AA |
+| oscuro | `link` / `bg` | 10.79 | 4,5 | AAA |
+| oscuro | `link` / `surface` | 10.01 | 4,5 | AAA |
+| oscuro | `link` / `surface-2` | 9.08 | 4,5 | AAA |
+| oscuro | `on-accent` / `accent-from` | 8.64 | 4,5 | AAA |
+| oscuro | `on-accent` / `accent-to` | 5.45 | 4,5 | AA |
+| oscuro | `accent-from` / `bg` | 8.64 | 3 | AA |
+| oscuro | `accent-to` / `bg` | 5.45 | 3 | AA |
+| oscuro | `signal` / `bg` | 5.94 | 3 | AA |
+| oscuro | `signal` / `surface` | 5.51 | 3 | AA |
+| oscuro | `signal` / `surface-2` (comentarios de código) | 5.00 | 4,5 | AA |
+| oscuro | `border-strong` / `bg` | 3.19 | 3 | AA |
+| claro | `text` / `bg` | 17.01 | 4,5 | AAA |
+| claro | `text` / `surface` | 17.77 | 4,5 | AAA |
+| claro | `text` / `surface-2` | 15.71 | 4,5 | AAA |
+| claro | `muted` / `bg` | 6.03 | 4,5 | AA |
+| claro | `muted` / `surface` | 6.30 | 4,5 | AA |
+| claro | `muted` / `surface-2` | 5.57 | 4,5 | AA |
+| claro | `link` / `bg` | 6.81 | 4,5 | AA |
+| claro | `link` / `surface` | 7.11 | 4,5 | AAA |
+| claro | `link` / `surface-2` | 6.29 | 4,5 | AA |
+| claro | `on-accent` / `accent-from` | 5.24 | 4,5 | AA |
+| claro | `on-accent` / `accent-to` | 7.11 | 4,5 | AAA |
+| claro | `accent-from` / `bg` | 5.02 | 3 | AA |
+| claro | `accent-to` / `bg` | 6.81 | 3 | AA |
+| claro | `signal` / `bg` | 5.34 | 3 | AA |
+| claro | `signal` / `surface` | 5.58 | 3 | AA |
+| claro | `signal` / `surface-2` (comentarios de código) | 4.93 | 4,5 | AA |
+| claro | `border-strong` / `bg` | 3.15 | 3 | AA |
+
+Cuidados:
+
+- `accent-from` y `accent-to` de oscuro (`#6CC24A`, `#4C9A2A`) no sirven como texto sobre claro. En claro, el verde para texto es `link`.
+- `signal` es un color de detalle (puntos, bordes). No se usa para texto largo; la única excepción son los comentarios en bloques de código sobre `surface-2`, que pasan 4,5:1. En el código, las cadenas van en `link` y el resto en `text` y `muted`.
+
+## Tipografía
+
+**Elegida en T003 (ronda 2, 2026-12-11)**:
+
+- **Geist** (variable) para texto, titulares y UI.
+- **JetBrains Mono** (variable) solo para etiquetas, metadatos, el logotipo `crisscott` y código.
+- Sustituyen a Space Grotesk e Instrument Serif. La ronda 1 probó esa pareja y otras dos editoriales con serif, y ninguna convenció. La serif itálica desaparece: el énfasis del titular es solo color.
+- Paquetes: `@fontsource-variable/geist` y `@fontsource-variable/jetbrains-mono` (OFL-1.1); se instalan en T005.
+
+Reglas para cualquier pareja: como máximo dos familias, con licencia OFL, servidas desde el sitio con Fontsource (`woff2`, subset latino) y sin CDNs.
+
+Escala aprobada en T004 (mismos roles que v2; cambian tamaños, pesos y tracking):
+
+| Rol | Familia | Escritorio | Móvil (< 768 px) | Peso | Interlineado | Tracking |
+| --- | --- | --- | --- | --- | --- | --- |
+| `display` | Geist | 64 px | 36 px | 600 | 1.05 | -0.03em |
+| `h2` | Geist | 36 px | 28 px | 600 | 1.2 | -0.02em |
+| `h3` | Geist | 24 px | 20 px | 600 | 1.3 | -0.01em |
+| `body-lg` | Geist | 18 px | 18 px | 400 | 1.6 (1.7 en artículos) | 0 |
+| `body` | Geist | 16 px | 16 px | 400 | 1.5 | 0 |
+| `label` | JetBrains Mono | 12 px | 12 px | 500 | 1.33 | 0 |
+
+Títulos y etiquetas en sentence case, nunca en mayúsculas sostenidas.
+
+## Espaciado y layout
+
+Sin cambios respecto a v2: base de 4 px (escala numérica de Tailwind), contenedor de 1280 px como máximo, márgenes laterales de 40 px en escritorio y 24 px en móvil, y 96 px entre secciones en escritorio (64 px en móvil). Los artículos (`.prose-nc`) miden como máximo 42rem.
+
+## Radios
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `sm` | 4 px | Código en línea, detalles |
+| `md` | 8 px | Botones, inputs, chips, bloques de código |
+| `lg` | 12 px | Tarjetas |
+| `xl` | 16 px | Paneles grandes (reserva; ninguna pieza aprobada lo usa todavía) |
+| `full` | 9999 px | Píldoras, puntos de estado |
+
+Ajustados en T004: más rectos que en v2 (botones de 12 a 8 px, tarjetas de 16 a 12 px). Ya no hay panel en el hero.
+
+## Componentes de referencia
+
+Aprobados en la hoja de componentes de T004 (ver "Stitch").
+
+- **Navbar**: `crisscott` en JetBrains Mono con punto `accent-from` de 6 px; enlaces en `muted`, el activo en `link` con subrayado de 2 px; separador vertical antes de idioma y tema. En reposo es transparente; con scroll pasa a `surface` con borde inferior `border`.
+- **Botón primario**: degradado `accent-from` → `accent-to` a 135°, texto `on-accent` en Geist 600, radio `md`; en hover, halo de `accent-from` al 35 %; en foco, el contorno general.
+- **Botón secundario**: `surface` con borde `border-strong` y texto `text`; en hover pasa a `surface-2`.
+- **Enlace con flecha**: `link` con "→" al final, sin subrayado ("Ver todos los casos →", "Leer el caso →").
+- **Tarjeta de caso**: `surface`, borde `border`, radio `lg`, padding de 24 px; título `h3`, una línea en `muted`, fila de etiquetas y enlace con flecha. En hover, borde `signal` al 35 %.
+- **Tarjeta de nota**: igual, con metadatos en `label` (`2026-12-11 · 6 min`) sobre el título.
+- **Etiqueta**: JetBrains Mono 12 px sobre `surface-2`, borde `border`, radio `md`, con punto `signal` de 6 px. La píldora de estado usa radio `full`.
+- **Enlace en texto**: `link`, subrayado con offset de 0,2em.
+- **Foco visible**: contorno de 2 px en `link` con offset de 3 px, en ambos temas.
+- **Artículo** (columna de 42rem): `h2` y `body-lg` con interlineado 1.7; viñetas en `muted`; cita con borde izquierdo de 2 px `border-strong` y texto `muted` sin cursiva; código en línea en `surface-2` con radio `sm`; bloque de código en `surface-2`, borde `border`, radio `md`, texto en `text`/`muted`, cadenas en `link` y comentarios en `signal`.
+- **Footer**: borde superior `border`; "© 2026 Cristopher Scott" en `muted` a la izquierda; GitHub, LinkedIn, código fuente y la versión en JetBrains Mono `muted` a la derecha.
+
+## Hero
+
+La constelación de v2 se reemplaza por un **campo de partículas**: puntos pequeños sobre el fondo neutro, casi todos en `muted` con baja opacidad y unos pocos en verde (`accent-from`/`link`) y café (`signal`). Variante aprobada en T003: **"Campo de señales"** (ver "Stitch").
+
+Composición:
+
+- Navbar mínima y transparente: `crisscott` en mono con un punto verde a la izquierda; enlaces, idioma y tema a la derecha.
+- Hero a pantalla completa, todo centrado: etiqueta mono en píldora con punto café ("Disponible para proyectos"), titular de unos 64 px en Geist 600 con tracking ajustado, párrafo en `muted` y los dos botones.
+- Solo la primera "IA" del titular lleva el degradado verde; la segunda va en `text`.
+- Detrás, a todo lo ancho: retícula de líneas al 4 % y una red de unas 120 partículas unidas por líneas finas (blanco al 10–14 %), más densa en las esquinas. Un velo radial del color `bg` deja limpia la zona del texto.
+- Al pie del hero, una fila en mono gris: "POS · ERP · CFDI · Delivery · Agentes de IA". Reemplaza a la constelación de v2, que se quita junto con `Constellation.astro` en T006.
+
+Reglas del campo:
+
+- Solo CSS: elementos posicionados (o un SVG inline) con `@keyframes`, sin canvas, sin librerías y sin JavaScript para animar.
+- Unas 120 partículas en escritorio y la mitad en móvil; en CSS solo derivan unas 40, el resto (y las líneas) va en un SVG quieto. No tapan el texto: el titular queda sobre una zona despejada o con un velo de `bg`.
+- Decorativo: `aria-hidden="true"` y sin contenido que haya que leer.
+- No cuenta como LCP ni mueve el layout (posición absoluta, sin CLS).
+
+## Recursos de marca
+
+Las fuentes son SVG en `design/brand/`, con los hex de la paleta oscura y las fuentes de Fontsource cargadas con `@font-face` desde `node_modules` (por eso se exportan desde la raíz del repo, después de `pnpm install`).
+
+- **Favicon** (`favicon.svg`, copia directa en `public/`): cuadro grafito con una señal verde al centro unida a tres nodos, uno café. El mismo dibujo, sin esquinas redondeadas, es `apple-touch-icon.svg` (iOS las redondea).
+- **Open Graph** (`og-es.svg`, `og-en.svg`): composición del hero "Campo de señales" en 1200×630: logotipo `crisscott`, píldora de disponibilidad, titular con la primera "IA" en verde, fila de dominios y `crisscott.dev` en `link`, sobre la retícula y la red de partículas con velo `bg` en la zona del texto.
+
+Exportar los PNG con Chrome headless (macOS):
+
+```bash
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+for f in og-es og-en; do
+  "$CHROME" --headless=new --hide-scrollbars --allow-file-access-from-files --virtual-time-budget=3000 \
+    --window-size=1200,630 --screenshot="public/$f.png" "file://$PWD/design/brand/$f.svg"
+done
+"$CHROME" --headless=new --hide-scrollbars --window-size=180,180 \
+  --screenshot=public/apple-touch-icon.png "file://$PWD/design/brand/apple-touch-icon.svg"
+cp design/brand/favicon.svg public/favicon.svg
+```
+
+`--allow-file-access-from-files` y `--virtual-time-budget` dejan que Chrome cargue las fuentes antes de la captura; sin ellos el texto sale en la fuente del sistema.
+
+## Movimiento
+
+- Animaciones solo CSS y pocas. Las de interfaz (entrada del hero, hover) duran 1,2 s o menos y corren una sola vez.
+- **Excepción**: la deriva lenta del campo de partículas del hero puede ir en bucle. Solo anima `transform` y `opacity`, con ciclos de 20 s o más, y nada parpadea más de 3 veces por segundo.
+- Con `prefers-reduced-motion` no hay animaciones: el campo queda quieto como una imagen.
+
+## No hacer
+
+- Ningún color de Nocturne: violeta, índigo, magenta, coral ni lima.
+- Ningún tercer color de acento, ni neón.
+- Verde o café como color de fondo de secciones o superficies grandes.
+- Verde de acento como texto pequeño sobre fondo claro.
+- Degradado fuera del botón principal, la palabra destacada del titular y los indicadores activos.
+- Eyebrows en MAYÚSCULAS con tracking amplio, fotos de stock, métricas inventadas, teléfono ni dirección.
+- Copiar el HTML exportado de Stitch.
+
+## Stitch
+
+Proyecto: `crisscott.dev v3` (`projects/17685696584201812217`).
+
+| Ronda | Pantallas | Resultado |
+| --- | --- | --- |
+| T003, ronda 1 (2026-12-11) | `500a9147…` (Space Grotesk + Instrument Serif), `7c5fd200…` (Fraunces + Plus Jakarta Sans), `b9fbeb6e…` (Newsreader + DM Sans) | Descartadas: fondo café demasiado dominante y composición muy parecida a v2. Cumplió FR-007 (una variante con la pareja actual y dos con parejas propuestas). |
+
+| T003, ronda 2 (2026-12-11) | `69137af8…` "Campo de señales" (Geist + JetBrains Mono, base neutra) → ajustada en `1d67b546…` (unas 120 partículas, una sola "IA" verde) | **Aprobada** el 2026-12-11. Las variantes "Terminal" (`3ed60572…`) y "Retícula" (`2075c049…`) llegaron tarde, cuando la solicitud ya había expirado. "Retícula" se descarta; "Terminal" no se usa en el hero, pero su ventana de terminal queda como referencia para otra sección (ver abajo). |
+
+| T004, derivadas (2026-12-11) | `b3a84b9c…` hero móvil (375 px, texto alineado a la izquierda), `c591ca2a…` hero en tema claro | **Aprobadas** el 2026-12-11. En móvil el texto va alineado a la izquierda. |
+| T004, hoja de componentes (2026-12-11) | En dos pantallas por tema. Oscuro: `41a0bf66…` "Componentes 1 · Controles" (navbar, botones, etiquetas, enlaces, footer) y `a957d6e8…` "Componentes 2 · Contenido" (tarjetas y bloque de artículo). Claro: `c618f2c0…` "Componentes 2 · Contenido (claro)"; "Componentes 1 · Controles (claro)" pedida, la solicitud expiró antes de devolver la pantalla. La primera petición de hoja completa en oscuro también expiró y no apareció. | **Aprobada** el 2026-12-11. "Componentes 1 · Controles (claro)" no llegó a aparecer en el proyecto; sus valores salen de la paleta clara, ya aprobada con el hero claro y "Componentes 2 · Contenido (claro)". |
+
+Las rondas siguientes y las pantallas aprobadas se agregan aquí.
+
+### Ideas para otras secciones
+
+- **Terminal de agente** (pedida por Cristopher para otra sección, no para el hero): una ventana de terminal plana (`surface`, borde de 1 px, radio 8 px, barra con tres puntos grises) que muestra en JetBrains Mono el registro breve de un agente, por ejemplo `$ agent run --target erp`, `✓ conectado a POS`, `✓ CFDI timbrado`, `→ sincronizando delivery…`, con las palomitas en verde y un punto café. Candidata para "Cómo trabajo" o para la página de un caso. Referencia visual: la pantalla `3ed60572…` ("Portada - Variante Terminal"). Se ajusta en Stitch como pieza aparte cuando toque esa sección; no entra en v3.0.0 salvo que se agregue a sus tareas.

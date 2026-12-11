@@ -7,7 +7,7 @@ Las reglas que rigen todas las versiones están en la constitución (`.specify/m
 | # | Carpeta | Versión | Objetivo en una línea | Estado |
 |---|---|---|---|---|
 | 001 | [`001-site-versioning`](001-site-versioning/spec.md) | v2.2.0 | La versión del sitio se ve en el footer y tiene historial (CHANGELOG y tags) | Publicada |
-| 002 | [`002-visual-identity`](002-visual-identity/spec.md) | v3.0.0 | Identidad visual nueva en verde pasto y café, diseñada en Stitch y aplicada a tokens y layout | Spec escrita |
+| 002 | [`002-visual-identity`](002-visual-identity/spec.md) | v3.0.0 | Identidad visual nueva en verde pasto y café, diseñada en Stitch y aplicada a tokens y layout | Publicada |
 | 003 | [`003-public-projects`](003-public-projects/spec.md) | v3.1.0 | Los casos de estudio pasan a "Proyectos" y solo se muestra trabajo con repo público | Spec escrita |
 | 004 | [`004-blog-hub`](004-blog-hub/spec.md) | v3.2.0 | El blog se vuelve sección principal: etiquetas, tiempo de lectura y páginas de nota rediseñadas | Spec escrita |
 | 005 | [`005-home-refocus`](005-home-refocus/spec.md) | v3.3.0 | La portada se reorganiza alrededor de notas y proyectos | Spec escrita |

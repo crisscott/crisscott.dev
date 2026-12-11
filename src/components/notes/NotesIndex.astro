@@ -36,9 +36,10 @@ const rssHref = localizePath("/rss.xml", lang);
 			{
 				notes.map((note) => (
 					<li class="flex flex-col gap-3 py-8">
-						<time datetime={note.data.pubDate.toISOString()} class="text-sm text-muted">
-							{formatDate(note.data.pubDate, lang)}
-						</time>
+						<p class="flex flex-wrap items-center gap-3 text-sm text-muted">
+							{note.data.draft && <Tag status>{t(lang, "notes.draft")}</Tag>}
+							<time datetime={note.data.pubDate.toISOString()}>{formatDate(note.data.pubDate, lang)}</time>
+						</p>
 						<h2 class="text-h3">
 							<a href={notePath(note)} class="transition-colors hover:text-link">
 								{note.data.title}
