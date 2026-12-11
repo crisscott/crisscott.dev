@@ -1,0 +1,205 @@
+# Identidad visual: verde pasto y café
+
+Referencia de diseño del sitio desde v3.0.0 (`specs/002-visual-identity/`). Reemplaza a "Nocturne Editorial", que queda en `docs/archive/v2/direction.md`.
+
+**Estado**: segunda dirección (2026-12-11). La primera ronda del hero en T003 se descartó: el café pesaba demasiado como fondo y el hero se parecía al de v2. Ahora la base es neutra (grafito y blanco hueso) y el verde pasto y el café son colores complementarios. Es la entrada del design system de Stitch; las rondas de T003 y T004 pueden ajustar valores, y cuando lo hagan se actualizan aquí junto con la tabla de contraste.
+
+- **Origen**: "Mis colores preferidos son el verde pasto y un café no tan oscuro."
+- **Para qué sirve el sitio**: notas técnicas y proyectos públicos que la gente lea y use. La identidad tiene que facilitar la lectura antes que llamar la atención.
+- **Lo que no se copia de Stitch**: el HTML exportado no entra al repo. Solo pasan los valores de este documento.
+
+## Principios
+
+1. **Base neutra, color con intención.** Fondos y texto en grises neutros (grafito en oscuro, blanco hueso en claro). El verde y el café no tiñen superficies grandes: aparecen en puntos, líneas, partículas y unas pocas palabras. El texto largo es lo más importante de la página.
+2. **Dos complementarios, un acento.** El verde pasto es el acento (acción, estado activo, énfasis). El café es el complementario de detalle (puntos de estado, partículas, bordes en hover). Ninguno es color de fondo. No hay tercer color.
+3. **El verde se gana su lugar.** El degradado verde se reserva para el botón principal, la palabra destacada del titular y los indicadores activos.
+4. **Dos verdes con funciones distintas.** El de acento vive en superficies, íconos y texto grande; el "para texto" (`link`) es el único verde para texto normal. El verde pasto `#4C9A2A` contra blanco da unos 3,6:1, así que no se usa para texto pequeño sobre claro.
+5. **Oscuro por defecto.** El tema oscuro sigue siendo el predeterminado; el claro es una versión fiel, no otro diseño.
+6. **Profundidad por tonos, no por sombras.** Cada superficie sube un tono y lleva un borde de 1 px. La única sombra es el halo suave del botón principal.
+7. **Contraste AA en ambos temas.** Cada pareja de la tabla se mide antes de usarse.
+
+## Referencias (research de sitios tech/dev, 2026-12-11)
+
+Lo que se toma de cada uno, no su diseño:
+
+| Sitio | Qué se toma |
+| --- | --- |
+| [Supabase](https://supabase.com) | Base casi negra neutra con un solo verde como acento: el verde destaca porque ocupa poco. Es el caso más cercano a esta paleta. |
+| [Linear](https://linear.app) | Titular corto y grande, mucho espacio negativo, color solo en detalles. |
+| [Vercel](https://vercel.com) | Retícula de líneas finas como fondo y tipografía sans + mono. |
+| [Resend](https://resend.com) | Hero con un solo objeto visual fuerte sobre fondo neutro. |
+| [GitHub](https://github.com/home) | Partículas y puntos como metáfora de actividad y conexiones. |
+| Portafolios personales ([Brittany Chiang](https://brittanychiang.com), [Lee Robinson](https://leerob.com)) | En un sitio personal el nombre, una frase y un CTA bastan; el resto es contenido. |
+
+Patrones comunes en estas referencias, según el [estudio de Evil Martians de 100 landing pages de dev tools](https://evilmartians.com/chronicles/we-studied-100-devtool-landing-pages-here-is-what-actually-works-in-2025): oscuro por defecto, hero centrado o con un solo objeto visual, texto sin tono de venta, y etiquetas en monoespaciada como detalle técnico. Las bento grids ya se ven como tendencia gastada, así que se evitan.
+
+Para las partículas: con menos de unas 50 a 80, elementos con animación CSS escalonada bastan y no ocupan el hilo principal; el canvas solo compensa con cientos o miles. Con movimiento reducido se muestra un fotograma quieto en lugar de quitar el campo ([web.dev, prefers-reduced-motion](https://web.dev/articles/prefers-reduced-motion)).
+
+## Paleta
+
+### Oscuro (por defecto)
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `bg` | `#0E0F10` | Lienzo: grafito casi negro, neutro |
+| `surface` | `#16181A` | Tarjetas, navbar |
+| `surface-2` | `#1F2124` | Hover, paneles anidados, chips, código |
+| `text` | `#EDEDEB` | Titulares y texto principal |
+| `muted` | `#A3A4A6` | Descripciones y metadatos |
+| `border` | `rgb(237 237 235 / 0.08)` | Bordes decorativos, líneas de la retícula |
+| `border-strong` | `rgb(237 237 235 / 0.38)` | Bordes de controles (≥ 3:1) |
+| `accent-from` | `#6CC24A` | Inicio del degradado (verde pasto claro) |
+| `accent-to` | `#4C9A2A` | Fin del degradado (verde pasto) |
+| `link` | `#8FD46E` | Enlaces, estado activo y foco |
+| `signal` | `#B98457` | Café: puntos de estado, partículas, borde de tarjeta en hover |
+| `on-accent` | `#0E0F10` | Texto sobre el degradado |
+
+### Claro
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `bg` | `#FAFAF9` | Lienzo blanco hueso |
+| `surface` | `#FFFFFF` | Tarjetas, navbar |
+| `surface-2` | `#F1F1EF` | Hover, chips, código |
+| `text` | `#17181A` | Titulares y texto principal |
+| `muted` | `#5E6064` | Descripciones y metadatos |
+| `border` | `rgb(23 24 26 / 0.10)` | Bordes decorativos, líneas de la retícula |
+| `border-strong` | `rgb(23 24 26 / 0.48)` | Bordes de controles (≥ 3:1) |
+| `accent-from` | `#3D7A21` | Inicio del degradado (verde oscurecido para texto blanco) |
+| `accent-to` | `#2E6418` | Fin del degradado |
+| `link` | `#2E6418` | Enlaces, estado activo y foco |
+| `signal` | `#8B5E3C` | Café medio: puntos de estado, partículas, borde en hover |
+| `on-accent` | `#FFFFFF` | Texto sobre el degradado |
+
+Los verdes y cafés son los mismos de la primera dirección; solo cambian los neutros. En claro el degradado es más oscuro que en oscuro para que el texto blanco del botón pase AA. El café medio de partida (`#8B5E3C`) se usa tal cual en claro; en oscuro sube a `#B98457` para destacar sobre el fondo.
+
+**Proporción de color** (guía para Stitch y la revisión visual): alrededor de 90 % neutros, 7 % verde y 3 % café en cualquier pantalla. Si el café se nota antes que el verde, sobra café.
+
+### Contraste (WCAG 2.x)
+
+Medido con la fórmula de luminancia relativa. Mínimos: 4,5 para texto normal y 3 para texto grande (≥ 24 px, o ≥ 18,66 px en negrita), íconos y bordes de controles. Los bordes translúcidos se miden ya compuestos sobre `bg`.
+
+| Tema | Texto / fondo | Ratio | Mínimo | Resultado |
+| --- | --- | --- | --- | --- |
+| oscuro | `text` / `bg` | 16.37 | 4,5 | AAA |
+| oscuro | `text` / `surface` | 15.19 | 4,5 | AAA |
+| oscuro | `text` / `surface-2` | 13.77 | 4,5 | AAA |
+| oscuro | `muted` / `bg` | 7.69 | 4,5 | AAA |
+| oscuro | `muted` / `surface` | 7.14 | 4,5 | AAA |
+| oscuro | `muted` / `surface-2` | 6.47 | 4,5 | AA |
+| oscuro | `link` / `bg` | 10.79 | 4,5 | AAA |
+| oscuro | `link` / `surface` | 10.01 | 4,5 | AAA |
+| oscuro | `link` / `surface-2` | 9.08 | 4,5 | AAA |
+| oscuro | `on-accent` / `accent-from` | 8.64 | 4,5 | AAA |
+| oscuro | `on-accent` / `accent-to` | 5.45 | 4,5 | AA |
+| oscuro | `accent-from` / `bg` | 8.64 | 3 | AA |
+| oscuro | `accent-to` / `bg` | 5.45 | 3 | AA |
+| oscuro | `signal` / `bg` | 5.94 | 3 | AA |
+| oscuro | `signal` / `surface` | 5.51 | 3 | AA |
+| oscuro | `border-strong` / `bg` | 3.19 | 3 | AA |
+| claro | `text` / `bg` | 17.01 | 4,5 | AAA |
+| claro | `text` / `surface` | 17.77 | 4,5 | AAA |
+| claro | `text` / `surface-2` | 15.71 | 4,5 | AAA |
+| claro | `muted` / `bg` | 6.03 | 4,5 | AA |
+| claro | `muted` / `surface` | 6.30 | 4,5 | AA |
+| claro | `muted` / `surface-2` | 5.57 | 4,5 | AA |
+| claro | `link` / `bg` | 6.81 | 4,5 | AA |
+| claro | `link` / `surface` | 7.11 | 4,5 | AAA |
+| claro | `link` / `surface-2` | 6.29 | 4,5 | AA |
+| claro | `on-accent` / `accent-from` | 5.24 | 4,5 | AA |
+| claro | `on-accent` / `accent-to` | 7.11 | 4,5 | AAA |
+| claro | `accent-from` / `bg` | 5.02 | 3 | AA |
+| claro | `accent-to` / `bg` | 6.81 | 3 | AA |
+| claro | `signal` / `bg` | 5.34 | 3 | AA |
+| claro | `signal` / `surface` | 5.58 | 3 | AA |
+| claro | `border-strong` / `bg` | 3.15 | 3 | AA |
+
+Cuidados:
+
+- `accent-from` y `accent-to` de oscuro (`#6CC24A`, `#4C9A2A`) no sirven como texto sobre claro. En claro, el verde para texto es `link`.
+- `signal` es un color de detalle (puntos, bordes). No se usa para texto largo.
+
+## Tipografía
+
+**Candidata** (se decide en la ronda 2 del hero de T003):
+
+- La ronda 1 ya probó la pareja actual (Space Grotesk + Instrument Serif) y dos parejas editoriales con serif; ninguna convenció.
+- La ronda 2 explora una sans técnica para texto y titulares con una monoespaciada para etiquetas, metadatos y código (por ejemplo Geist + Geist Mono, o Space Grotesk + JetBrains Mono). La serif itálica deja de ser obligatoria.
+
+Reglas para cualquier pareja: como máximo dos familias, con licencia OFL, servidas desde el sitio con Fontsource (`woff2`, subset latino) y sin CDNs.
+
+La escala conserva los roles actuales; los valores pueden cambiar con la variante elegida.
+
+| Rol | Escritorio | Móvil (< 768 px) | Peso | Interlineado |
+| --- | --- | --- | --- | --- |
+| `display` | 56 px | 36 px | 700 | 1.1 |
+| `h2` | 36 px | 28 px | 700 | 1.2 |
+| `h3` | 24 px | 20 px | 600 | 1.33 |
+| `body-lg` | 18 px | 18 px | 400 | 1.55 (1.7 en artículos) |
+| `body` | 16 px | 16 px | 400 | 1.5 |
+| `label` | 12 px | 12 px | 500 | 1.33 |
+
+Títulos y etiquetas en sentence case, nunca en mayúsculas sostenidas.
+
+## Espaciado y layout
+
+Sin cambios respecto a v2: base de 4 px (escala numérica de Tailwind), contenedor de 1280 px como máximo, márgenes laterales de 40 px en escritorio y 24 px en móvil, y 96 px entre secciones en escritorio (64 px en móvil). Los artículos (`.prose-nc`) miden como máximo 42rem.
+
+## Radios
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `sm` | 4 px | Código en línea, detalles |
+| `md` | 12 px | Botones, inputs, chips |
+| `lg` | 16 px | Tarjetas |
+| `xl` | 20 px | Tarjetas destacadas, panel del hero |
+| `full` | 9999 px | Píldoras, puntos de estado |
+
+Son los de v2; la hoja de componentes de T004 puede ajustarlos.
+
+## Componentes de referencia
+
+- **Botón primario**: degradado `accent-from` → `accent-to` a 135°, texto `on-accent` semibold, radio `md`; en hover, halo de `accent-from` al 35 %.
+- **Botón secundario**: `surface` con borde `border-strong`; en hover pasa a `surface-2`.
+- **Tarjeta**: `surface`, borde `border`, radio `lg`, padding de 24 px; en hover, borde `signal` al 35 %.
+- **Etiqueta**: `surface-2`, texto `muted`, radio `md` o píldora, con punto de estado `signal` de 6 px.
+- **Enlace**: `link`, subrayado con offset de 0,2em en artículos.
+- **Foco visible**: contorno de 2 px en `link` con offset de 3 px, en ambos temas.
+- **Artículo**: código en `surface-2`, citas con borde izquierdo `border-strong` y texto `muted`, marcadores de lista en `muted`.
+
+## Hero
+
+La constelación de v2 se reemplaza por un **campo de partículas**: puntos pequeños sobre el fondo neutro, casi todos en `muted` con baja opacidad y unos pocos en verde (`accent-from`/`link`) y café (`signal`). La composición exacta sale de la ronda de T003 (ver "Referencias").
+
+Reglas del campo:
+
+- Solo CSS: elementos posicionados (o un SVG inline) con `@keyframes`, sin canvas, sin librerías y sin JavaScript para animar.
+- Entre 40 y 80 partículas en escritorio y la mitad en móvil. No tapan el texto: el titular queda sobre una zona despejada o con un velo de `bg`.
+- Decorativo: `aria-hidden="true"` y sin contenido que haya que leer.
+- No cuenta como LCP ni mueve el layout (posición absoluta, sin CLS).
+
+## Movimiento
+
+- Animaciones solo CSS y pocas. Las de interfaz (entrada del hero, hover) duran 1,2 s o menos y corren una sola vez.
+- **Excepción**: la deriva lenta del campo de partículas del hero puede ir en bucle. Solo anima `transform` y `opacity`, con ciclos de 20 s o más, y nada parpadea más de 3 veces por segundo.
+- Con `prefers-reduced-motion` no hay animaciones: el campo queda quieto como una imagen.
+
+## No hacer
+
+- Ningún color de Nocturne: violeta, índigo, magenta, coral ni lima.
+- Ningún tercer color de acento, ni neón.
+- Verde o café como color de fondo de secciones o superficies grandes.
+- Verde de acento como texto pequeño sobre fondo claro.
+- Degradado fuera del botón principal, la palabra destacada del titular y los indicadores activos.
+- Eyebrows en MAYÚSCULAS con tracking amplio, fotos de stock, métricas inventadas, teléfono ni dirección.
+- Copiar el HTML exportado de Stitch.
+
+## Stitch
+
+Proyecto: `crisscott.dev v3` (`projects/17685696584201812217`).
+
+| Ronda | Pantallas | Resultado |
+| --- | --- | --- |
+| T003, ronda 1 (2026-12-11) | `500a9147…` (Space Grotesk + Instrument Serif), `7c5fd200…` (Fraunces + Plus Jakarta Sans), `b9fbeb6e…` (Newsreader + DM Sans) | Descartadas: fondo café demasiado dominante y composición muy parecida a v2. Cumplió FR-007 (una variante con la pareja actual y dos con parejas propuestas). |
+
+Las rondas siguientes y las pantallas aprobadas se agregan aquí.

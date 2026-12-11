@@ -33,6 +33,10 @@ Se descarta escribir un prompt grande en el lienzo de Stitch: produce diseños e
 - Q: ¿Cómo se revisa el diseño de nota si no hay ninguna publicada? → A: los borradores se muestran solo en `pnpm dev`; el build de producción los sigue excluyendo.
 - Q: ¿Se conserva la tipografía actual (Space Grotesk + Instrument Serif)? → A: se explora en Stitch junto con el hero; se conserva solo si gana frente a la alternativa.
 
+### Session 2026-12-11
+
+- Q: ¿Qué pasa si ninguna variante de la primera ronda del hero convence? → A: se descartaron las 3 (el café pesaba demasiado y el hero se parecía al de v2). La base pasa a ser neutra, el verde y el café quedan como complementarios (FR-002) y el hero se rehace con un campo de partículas solo CSS, a partir del research de sitios tech/dev de `identity.md`.
+
 ## Escenarios de usuario y pruebas
 
 ### Historia 1: Elegir la dirección visual (Prioridad: P1)
@@ -72,7 +76,7 @@ Los componentes que comparte todo el sitio (navbar, footer, botón, tarjeta, eti
 ### Requisitos funcionales
 
 - **FR-001**: `docs/design/identity.md` MUST definir la paleta (claro y oscuro), la tipografía, los radios, los principios y los "no hacer", y reemplaza a `docs/design/direction.md`, que se mueve a `docs/archive/v2/`.
-- **FR-002**: La paleta MUST basarse en un verde pasto como acento principal y un café medio como color de apoyo (no casi negro). Neutros y fondos se derivan de esos dos, sin agregar un tercer color de acento.
+- **FR-002**: La paleta MUST basarse en un verde pasto como acento y un café medio (no casi negro) como complementario de detalle. Fondos y texto son neutros (grafito en oscuro, blanco hueso en claro); ni el verde ni el café se usan como color de fondo de superficies grandes. Sin tercer color de acento.
 - **FR-003**: Cada pareja texto/fondo de la paleta MUST cumplir contraste AA (4,5:1 para texto normal, 3:1 para texto grande e íconos) en ambos temas, con la tabla de mediciones en `identity.md`.
 - **FR-004**: Cada pieza diseñada en Stitch MUST generarse por separado (hero escritorio, hero móvil, hero claro, hoja de componentes) y con como máximo 3 variantes por ronda.
 - **FR-005**: Los tokens de `src/styles/global.css` MUST reemplazarse por los nuevos, conservando los nombres semánticos (`bg`, `surface`, `text`, `muted`, `accent`…) para que los componentes no cambien de clases sin necesidad.

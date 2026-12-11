@@ -8,7 +8,7 @@ Cada token tiene un valor por tema en `:root, .dark` y `.light`, y se expone com
 
 | Token | Uso | Regla |
 |---|---|---|
-| `bg` | Fondo de página | Neutro derivado del café (oscuro) o crema cálido (claro); no negro puro |
+| `bg` | Fondo de página | Neutro: grafito casi negro (oscuro) o blanco hueso (claro); no negro puro |
 | `surface`, `surface-2` | Tarjetas, bloques de código, menús | Escalones de `bg` hacia el texto |
 | `text` | Texto principal | AA con `bg`, `surface` y `surface-2` |
 | `muted` | Texto secundario | AA (4,5:1) con `bg`, `surface` y `surface-2` |
