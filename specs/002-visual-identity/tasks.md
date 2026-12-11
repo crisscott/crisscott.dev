@@ -84,7 +84,7 @@ description: "Tareas de la versión v3.0.0: identidad visual nueva (verde pasto 
 
 ## Fase 5: Publicación de v3.0.0
 
-- [ ] T008 Preparar el PR final de `002-visual-identity` a `main` (pasos de "Publicar una versión" en `AGENTS.md`):
+- [x] T008 Preparar el PR final de `002-visual-identity` a `main` (pasos de "Publicar una versión" en `AGENTS.md`):
   1. Recorrer los pasos 1 a 6 de `quickstart.md` y obtener la aprobación de Cristopher de las 12 combinaciones (SC-005).
   2. Lighthouse móvil con `pnpm preview` sobre `/`, `/en/` y `/casos/cfdi-assistant/` (paso 7, SC-004).
   3. `version` a `3.0.0` en `package.json`, `[Sin publicar]` a `[3.0.0] - <fecha del merge>` en `CHANGELOG.md` con su enlace de comparación, y 002 a "Publicada" en `specs/README.md`.
