@@ -78,7 +78,7 @@ description: "Tareas de la versión v3.0.0: identidad visual nueva (verde pasto 
 
 ## Fase 4: Marca
 
-- [ ] T007 [P] Rehacer los recursos de marca según `data-model.md` → Recurso de marca y research.md §6: crear `design/brand/favicon.svg`, `design/brand/apple-touch-icon.svg`, `design/brand/og-es.svg` y `design/brand/og-en.svg` con la paleta y la tipografía de `identity.md` y la composición del hero elegido; copiar el favicon a `public/favicon.svg` y exportar con Chrome headless `public/apple-touch-icon.png` (180×180), `public/og-es.png` y `public/og-en.png` (1200×630). Documentar el comando de exportación en `identity.md` (FR-008). Verificar los pasos 2 y 8 de `quickstart.md`. Depende de T004.
+- [x] T007 [P] Rehacer los recursos de marca según `data-model.md` → Recurso de marca y research.md §6: crear `design/brand/favicon.svg`, `design/brand/apple-touch-icon.svg`, `design/brand/og-es.svg` y `design/brand/og-en.svg` con la paleta y la tipografía de `identity.md` y la composición del hero elegido; copiar el favicon a `public/favicon.svg` y exportar con Chrome headless `public/apple-touch-icon.png` (180×180), `public/og-es.png` y `public/og-en.png` (1200×630). Documentar el comando de exportación en `identity.md` (FR-008). Verificar los pasos 2 y 8 de `quickstart.md`. Depende de T004.
 
 ---
 

@@ -196,6 +196,28 @@ Reglas del campo:
 - Decorativo: `aria-hidden="true"` y sin contenido que haya que leer.
 - No cuenta como LCP ni mueve el layout (posición absoluta, sin CLS).
 
+## Recursos de marca
+
+Las fuentes son SVG en `design/brand/`, con los hex de la paleta oscura y las fuentes de Fontsource cargadas con `@font-face` desde `node_modules` (por eso se exportan desde la raíz del repo, después de `pnpm install`).
+
+- **Favicon** (`favicon.svg`, copia directa en `public/`): cuadro grafito con una señal verde al centro unida a tres nodos, uno café. El mismo dibujo, sin esquinas redondeadas, es `apple-touch-icon.svg` (iOS las redondea).
+- **Open Graph** (`og-es.svg`, `og-en.svg`): composición del hero "Campo de señales" en 1200×630: logotipo `crisscott`, píldora de disponibilidad, titular con la primera "IA" en verde, fila de dominios y `crisscott.dev` en `link`, sobre la retícula y la red de partículas con velo `bg` en la zona del texto.
+
+Exportar los PNG con Chrome headless (macOS):
+
+```bash
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+for f in og-es og-en; do
+  "$CHROME" --headless=new --hide-scrollbars --allow-file-access-from-files --virtual-time-budget=3000 \
+    --window-size=1200,630 --screenshot="public/$f.png" "file://$PWD/design/brand/$f.svg"
+done
+"$CHROME" --headless=new --hide-scrollbars --window-size=180,180 \
+  --screenshot=public/apple-touch-icon.png "file://$PWD/design/brand/apple-touch-icon.svg"
+cp design/brand/favicon.svg public/favicon.svg
+```
+
+`--allow-file-access-from-files` y `--virtual-time-budget` dejan que Chrome cargue las fuentes antes de la captura; sin ellos el texto sale en la fuente del sistema.
+
 ## Movimiento
 
 - Animaciones solo CSS y pocas. Las de interfaz (entrada del hero, hover) duran 1,2 s o menos y corren una sola vez.

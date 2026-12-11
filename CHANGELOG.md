@@ -14,6 +14,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 - Hero nuevo "Campo de señales": titular centrado sobre un campo de partículas que derivan despacio (quieto con movimiento reducido), píldora de disponibilidad y fila de dominios. Reemplaza a la constelación.
 - Navbar con el logotipo `crisscott` en mono, enlace activo marcado y fondo que aparece al hacer scroll; etiquetas, footer e idioma en JetBrains Mono; enlaces "Ver todos los casos →" y "Leer el caso →" con flecha.
 - Bloques de código de los artículos con los colores de la identidad.
+- Favicon, ícono para iOS e imágenes para redes sociales (Open Graph) en español e inglés con la identidad nueva.
 
 ## [2.2.0] - 2026-12-10
 
