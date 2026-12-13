@@ -23,8 +23,8 @@ export const en: Record<UiKey, string> = {
 		"7+ years building and integrating enterprise systems: points of sale, ERPs, electronic invoicing and delivery platforms. Today I work with AI agents across the whole development cycle.",
 	"hero.ctaContact": "Let’s talk about a project",
 	"hero.contactSubject": "Project from crisscott.dev",
-	"constellation.label": "An AI agent at the center, connected to a point of sale, delivery platforms, an ERP and CFDI invoicing.",
-	"constellation.agent": "Agent",
+	"hero.status": "Available for projects",
+	"hero.domains": "POS · ERP · CFDI · Delivery · AI agents",
 
 	"whatIDo.heading": "What I do",
 	"whatIDo.fullstack.title": "AI-accelerated full-stack development",
@@ -85,6 +85,7 @@ export const en: Record<UiKey, string> = {
 
 	"a11y.skipToContent": "Skip to content",
 
+	"notes.draft": "Draft",
 	"nav.label": "Main",
 	"nav.home": "Home",
 	"nav.howIWork": "How I work",

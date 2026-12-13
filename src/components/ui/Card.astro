@@ -1,12 +1,12 @@
 ---
-// Tarjeta: capa tonal `surface` con borde fantasma; el borde pasa a lima en hover si es interactiva.
+// Tarjeta: `surface` con borde `border`; si es interactiva, el borde pasa a café (`signal` al 35 %) en hover.
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/cn";
 
 type Props = HTMLAttributes<"div"> & {
-	/** Tarjeta destacada: radio mayor (20 px). */
+	/** Tarjeta destacada: radio mayor (16 px). */
 	featured?: boolean;
-	/** Activa el borde lima en hover; úsalo solo si toda la tarjeta es un enlace. */
+	/** Activa el borde café en hover; úsalo solo si toda la tarjeta es un enlace. */
 	interactive?: boolean;
 	as?: "div" | "article" | "li";
 	class?: string;

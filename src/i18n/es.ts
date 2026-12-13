@@ -22,8 +22,8 @@ export const es = {
 		"+7 años desarrollando e integrando sistemas empresariales: puntos de venta, ERP, facturación electrónica y plataformas de delivery. Hoy trabajo con agentes de IA en todo el ciclo de desarrollo.",
 	"hero.ctaContact": "Hablemos de un proyecto",
 	"hero.contactSubject": "Proyecto desde crisscott.dev",
-	"constellation.label": "Un agente de IA al centro, conectado a un punto de venta, plataformas de delivery, un ERP y facturación CFDI.",
-	"constellation.agent": "Agente",
+	"hero.status": "Disponible para proyectos",
+	"hero.domains": "POS · ERP · CFDI · Delivery · Agentes de IA",
 
 	"whatIDo.heading": "Qué hago",
 	"whatIDo.fullstack.title": "Desarrollo fullstack acelerado con IA",
@@ -84,6 +84,7 @@ export const es = {
 
 	"a11y.skipToContent": "Saltar al contenido",
 
+	"notes.draft": "Borrador",
 	"nav.label": "Principal",
 	"nav.home": "Inicio",
 	"nav.howIWork": "Cómo trabajo",

@@ -24,9 +24,9 @@ const featured = await getFeaturedCases(lang);
 				</div>
 				<a
 					href={localizePath("/casos/", lang)}
-					class="shrink-0 font-semibold text-link underline underline-offset-4"
+					class="shrink-0 font-semibold text-link underline-offset-4 hover:underline"
 				>
-					{t(lang, "featured.all")}
+					{t(lang, "featured.all")} <span aria-hidden="true">→</span>
 				</a>
 			</div>
 			<ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

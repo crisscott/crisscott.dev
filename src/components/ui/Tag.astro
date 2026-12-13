@@ -1,5 +1,5 @@
 ---
-// Chip/etiqueta (stack, categorías). Con `status` muestra el punto de estado lima.
+// Etiqueta (stack, categorías), en JetBrains Mono. Con `status` muestra el punto café de `signal`.
 import type { HTMLAttributes } from "astro/types";
 import { cn } from "@/lib/cn";
 
@@ -9,12 +9,12 @@ type Props = HTMLAttributes<"span"> & {
 	class?: string;
 };
 
-const { status = false, pill = true, class: className, ...rest } = Astro.props;
+const { status = false, pill = false, class: className, ...rest } = Astro.props;
 ---
 
 <span
 	class={cn(
-		"inline-flex items-center gap-2 bg-surface-2 px-3 py-1 text-sm font-medium text-muted",
+		"inline-flex items-center gap-2 border border-border bg-surface-2 px-2.5 py-1 font-mono text-label text-muted",
 		pill ? "rounded-full" : "rounded-md",
 		className,
 	)}
@@ -24,7 +24,7 @@ const { status = false, pill = true, class: className, ...rest } = Astro.props;
 		status && (
 			<span
 				aria-hidden="true"
-				class="size-1.5 shrink-0 rounded-full bg-signal outline outline-1 outline-[var(--nc-signal-outline)]"
+				class="size-1.5 shrink-0 rounded-full bg-signal"
 			/>
 		)
 	}

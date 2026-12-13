@@ -13,19 +13,27 @@ export function notePath(entry: NoteEntry): string {
 	return localizePath(`/notas/${noteSlug(entry)}/`, entry.data.lang);
 }
 
-/** Notas publicadas (sin borradores) de un idioma, de la más reciente a la más antigua. */
+/**
+ * Criterio único de visibilidad: los borradores solo existen en `pnpm dev`. En el build
+ * `import.meta.env.DEV` es `false`, así que no llegan a páginas, índices, RSS ni sitemap.
+ */
+export function isVisible(entry: NoteEntry): boolean {
+	return !entry.data.draft || import.meta.env.DEV;
+}
+
+/** Notas visibles de un idioma (en dev incluye borradores), de la más reciente a la más antigua. */
 export async function getNotes(lang: Lang): Promise<NoteEntry[]> {
-	const entries = await getCollection("notes", (entry) => entry.data.lang === lang && !entry.data.draft);
+	const entries = await getCollection("notes", (entry) => entry.data.lang === lang && isVisible(entry));
 	return entries.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 }
 
-/** La misma nota publicada en otro idioma, si existe. */
+/** La misma nota en otro idioma, si existe y es visible. */
 export async function getNoteTranslation(entry: NoteEntry, lang: Lang): Promise<NoteEntry | undefined> {
 	const key = entry.data.translationKey;
 	if (!key) return undefined;
 	const [match] = await getCollection(
 		"notes",
-		(other) => other.data.lang === lang && !other.data.draft && other.data.translationKey === key,
+		(other) => other.data.lang === lang && isVisible(other) && other.data.translationKey === key,
 	);
 	return match;
 }

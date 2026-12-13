@@ -6,6 +6,19 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.0.0] - 2026-12-11
+
+### Cambiado
+
+- Nueva identidad visual: base neutra (grafito en oscuro, blanco hueso en claro) con verde pasto como acento y café como color de detalle, en lugar de la paleta violeta y magenta de "Nocturne Editorial".
+- Tipografía: Geist para texto y títulos, y JetBrains Mono para código; reemplazan a Space Grotesk e Instrument Serif.
+- Esquinas más rectas en botones (8 px) y tarjetas (12 px).
+- Hero nuevo "Campo de señales": titular centrado sobre un campo de partículas que derivan despacio (quieto con movimiento reducido), píldora de disponibilidad y fila de dominios. Reemplaza a la constelación.
+- Navbar con el logotipo `crisscott` en mono, enlace activo marcado y fondo que aparece al hacer scroll; etiquetas, footer e idioma en JetBrains Mono; enlaces "Ver todos los casos →" y "Leer el caso →" con flecha.
+- Bloques de código de los artículos con los colores de la identidad.
+- Favicon, ícono para iOS e imágenes para redes sociales (Open Graph) en español e inglés con la identidad nueva.
+- En desarrollo (`pnpm dev`) las notas en borrador aparecen con la etiqueta "Borrador" / "Draft"; en producción siguen sin publicarse.
+
 ## [2.2.0] - 2026-12-10
 
 ### Agregado
@@ -63,7 +76,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v2.2.0...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/crisscott/crisscott.dev/compare/v2.2.0...v3.0.0
 [2.2.0]: https://github.com/crisscott/crisscott.dev/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/crisscott/crisscott.dev/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/crisscott/crisscott.dev/compare/v2.0.0...v2.1.0
