@@ -6,13 +6,20 @@
 
 **Creada**: 2026-12-10
 
-**Estado**: Borrador
+**Estado**: Aclarada (2026-12-12)
 
 **Origen**: "Dar visibilidad únicamente a mis trabajos en repos públicos para que la gente pueda verlos y utilizarlos. Hoy solo tengo un proyecto, así que solo se debe ver ese."
 
 ## Contexto
 
 Hoy hay 5 casos de estudio en ES y EN. Cuatro son de empleadores y no tienen nada que la gente pueda abrir (CRM, delivery-POS, facturación y migración ADF). Solo el **Asistente CFDI** (`github.com/crisscott/cfdi-assistant`) es público. Esta versión deja solo trabajo que se puede ver y usar, y cambia el enfoque de "caso de estudio" (qué hice para alguien) a "proyecto" (qué puedes usar tú).
+
+## Clarifications
+
+### Session 2026-12-12
+
+- Q: ¿Dónde viven las redirecciones 301 de `/casos/*` y `/en/case-studies/*`? → A: En la CloudFront Function (`infra/cloudfront/index-rewrite.js`), con sus pruebas; Cristopher la publica a mano en AWS después del merge a `main`.
+- Q: ¿Cómo se ven los destacados de la portada con un solo proyecto público? → A: Sección "Proyectos" / "Projects" con el proyecto en una tarjeta ancha (resumen, stack, enlace al repo y a su página); con 2 o más proyectos vuelve a la cuadrícula.
 
 ## Escenarios de usuario y pruebas
 
@@ -46,9 +53,9 @@ Los 4 casos de empleadores desaparecen del sitio sin dejar enlaces rotos.
 
 ### Casos límite
 
-- La portada hoy muestra 3 casos destacados: mientras llega v3.3, muestra solo el proyecto público, sin huecos ni tarjetas vacías.
+- La portada hoy muestra 3 casos destacados: mientras llega v3.3, la sección pasa a "Proyectos" / "Projects" y, con un solo proyecto, lo muestra en una tarjeta ancha (resumen, stack, enlace al repo y a su página); con 2 o más vuelve a la cuadrícula. Sin huecos ni tarjetas vacías.
 - Si en el futuro no hubiera ningún proyecto público, la sección y su enlace del menú se ocultan.
-- La experiencia laboral (empleadores y periodos) sigue en la portada; solo desaparecen los casos detallados.
+- La experiencia laboral (empleadores y periodos) sigue en la portada; solo desaparecen los casos detallados y los enlaces a ellos desde cada empleo.
 
 ## Requisitos
 
@@ -57,10 +64,10 @@ Los 4 casos de empleadores desaparecen del sitio sin dejar enlaces rotos.
 - **FR-001**: La colección `cases` MUST reemplazarse por una colección `projects` cuyo esquema exija `repo` (URL pública de GitHub) y permita `demo`, `release`, `license`, `status` (activo/archivado), `stack`, `summary` y `aiRole`.
 - **FR-002**: Las rutas MUST pasar a `/proyectos/` y `/proyectos/<slug>/` en ES, y a `/en/projects/` y `/en/projects/<slug>/` en EN.
 - **FR-003**: Los 4 casos privados (ES y EN) MUST eliminarse del repo, junto con sus textos de interfaz que ya no se usen.
-- **FR-004**: Las URLs viejas de `/casos/*` y `/en/case-studies/*` MUST redirigir con 301 a su equivalente nuevo; si la redirección se hace en la CloudFront Function, se actualizan sus pruebas (`node --test infra/cloudfront/`) y se documenta que hay que publicarla en AWS.
+- **FR-004**: Las URLs viejas de `/casos/*` y `/en/case-studies/*` MUST redirigir con 301 a su equivalente nuevo desde la CloudFront Function (`infra/cloudfront/index-rewrite.js`), con sus pruebas actualizadas (`node --test infra/cloudfront/`). Publicarla en AWS es un paso manual de Cristopher después del merge a `main`, y el PR final lo indica.
 - **FR-005**: La página del proyecto MUST diseñarse en Stitch como una sola pantalla (escritorio, luego móvil) con la identidad de v3.0.0, siguiendo la regla de cambios puntuales.
 - **FR-006**: El menú MUST decir "Proyectos" / "Projects" en lugar de "Casos" / "Case studies".
-- **FR-007**: La sección de destacados de la portada MUST leer de `projects` y mostrar solo proyectos públicos.
+- **FR-007**: La sección de destacados de la portada MUST leer de `projects`, llamarse "Proyectos" / "Projects" y mostrar solo proyectos públicos: con uno, una tarjeta ancha; con 2 o más, la cuadrícula.
 
 ### Entidades clave
 
