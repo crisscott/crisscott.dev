@@ -75,7 +75,7 @@ Los 4 casos de empleadores desaparecen del sitio sin dejar enlaces rotos.
 
 ## Criterios de éxito
 
-- **SC-001**: `grep -ri "crm\|delivery-pos\|adf-migration\|invoicing" dist/` no devuelve coincidencias de los casos eliminados.
+- **SC-001**: `dist/` no contiene rutas de los casos eliminados (`grep -rlE "/(casos|case-studies)/" dist/` sin resultados) ni sus títulos (búsqueda sensible a mayúsculas de los 8 títulos ES y EN, ver `quickstart.md` §2). No se buscan palabras sueltas como "CRM" o "invoicing", que siguen en la experiencia laboral y en el hero.
 - **SC-002**: Las 12 URLs viejas (índices y 5 casos en 2 idiomas) responden 301 al destino correcto, comprobado con las pruebas de la CloudFront Function o con `curl -I` tras publicar.
 - **SC-003**: El 100 % de los proyectos del sitio tienen un `repo` que responde 200 sin autenticación.
 - **SC-004**: El presupuesto de Lighthouse de la constitución se cumple en `/proyectos/` y en la página del Asistente CFDI.
