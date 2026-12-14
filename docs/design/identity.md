@@ -168,7 +168,7 @@ Aprobados en la hoja de componentes de T004 (ver "Stitch").
 - **Navbar**: `crisscott` en JetBrains Mono con punto `accent-from` de 6 px; enlaces en `muted`, el activo en `link` con subrayado de 2 px; separador vertical antes de idioma y tema. En reposo es transparente; con scroll pasa a `surface` con borde inferior `border`.
 - **Botón primario**: degradado `accent-from` → `accent-to` a 135°, texto `on-accent` en Geist 600, radio `md`; en hover, halo de `accent-from` al 35 %; en foco, el contorno general.
 - **Botón secundario**: `surface` con borde `border-strong` y texto `text`; en hover pasa a `surface-2`.
-- **Enlace con flecha**: `link` con "→" al final, sin subrayado ("Ver todos los casos →", "Leer el caso →").
+- **Enlace con flecha**: `link` con "→" al final, sin subrayado ("Ver todos los proyectos →", "Ver el proyecto →").
 - **Tarjeta de caso**: `surface`, borde `border`, radio `lg`, padding de 24 px; título `h3`, una línea en `muted`, fila de etiquetas y enlace con flecha. En hover, borde `signal` al 35 %.
 - **Tarjeta de nota**: igual, con metadatos en `label` (`2026-12-11 · 6 min`) sobre el título.
 - **Etiqueta**: JetBrains Mono 12 px sobre `surface-2`, borde `border`, radio `md`, con punto `signal` de 6 px. La píldora de estado usa radio `full`.

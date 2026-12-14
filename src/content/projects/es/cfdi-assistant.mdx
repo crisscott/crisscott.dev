@@ -3,8 +3,8 @@ title: Asistente CFDI
 summary: Valida facturas CFDI 4.0 del SAT y explica cada error en lenguaje claro. Se usa desde la terminal o como servidor MCP desde agentes como Claude Code; la IA solo explica y nunca decide si la factura es válida.
 repo: https://github.com/crisscott/cfdi-assistant
 release:
-  label: Release v0.3.0
-  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.3.0
+  label: Release v0.4.0
+  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.4.0
 demo:
   label: Demo desde Claude Code
   href: https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md
@@ -13,9 +13,9 @@ status: active
 stack: [Java 25, Maven, Saxon-HE, Jackson, picocli, MCP Java SDK, JUnit, GitHub Actions]
 aiRole: feature
 metrics:
-  - value: "59"
+  - value: "77"
     label: Códigos de hallazgo con su referencia al Anexo 20
-  - value: "627"
+  - value: "758"
     label: Pruebas automatizadas en CI
   - value: "0"
     label: Datos enviados a la red sin API key
@@ -31,7 +31,7 @@ import demo from "@/assets/projects/cfdi-assistant-demo.png";
 
 Cada factura electrónica en México es un CFDI: un XML que debe cumplir el esquema del SAT, llevar un sello digital válido y respetar las reglas del Anexo 20. Cuando algo falla, los validadores suelen dar mensajes técnicos que no dicen qué corregir.
 
-El Asistente CFDI da un veredicto **determinista** (válido o inválido, con un código estable por hallazgo, como `IMP-002`) y, si quieres, una explicación en lenguaje claro escrita por Claude. Revisa la lectura segura del XML, el esquema con los XSD oficiales, la cadena original, el sello y el certificado, totales, impuestos, catálogos, tipo de comprobante, moneda y comprobante global.
+El Asistente CFDI da un veredicto **determinista** (válido o inválido, con un código estable por hallazgo, como `IMP-002`) y, si quieres, una explicación en lenguaje claro escrita por Claude. Revisa la lectura segura del XML, el esquema con los XSD oficiales, la cadena original, el sello y el certificado, totales, impuestos, catálogos, tipo de comprobante, moneda, receptor extranjero, pedimentos y comprobante global.
 
 ## Pruébalo
 
@@ -39,7 +39,7 @@ Necesitas **Java 25** o posterior. Descarga `cfdi-<versión>.jar` de la [última
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-java -jar cfdi-0.3.0.jar validate factura.xml
+java -jar cfdi-0.4.0.jar validate factura.xml
 ```
 
 Opciones útiles:
@@ -55,7 +55,7 @@ Sin API key funciona completo y sin conexión. Con `ANTHROPIC_API_KEY`, cada hal
 Descarga también `cfdi-mcp-server-<versión>.jar` y agrégalo a Claude Code:
 
 ```sh
-claude mcp add cfdi -- java -jar /ruta/absoluta/cfdi-mcp-server-0.3.0.jar
+claude mcp add cfdi -- java -jar /ruta/absoluta/cfdi-mcp-server-0.4.0.jar
 ```
 
 El servidor expone dos herramientas de solo lectura, `validate_cfdi` y `explain_code`. Funciona igual en Claude Desktop y Codex; la configuración de cada uno está en el [README](https://github.com/crisscott/cfdi-assistant#servidor-mcp). Después pídele al agente algo como: *"Valida /ruta/factura.xml con validate_cfdi y explícame los errores"*.
