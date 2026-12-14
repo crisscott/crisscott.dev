@@ -1,5 +1,4 @@
 // Experiencia y formación (spec §4.2.6). Textos por idioma aquí porque son datos, no interfaz.
-// `cases` enlaza los casos de estudio de cada puesto por su `translationKey`.
 import type { Lang } from "@/i18n/utils";
 
 type Localized = Record<Lang, string>;
@@ -12,7 +11,6 @@ export interface Job {
 	start: string;
 	end?: string;
 	summary: Localized;
-	cases: string[];
 }
 
 export interface Education {
@@ -32,7 +30,6 @@ export const jobs: Job[] = [
 			es: "Integración en tiempo real de DiDi Food, Rappi y Uber Eats con el punto de venta, y migración de un sistema en Oracle ADF 11 a Next.js y Node.js.",
 			en: "Real-time integration of DiDi Food, Rappi and Uber Eats with the point of sale, and migration of an Oracle ADF 11 system to Next.js and Node.js.",
 		},
-		cases: ["delivery-pos", "adf-migration"],
 	},
 	{
 		company: "Criteria Inteligencia de Negocios",
@@ -44,7 +41,6 @@ export const jobs: Job[] = [
 			es: "CRM integral en Laravel y MySQL, y automatización de la facturación electrónica (CFDI) conectada a SAP.",
 			en: "All-in-one CRM in Laravel and MySQL, and automated electronic invoicing (CFDI) connected to SAP.",
 		},
-		cases: ["crm", "invoicing"],
 	},
 ];
 

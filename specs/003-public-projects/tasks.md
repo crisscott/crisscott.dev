@@ -86,7 +86,7 @@ description: "Tareas de la versión v3.1.0: solo proyectos públicos"
 
 **Prueba independiente**: pasos 2 y 3 de `quickstart.md`.
 
-- [ ] T004 [US1] [US2] Pasar la portada y el menú a proyectos y borrar los casos (FR-003, FR-006, FR-007):
+- [x] T004 [US1] [US2] Pasar la portada y el menú a proyectos y borrar los casos (FR-003, FR-006, FR-007):
   - `src/data/navigation.ts`: "Proyectos" / "Projects" a `/proyectos/` (clave `nav.projects`), solo si hay proyectos;
   - `FeaturedCases.astro` → `FeaturedProjects.astro`, que lee de `getProjects`: con un proyecto, `ProjectCard` ancha; con 2 o más, la cuadrícula; con 0, no se renderiza. Textos "Proyectos" / "Projects";
   - experiencia: quitar `data-model.md` → Experiencia.`cases` de `src/data/experience.ts` y la lista "Casos de este puesto" de `Experience.astro`.
