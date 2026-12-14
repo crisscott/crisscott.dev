@@ -35,6 +35,34 @@ const cases = defineCollection({
 	}),
 });
 
+// Proyectos públicos (specs/003-public-projects). Un archivo por idioma: src/content/projects/{es,en}/<slug>.mdx.
+// Solo trabajo con repositorio público (constitución, principio III): sin `repo` de GitHub no compila.
+const publicUrl = z.url().refine((href) => !href.includes("#"), "Sin anclas vacías ni `#`");
+const projectLink = z.object({ label: z.string().min(1), href: publicUrl });
+
+const projects = defineCollection({
+	loader: glob({ base: "./src/content/projects", pattern: "{es,en}/*.{md,mdx}" }),
+	schema: z.object({
+		title: z.string().min(1),
+		summary: z.string().min(1),
+		repo: publicUrl.refine((href) => href.startsWith("https://github.com/"), "El repo debe ser público en GitHub"),
+		release: projectLink.optional(),
+		demo: projectLink.optional(),
+		/** Identificador SPDX, por ejemplo `MIT`. */
+		license: z.string().min(1),
+		status: z.enum(["active", "archived"]).default("active"),
+		stack: z.array(z.string().min(1)).min(1),
+		/** Papel de la IA: herramienta de desarrollo, funcionalidad del producto o ninguno. */
+		aiRole: z.enum(["tool", "feature", "none"]),
+		/** Solo datos que se comprueban en el repo. */
+		metrics: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).default([]),
+		/** Orden en el índice y en la portada (menor primero). */
+		order: z.number().int().default(100),
+		lang: z.enum(["es", "en"]),
+		translationKey: z.string().min(1),
+	}),
+});
+
 // Notas del blog (spec §4.4). Pueden existir en un solo idioma; `translationKey` empareja las traducidas.
 const notes = defineCollection({
 	loader: glob({ base: "./src/content/notes", pattern: "{es,en}/*.{md,mdx}" }),
@@ -51,4 +79,4 @@ const notes = defineCollection({
 	}),
 });
 
-export const collections = { cases, notes };
+export const collections = { cases, projects, notes };

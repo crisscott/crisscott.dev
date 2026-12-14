@@ -1,0 +1,90 @@
+---
+title: Asistente CFDI
+summary: Valida facturas CFDI 4.0 del SAT y explica cada error en lenguaje claro. Se usa desde la terminal o como servidor MCP desde agentes como Claude Code; la IA solo explica y nunca decide si la factura es válida.
+repo: https://github.com/crisscott/cfdi-assistant
+release:
+  label: Release v0.3.0
+  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.3.0
+demo:
+  label: Demo desde Claude Code
+  href: https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md
+license: MIT
+status: active
+stack: [Java 25, Maven, Saxon-HE, Jackson, picocli, MCP Java SDK, JUnit, GitHub Actions]
+aiRole: feature
+metrics:
+  - value: "59"
+    label: Códigos de hallazgo con su referencia al Anexo 20
+  - value: "627"
+    label: Pruebas automatizadas en CI
+  - value: "0"
+    label: Datos enviados a la red sin API key
+order: 1
+lang: es
+translationKey: cfdi-assistant
+---
+
+import { Image } from "astro:assets";
+import demo from "@/assets/projects/cfdi-assistant-demo.png";
+
+## Qué resuelve
+
+Cada factura electrónica en México es un CFDI: un XML que debe cumplir el esquema del SAT, llevar un sello digital válido y respetar las reglas del Anexo 20. Cuando algo falla, los validadores suelen dar mensajes técnicos que no dicen qué corregir.
+
+El Asistente CFDI da un veredicto **determinista** (válido o inválido, con un código estable por hallazgo, como `IMP-002`) y, si quieres, una explicación en lenguaje claro escrita por Claude. Revisa la lectura segura del XML, el esquema con los XSD oficiales, la cadena original, el sello y el certificado, totales, impuestos, catálogos, tipo de comprobante, moneda y comprobante global.
+
+## Pruébalo
+
+Necesitas **Java 25** o posterior. Descarga `cfdi-<versión>.jar` de la [última release](https://github.com/crisscott/cfdi-assistant/releases/latest) y compruébalo con `SHA256SUMS`:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+java -jar cfdi-0.3.0.jar validate factura.xml
+```
+
+Opciones útiles:
+
+- `--format json` imprime el reporte completo.
+- `--lang en` da los mensajes en inglés.
+- Los códigos de salida (`0` válido, `1` inválido, `2` error de uso) sirven para scripts y CI.
+
+Sin API key funciona completo y sin conexión. Con `ANTHROPIC_API_KEY`, cada hallazgo trae una explicación y una sugerencia de corrección; `--no-ai` la apaga.
+
+## Úsalo desde tu agente (MCP)
+
+Descarga también `cfdi-mcp-server-<versión>.jar` y agrégalo a Claude Code:
+
+```sh
+claude mcp add cfdi -- java -jar /ruta/absoluta/cfdi-mcp-server-0.3.0.jar
+```
+
+El servidor expone dos herramientas de solo lectura, `validate_cfdi` y `explain_code`. Funciona igual en Claude Desktop y Codex; la configuración de cada uno está en el [README](https://github.com/crisscott/cfdi-assistant#servidor-mcp). Después pídele al agente algo como: *"Valida /ruta/factura.xml con validate_cfdi y explícame los errores"*.
+
+<figure class="my-10 flex flex-col gap-3">
+	<a href="https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md">
+		<Image
+			src={demo}
+			alt="Claude Code usa el servidor MCP para validar dos CFDIs: el primero es válido; en el segundo explica el error IMP-002, una retención de 90.00 cuando los conceptos suman 100.00."
+			widths={[640, 960, 1500]}
+			sizes="(min-width: 1024px) 960px, 100vw"
+			class="rounded-lg border border-border"
+		/>
+	</a>
+	<figcaption class="text-sm text-muted">
+		Fragmento de la demo: Claude Code valida dos facturas con el servidor MCP y explica el error. La grabación completa está en el repositorio.
+	</figcaption>
+</figure>
+
+## Qué hace la IA y qué no
+
+La IA **explica, no decide**. El veredicto y los hallazgos salen de la validación determinista; una prueba con un modelo simulado "hostil", que declara válida la factura e inventa hallazgos, comprueba que el resultado es idéntico con o sin IA. Si la API falla o tarda, el reporte se entrega igual con los mensajes fijos.
+
+A Claude solo se envían los hallazgos y la etiqueta del nodo afectado; **nunca** el CFDI completo, el sello, el certificado ni el timbre. En el servidor MCP la IA está apagada por omisión, porque el agente que lo llama ya explica el reporte.
+
+## Qué no hace
+
+No timbra, no se conecta a PACs ni al SAT, no consulta el estado de un CFDI y no guarda nada. Solo usa información pública del SAT y datos de prueba.
+
+## Cómo se construyó
+
+Con desarrollo guiado por specs (GitHub Spec Kit): cada versión tiene su spec, su plan y un PR por tarea, y cada regla del SAT se verificó contra el texto oficial del Anexo 20 y sus catálogos. Los agentes de IA implementaron; yo revisé cada cambio.

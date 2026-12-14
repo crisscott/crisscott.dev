@@ -47,7 +47,7 @@ description: "Tareas de la versión v3.1.0: solo proyectos públicos"
   - la captura de la demo.
 
   Cristopher elige. Después, generar la versión móvil (375 px) de la elegida y ajustarla con `edit_screens` hasta que la apruebe. Registrar en `docs/design/identity.md`, en una sección nueva "Página de proyecto", la composición, los IDs de pantalla, las variantes descartadas y su motivo. Solo valores; el HTML no entra al repo. Si el MCP de Stitch no responde, detenerse y avisar.
-- [ ] T002 [P] [US1] Crear la colección `projects` en `src/content.config.ts` según `contracts/project-schema.md`, con los campos de `data-model.md`:
+- [x] T002 [P] [US1] Crear la colección `projects` en `src/content.config.ts` según `contracts/project-schema.md`, con los campos de `data-model.md`:
   - Proyecto.`title`, Proyecto.`summary`, Proyecto.`repo` (obligatorio, `https://github.com/`, sin `#`);
   - Proyecto.`release` y Proyecto.`demo` (`{ label, href }`, opcionales, sin `#`);
   - Proyecto.`license`, Proyecto.`status` (`active` | `archived`, por omisión `active`);
