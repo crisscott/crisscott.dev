@@ -196,6 +196,38 @@ Reglas del campo:
 - Decorativo: `aria-hidden="true"` y sin contenido que haya que leer.
 - No cuenta como LCP ni mueve el layout (posición absoluta, sin CLS).
 
+## Página de proyecto
+
+Elegida por Cristopher en T001 de v3.1.0 (`specs/003-public-projects/`): **A, una columna** (pantalla `ac9e5e48469941ef817ccf80dbe4b9bb` en Stitch). Sirve para `/proyectos/<slug>/` y `/en/projects/<slug>/`.
+
+Composición, de arriba abajo, en el contenedor de 1280 px:
+
+- **Cabecera** alineada a la izquierda:
+  - etiqueta en `label` con punto `signal` ("Proyecto · Activo" o "Proyecto · Archivado");
+  - título en `display`;
+  - resumen en `body-lg` y `muted`, con un ancho máximo de unos 60ch.
+- **Acciones** en una fila: botón primario "Repositorio en GitHub", botón secundario con la release (si hay) y enlace con flecha a la demo (si hay).
+- **Ficha**: una tarjeta (`surface`, borde `border`, radio `lg`) con cuatro celdas en fila. Cada celda lleva la etiqueta en `label` y el valor en Geist:
+  - licencia;
+  - estado, con punto `signal`;
+  - papel de la IA;
+  - stack, con etiquetas.
+
+  En móvil se acomoda en dos columnas; el papel de la IA y el stack van a todo el ancho.
+- **Métricas**: tres tarjetas en fila, con el número en JetBrains Mono `accent-from` y la etiqueta en `muted`. En móvil se apilan. Si el proyecto no tiene métricas, la fila no se muestra.
+- **Móvil** (pantalla `d7b2d9ea7f884a78965836b73b106615`): los botones van a todo el ancho y el enlace a la demo queda debajo. Cada métrica es una tarjeta compacta, con la etiqueta a la izquierda y el número a la derecha. Los bloques de código se desplazan en horizontal. Los botones conservan Geist (en la maqueta salieron en mono).
+- **Artículo**: la columna de 42rem centrada (ver "Componentes de referencia"), con los `h2` del MDX, los bloques de código y la captura de la demo.
+
+Ajustes al pasarla al sitio:
+
+- Sin botón "Copiar" en los bloques de código: necesitaría JavaScript.
+- Los textos y la versión del footer salen del contenido y de `package.json`, no de la maqueta.
+
+Descartadas:
+
+- **B, cabecera en dos columnas** (`1e1724b8776b45be91691317ffd8d385`): el stack se aprieta en tres renglones y en móvil acaba igual que A.
+- **C, barra lateral fija** (`d72f25c40acd4baba6f4d0be46255a62`): obliga a decidir dónde va la barra en móvil y aleja las métricas del texto de la cabecera.
+
 ## Recursos de marca
 
 Las fuentes son SVG en `design/brand/`, con los hex de la paleta oscura y las fuentes de Fontsource cargadas con `@font-face` desde `node_modules` (por eso se exportan desde la raíz del repo, después de `pnpm install`).

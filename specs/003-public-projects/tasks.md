@@ -40,7 +40,7 @@ description: "Tareas de la versión v3.1.0: solo proyectos públicos"
 
 **Propósito**: tener el diseño de la página y los datos del proyecto antes de construir las rutas.
 
-- [ ] T001 [US1] Diseñar la página de proyecto en Stitch (research.md §6, FR-005): en el proyecto `projects/17685696584201812217`, con el design system "crisscott.dev v3 · base neutra", generar la página del Asistente CFDI en escritorio y tema oscuro, con los textos reales y como máximo 3 variantes. Debe incluir:
+- [x] T001 [US1] Diseñar la página de proyecto en Stitch (research.md §6, FR-005): en el proyecto `projects/17685696584201812217`, con el design system "crisscott.dev v3 · base neutra", generar la página del Asistente CFDI en escritorio y tema oscuro, con los textos reales y como máximo 3 variantes. Debe incluir:
   - cabecera con nombre, resumen, "Repositorio" (primario) y "Release v0.2.0" (secundario);
   - ficha con licencia, estado, stack y papel de la IA;
   - cuerpo de artículo con un bloque de código de instalación;
