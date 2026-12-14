@@ -98,7 +98,7 @@ description: "Tareas de la versión v3.1.0: solo proyectos públicos"
   - las claves `cases.*`, `case.*`, `featured.*`, `nav.cases` y `experience.cases` en ES y EN.
 
   Verificar los pasos 1, 2 y 5 de `quickstart.md`.
-- [ ] T005 [P] [US2] Redirecciones 301 en `infra/cloudfront/index-rewrite.js` (FR-004, research.md §1), con la tabla de `data-model.md` → Redirecciones. Toda ruta bajo `/casos` o `/en/case-studies`, con o sin `/` final, responde 301 a su destino y conserva la query. Ampliar `infra/cloudfront/index-rewrite.test.mjs` con:
+- [x] T005 [P] [US2] Redirecciones 301 en `infra/cloudfront/index-rewrite.js` (FR-004, research.md §1), con la tabla de `data-model.md` → Redirecciones. Toda ruta bajo `/casos` o `/en/case-studies`, con o sin `/` final, responde 301 a su destino y conserva la query. Ampliar `infra/cloudfront/index-rewrite.test.mjs` con:
   - las 12 URLs viejas y su destino;
   - la variante sin `/` final;
   - la query conservada;
