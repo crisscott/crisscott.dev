@@ -2,16 +2,12 @@
 // Experiencia (spec §4.2.6): línea de tiempo con los datos de src/data/experience.ts y la formación al final.
 import { education, jobs } from "@/data/experience";
 import { t, type Lang } from "@/i18n/utils";
-import { casePath, getCases } from "@/lib/cases";
 
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
-const cases = await getCases(lang);
-const casesFor = (keys: string[]) =>
-	keys.flatMap((key) => cases.filter((entry) => entry.data.translationKey === key));
 ---
 
 <section id="experience" aria-labelledby="experience-title" class="container-page py-16 md:py-24">
@@ -19,9 +15,7 @@ const casesFor = (keys: string[]) =>
 
 	<ol class="relative flex max-w-3xl flex-col gap-12 border-l border-border-strong pl-8">
 		{
-			jobs.map((job) => {
-				const related = casesFor(job.cases);
-				return (
+			jobs.map((job) => (
 					<li class="relative flex flex-col gap-3">
 						<span
 							aria-hidden="true"
@@ -34,20 +28,8 @@ const casesFor = (keys: string[]) =>
 							{job.role[lang]} <span class="font-normal text-muted">· {job.company}</span>
 						</h3>
 						<p class="text-muted">{job.summary[lang]}</p>
-						{related.length > 0 && (
-							<ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold" aria-label={t(lang, "experience.cases")}>
-								{related.map((entry) => (
-									<li>
-										<a href={casePath(entry)} class="text-link underline underline-offset-4">
-											{entry.data.title}
-										</a>
-									</li>
-								))}
-							</ul>
-						)}
 					</li>
-				);
-			})
+			))
 		}
 	</ol>
 

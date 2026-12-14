@@ -10,6 +10,14 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 - Sección de proyectos públicos en `/proyectos/` y `/en/projects/`. Cada proyecto tiene su página con el repositorio, la release, la licencia, el stack, el papel de la IA y una guía para probarlo; el primero es el Asistente CFDI (v0.3.0).
 
+### Cambiado
+
+- La portada y el menú muestran "Proyectos" en lugar de "Casos". Con un solo proyecto, la portada usa una tarjeta ancha.
+
+### Eliminado
+
+- Los casos de estudio (`/casos/` y `/en/case-studies/`) y los enlaces a ellos desde la experiencia laboral. Las URLs viejas redirigen con 301 a proyectos.
+
 ## [3.0.0] - 2026-12-11
 
 ### Cambiado

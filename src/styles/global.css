@@ -152,7 +152,7 @@
 	}
 }
 
-/* Texto largo de casos y notas (MDX). Sin @tailwindcss/typography: solo lo que usa el contenido. */
+/* Texto largo de proyectos y notas (MDX). Sin @tailwindcss/typography: solo lo que usa el contenido. */
 @layer components {
 	.prose-nc {
 		max-width: 42rem;

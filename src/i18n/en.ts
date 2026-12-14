@@ -55,10 +55,6 @@ export const en: Record<UiKey, string> = {
 	"howIWork.ci.body": "Dependency audit, type checks and build on every PR. If it’s red, it doesn’t get merged.",
 	"howIWork.repoLink": "See this site’s repository",
 
-	"featured.heading": "Featured case studies",
-	"featured.intro": "Real problems, how I solved them and the role AI played.",
-	"featured.all": "See all case studies",
-
 	"stack.heading": "Stack",
 	"stack.tech": "Tech stack",
 	"stack.tech.intro": "What I build with today. The ones with a dot are the ones I use most.",
@@ -75,7 +71,6 @@ export const en: Record<UiKey, string> = {
 	"stack.ai.mcp": "MCP servers that connect the agents to the browser, AWS and design tools such as Google Stitch.",
 
 	"experience.heading": "Experience",
-	"experience.cases": "Case studies from this role",
 	"experience.education": "Education",
 
 	"contact.heading": "Let’s talk",
@@ -89,7 +84,7 @@ export const en: Record<UiKey, string> = {
 	"nav.label": "Main",
 	"nav.home": "Home",
 	"nav.howIWork": "How I work",
-	"nav.cases": "Case studies",
+	"nav.projects": "Projects",
 	"nav.notes": "Notes",
 	"nav.contact": "Contact",
 	"nav.openMenu": "Open menu",
@@ -109,15 +104,6 @@ export const en: Record<UiKey, string> = {
 	"home.description":
 		"Portfolio of Cristopher Scott, a full-stack developer who uses AI as the main development tool and integrates AI into enterprise systems.",
 
-
-	"cases.title": "Case studies · Cristopher Scott",
-	"cases.description":
-		"Real projects by Cristopher Scott: the problem, the solution, the result and the role AI played in each one.",
-	"cases.heading": "Case studies",
-	"cases.intro": "Real projects told end to end: the problem, the solution, the result and the role AI played.",
-	"cases.read": "Read the case study",
-	"cases.otherVersion": "Leer en español",
-
 	"notes.title": "Notes · Cristopher Scott",
 	"notes.description": "Notes by Cristopher Scott on building software with AI, agents and systems integration.",
 	"notes.heading": "Notes",
@@ -130,24 +116,13 @@ export const en: Record<UiKey, string> = {
 	"note.titleSuffix": "Notes · Cristopher Scott",
 	"note.otherVersion": "Leer en español",
 
-	"case.projectFor": "Project for",
-	"case.ownProject": "Personal project",
-	"case.role": "Role",
-	"case.period": "Period",
-	"case.results": "Results",
-	"case.stack": "Stack",
-	"case.links": "Links",
-	"case.aiRole": "Role of AI",
-	"case.aiRole.tool": "AI as a development tool",
-	"case.aiRole.feature": "AI as a product feature",
-	"case.aiRole.none": "No AI",
-	"case.titleSuffix": "Case study · Cristopher Scott",
-
 	"projects.title": "Projects · Cristopher Scott",
 	"projects.description":
 		"Public projects by Cristopher Scott: tools with their repository, how to try them and the role AI plays in each one.",
 	"projects.heading": "Projects",
 	"projects.intro": "Public tools you can install and use. Each one has its repository, its license and a guide to try it.",
+	"projects.homeIntro": "Public tools you can install and use, with their source code open.",
+	"projects.all": "View all projects",
 	"projects.view": "View the project",
 	"projects.repo": "Repository",
 	"projects.otherVersion": "Leer en español",
