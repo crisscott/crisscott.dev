@@ -70,7 +70,7 @@ description: "Tareas de la versión v3.1.0: solo proyectos públicos"
 
 **Prueba independiente**: paso 5 de `quickstart.md`, puntos 1 a 3.
 
-- [ ] T003 [US1] Construir las rutas de `contracts/routes.md` (FR-002):
+- [x] T003 [US1] Construir las rutas de `contracts/routes.md` (FR-002):
   - páginas: `src/pages/proyectos/{index,[slug]}.astro` y `src/pages/en/projects/{index,[slug]}.astro`, generadas solo si hay proyectos en el idioma;
   - componentes: `src/components/projects/{ProjectCard,ProjectsIndex,ProjectPage}.astro`, con la composición aprobada en T001 y solo utilitarios de tokens. `ProjectCard` muestra resumen, stack, "Ver el proyecto →" y el enlace "Repositorio" con texto visible (historia 1, escenario 1), y tiene una variante `wide` para la portada (research.md §5).
   - en `src/i18n/utils.ts`, agregar la sección `proyectos` ↔ `projects`;

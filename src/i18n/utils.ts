@@ -25,11 +25,12 @@ export function t(lang: Lang, key: UiKey): string {
 }
 
 /**
- * Secciones cuyo nombre de ruta cambia entre idiomas (spec §3): `/casos/` ↔ `/en/case-studies/`.
+ * Secciones cuyo nombre de ruta cambia entre idiomas (spec §3): `/proyectos/` ↔ `/en/projects/`.
  * Solo se traduce el primer segmento; los slugs se conservan.
  */
 const translatedSections: Record<string, Partial<Record<Lang, string>>> = {
 	casos: { en: "case-studies" },
+	proyectos: { en: "projects" },
 	notas: { en: "notes" },
 };
 

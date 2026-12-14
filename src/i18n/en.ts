@@ -143,6 +143,30 @@ export const en: Record<UiKey, string> = {
 	"case.aiRole.none": "No AI",
 	"case.titleSuffix": "Case study · Cristopher Scott",
 
+	"projects.title": "Projects · Cristopher Scott",
+	"projects.description":
+		"Public projects by Cristopher Scott: tools with their repository, how to try them and the role AI plays in each one.",
+	"projects.heading": "Projects",
+	"projects.intro": "Public tools you can install and use. Each one has its repository, its license and a guide to try it.",
+	"projects.view": "View the project",
+	"projects.repo": "Repository",
+	"projects.otherVersion": "Leer en español",
+
+	"project.label": "Project",
+	"project.status": "Status",
+	"project.status.active": "Active",
+	"project.status.archived": "Archived",
+	"project.license": "License",
+	"project.stack": "Stack",
+	"project.aiRole": "Role of AI",
+	"project.aiRole.tool": "Development tool",
+	"project.aiRole.feature": "Product feature",
+	"project.aiRole.none": "No AI",
+	"project.repoButton": "Repository on GitHub",
+	"project.facts": "Project facts",
+	"project.metrics": "By the numbers",
+	"project.titleSuffix": "Project · Cristopher Scott",
+
 	// El CV solo existe en español (spec §4.1).
 	"cv.download": "Download CV (Spanish)",
 };

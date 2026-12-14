@@ -1,0 +1,77 @@
+---
+// Tarjeta de un proyecto: la usan el índice de proyectos y la portada.
+// `wide` es la versión ancha de la portada cuando solo hay un proyecto (research.md §5).
+import Tag from "@/components/ui/Tag.astro";
+import { t, type Lang } from "@/i18n/utils";
+import { cn } from "@/lib/cn";
+import { getProjectTranslation, projectPath, type ProjectEntry } from "@/lib/projects";
+
+interface Props {
+	entry: ProjectEntry;
+	/** Nivel del título según la página: h2 en el índice, h3 dentro de una sección. */
+	headingLevel?: 2 | 3;
+	/** Muestra el enlace a la versión en el otro idioma (útil en el índice). */
+	showTranslation?: boolean;
+	wide?: boolean;
+}
+
+const { entry, headingLevel = 2, showTranslation = false, wide = false } = Astro.props;
+const { data } = entry;
+const lang: Lang = data.lang;
+const otherLang: Lang = lang === "es" ? "en" : "es";
+const href = projectPath(entry);
+const translation = showTranslation ? await getProjectTranslation(entry, otherLang) : undefined;
+const headingId = `project-${data.translationKey}`;
+const Heading = headingLevel === 2 ? "h2" : "h3";
+const linkClass = "text-link underline-offset-4 hover:underline";
+---
+
+<li
+	class={cn(
+		"flex flex-col gap-5 rounded-lg border border-border bg-surface p-6 transition-colors hover:border-signal/35 md:p-8",
+		wide && "md:col-span-2 md:grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-x-12",
+	)}
+>
+	<div class="flex flex-col gap-4">
+		<p class="flex items-center gap-2 font-mono text-label uppercase text-muted">
+			<span aria-hidden="true" class="size-1.5 rounded-full bg-signal"></span>
+			{t(lang, "project.label")} · {t(lang, `project.status.${data.status}`)}
+		</p>
+		<Heading id={headingId} class={wide ? "text-h2" : "text-h3"}>
+			<a href={href} class="transition-colors hover:text-link">{data.title}</a>
+		</Heading>
+		<p class="text-muted">{data.summary}</p>
+	</div>
+	<div class="flex flex-col gap-5">
+		<ul class="flex flex-wrap gap-2" aria-label={t(lang, "project.stack")}>
+			{
+				data.stack.map((item) => (
+					<li>
+						<Tag>{item}</Tag>
+					</li>
+				))
+			}
+		</ul>
+		<div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm font-semibold">
+			<a href={href} aria-describedby={headingId} class={linkClass}>
+				{t(lang, "projects.view")} <span aria-hidden="true">→</span>
+			</a>
+			<a href={data.repo} aria-describedby={headingId} class={linkClass}>
+				{t(lang, "projects.repo")}
+			</a>
+			{
+				translation && (
+					<a
+						href={projectPath(translation)}
+						hreflang={otherLang}
+						lang={otherLang}
+						aria-describedby={headingId}
+						class="text-muted transition-colors hover:text-text"
+					>
+						{t(lang, "projects.otherVersion")}
+					</a>
+				)
+			}
+		</div>
+	</div>
+</li>
