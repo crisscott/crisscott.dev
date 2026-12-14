@@ -2,6 +2,7 @@
 import { navItems } from "@/data/navigation";
 import { getLang, localizePath, t } from "@/i18n/utils";
 import { getNotes } from "@/lib/notes";
+import { getProjects } from "@/lib/projects";
 import LanguagePicker from "./LanguagePicker.astro";
 import { MobileMenu } from "./MobileMenu";
 import { ThemeToggle } from "./ThemeToggle";
@@ -15,12 +16,13 @@ const { alternateHref } = Astro.props;
 const lang = getLang(Astro.url);
 // "Notas" aparece solo si hay notas publicadas en este idioma (spec §4.4).
 const showNotes = (await getNotes(lang)).length > 0;
+const showProjects = (await getProjects(lang)).length > 0;
 
 const links = navItems
-	.filter((item) => showNotes || !item.requiresNotes)
+	.filter((item) => (showNotes || !item.requiresNotes) && (showProjects || !item.requiresProjects))
 	.map((item) => ({ href: localizePath(item.href, lang), label: t(lang, item.label) }));
 
-// Activo: la sección de la URL actual (casos, notas). Las anclas de la portada no se marcan.
+// Activo: la sección de la URL actual (proyectos, notas). Las anclas de la portada no se marcan.
 const path = Astro.url.pathname;
 const isActive = (href: string) => !href.includes("#") && path.startsWith(href);
 ---

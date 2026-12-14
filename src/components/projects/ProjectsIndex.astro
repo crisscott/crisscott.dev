@@ -1,0 +1,27 @@
+---
+// Índice de proyectos de un idioma (contracts/routes.md).
+import ProjectCard from "@/components/projects/ProjectCard.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { t, type Lang } from "@/i18n/utils";
+import { getProjects } from "@/lib/projects";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const entries = await getProjects(lang);
+---
+
+<PageLayout title={t(lang, "projects.title")} description={t(lang, "projects.description")}>
+	<section class="container-page py-16 md:py-24" aria-labelledby="projects-heading">
+		<header class="flex max-w-3xl flex-col gap-5 pb-12">
+			<h1 id="projects-heading" class="text-h2 md:text-display">{t(lang, "projects.heading")}</h1>
+			<p class="text-body-lg text-muted">{t(lang, "projects.intro")}</p>
+		</header>
+
+		<ul class="grid gap-6 md:grid-cols-2">
+			{entries.map((entry) => <ProjectCard entry={entry} showTranslation wide={entries.length === 1} />)}
+		</ul>
+	</section>
+</PageLayout>

@@ -54,10 +54,6 @@ export const es = {
 	"howIWork.ci.body": "Auditoría de dependencias, tipos y build en cada PR. Si está en rojo, no se fusiona.",
 	"howIWork.repoLink": "Ver el repositorio de este sitio",
 
-	"featured.heading": "Casos destacados",
-	"featured.intro": "Problemas reales, cómo los resolví y qué papel tuvo la IA.",
-	"featured.all": "Ver todos los casos",
-
 	"stack.heading": "Stack",
 	"stack.tech": "Stack técnico",
 	"stack.tech.intro": "Con lo que construyo hoy. Los marcados con punto son los que más uso.",
@@ -74,7 +70,6 @@ export const es = {
 	"stack.ai.mcp": "Servidores MCP que conectan a los agentes con el navegador, AWS y herramientas de diseño como Google Stitch.",
 
 	"experience.heading": "Experiencia",
-	"experience.cases": "Casos de este puesto",
 	"experience.education": "Formación",
 
 	"contact.heading": "Hablemos",
@@ -88,7 +83,7 @@ export const es = {
 	"nav.label": "Principal",
 	"nav.home": "Inicio",
 	"nav.howIWork": "Cómo trabajo",
-	"nav.cases": "Casos",
+	"nav.projects": "Proyectos",
 	"nav.notes": "Notas",
 	"nav.contact": "Contacto",
 	"nav.openMenu": "Abrir menú",
@@ -108,15 +103,6 @@ export const es = {
 	"home.description":
 		"Portafolio de Cristopher Scott, desarrollador fullstack que usa la IA como herramienta principal de desarrollo e integra IA en sistemas empresariales.",
 
-
-	"cases.title": "Casos de estudio · Cristopher Scott",
-	"cases.description":
-		"Proyectos reales de Cristopher Scott: el problema, la solución, el resultado y el papel que tuvo la IA en cada uno.",
-	"cases.heading": "Casos de estudio",
-	"cases.intro": "Proyectos reales contados de principio a fin: el problema, la solución, el resultado y el papel que tuvo la IA.",
-	"cases.read": "Leer el caso",
-	"cases.otherVersion": "Read in English",
-
 	"notes.title": "Notas · Cristopher Scott",
 	"notes.description": "Notas de Cristopher Scott sobre desarrollo de software con IA, agentes e integración de sistemas.",
 	"notes.heading": "Notas",
@@ -129,18 +115,31 @@ export const es = {
 	"note.titleSuffix": "Notas · Cristopher Scott",
 	"note.otherVersion": "Read in English",
 
-	"case.projectFor": "Proyecto para",
-	"case.ownProject": "Proyecto propio",
-	"case.role": "Rol",
-	"case.period": "Periodo",
-	"case.results": "Resultados",
-	"case.stack": "Stack",
-	"case.links": "Enlaces",
-	"case.aiRole": "Papel de la IA",
-	"case.aiRole.tool": "IA como herramienta de desarrollo",
-	"case.aiRole.feature": "IA como funcionalidad del producto",
-	"case.aiRole.none": "Sin IA",
-	"case.titleSuffix": "Caso de estudio · Cristopher Scott",
+	"projects.title": "Proyectos · Cristopher Scott",
+	"projects.description":
+		"Proyectos públicos de Cristopher Scott: herramientas con su repositorio, cómo probarlas y qué papel tiene la IA en cada una.",
+	"projects.heading": "Proyectos",
+	"projects.intro": "Herramientas públicas que puedes instalar y usar. Cada una tiene su repositorio, su licencia y una guía para probarla.",
+	"projects.homeIntro": "Herramientas públicas que puedes instalar y usar, con su código abierto.",
+	"projects.all": "Ver todos los proyectos",
+	"projects.view": "Ver el proyecto",
+	"projects.repo": "Repositorio",
+	"projects.otherVersion": "Read in English",
+
+	"project.label": "Proyecto",
+	"project.status": "Estado",
+	"project.status.active": "Activo",
+	"project.status.archived": "Archivado",
+	"project.license": "Licencia",
+	"project.stack": "Stack",
+	"project.aiRole": "Papel de la IA",
+	"project.aiRole.tool": "Herramienta de desarrollo",
+	"project.aiRole.feature": "Funcionalidad del producto",
+	"project.aiRole.none": "Sin IA",
+	"project.repoButton": "Repositorio en GitHub",
+	"project.facts": "Ficha del proyecto",
+	"project.metrics": "En números",
+	"project.titleSuffix": "Proyecto · Cristopher Scott",
 
 	"cv.download": "Descargar CV",
 } as const satisfies Record<string, string>;

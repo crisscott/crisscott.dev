@@ -25,11 +25,11 @@ export function t(lang: Lang, key: UiKey): string {
 }
 
 /**
- * Secciones cuyo nombre de ruta cambia entre idiomas (spec §3): `/casos/` ↔ `/en/case-studies/`.
+ * Secciones cuyo nombre de ruta cambia entre idiomas (spec §3): `/proyectos/` ↔ `/en/projects/`.
  * Solo se traduce el primer segmento; los slugs se conservan.
  */
 const translatedSections: Record<string, Partial<Record<Lang, string>>> = {
-	casos: { en: "case-studies" },
+	proyectos: { en: "projects" },
 	notas: { en: "notes" },
 };
 
@@ -40,7 +40,7 @@ function splitPath(path: string): { segments: string[]; rest: string } {
 }
 
 /**
- * Ruta en el idioma pedido. Recibe la ruta en español sin prefijo (`/`, `/casos/x/`, `/#contact`),
+ * Ruta en el idioma pedido. Recibe la ruta en español sin prefijo (`/`, `/proyectos/x/`, `/#contact`),
  * agrega `/en` y traduce el nombre de la sección cuando hace falta.
  */
 export function localizePath(path: string, lang: Lang): string {
@@ -56,7 +56,7 @@ export function localizePath(path: string, lang: Lang): string {
 }
 
 /**
- * Ruta equivalente de la página actual en otro idioma (`/casos/x/` ↔ `/en/case-studies/x/`).
+ * Ruta equivalente de la página actual en otro idioma (`/proyectos/x/` ↔ `/en/projects/x/`).
  * Si el slug de una página cambia entre idiomas, la página debe calcular su ruta alterna por su cuenta.
  */
 export function translatePath(url: URL, to: Lang): string {

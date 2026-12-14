@@ -1,0 +1,89 @@
+---
+title: CFDI Assistant
+summary: Validates Mexican CFDI 4.0 e-invoices and explains each error in plain language. It runs in the terminal or as an MCP server for agents such as Claude Code; the AI only explains and never decides whether an invoice is valid.
+repo: https://github.com/crisscott/cfdi-assistant
+release:
+  label: Release v0.4.0
+  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.4.0
+demo:
+  label: Demo from Claude Code
+  href: https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md
+license: MIT
+status: active
+stack: [Java 25, Maven, Saxon-HE, Jackson, picocli, MCP Java SDK, JUnit, GitHub Actions]
+aiRole: feature
+metrics:
+  - value: "77"
+    label: Finding codes, each with its Annex 20 reference
+  - value: "758"
+    label: Automated tests in CI
+  - value: "0"
+    label: Data sent over the network without an API key
+order: 1
+lang: en
+translationKey: cfdi-assistant
+---
+
+import { Image } from "astro:assets";
+import demo from "@/assets/projects/cfdi-assistant-demo.png";
+
+## What it solves
+
+Every e-invoice in Mexico is a CFDI: an XML file that must match the SAT schema, carry a valid digital seal and follow the Annex 20 rules. When something fails, validators usually return technical messages that don't say what to fix.
+
+CFDI Assistant gives a **deterministic** verdict (valid or invalid, with a stable code per finding, such as `IMP-002`) and, if you want, a plain-language explanation written by Claude. It checks secure XML parsing, the official XSD schemas, the cadena original, the seal and certificate, totals, taxes, catalogs, comprobante type, currency, foreign receivers, customs numbers and global invoices.
+
+## Try it
+
+You need **Java 25** or later. Download `cfdi-<version>.jar` from the [latest release](https://github.com/crisscott/cfdi-assistant/releases/latest) and check it with `SHA256SUMS`:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+java -jar cfdi-0.4.0.jar validate invoice.xml --lang en
+```
+
+Useful options:
+
+- `--format json` prints the full report.
+- Exit codes (`0` valid, `1` invalid, `2` usage error) work in scripts and CI.
+
+Without an API key it is fully functional and works offline. With `ANTHROPIC_API_KEY`, each finding gets an explanation and a fix suggestion; `--no-ai` turns it off.
+
+## Use it from your agent (MCP)
+
+Also download `cfdi-mcp-server-<version>.jar` and add it to Claude Code:
+
+```sh
+claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-0.4.0.jar
+```
+
+The server exposes two read-only tools, `validate_cfdi` and `explain_code`. It works the same way in Claude Desktop and Codex; the settings for each are in the [README](https://github.com/crisscott/cfdi-assistant#servidor-mcp). Then ask the agent something like: *"Validate /path/invoice.xml with validate_cfdi and explain the errors"*.
+
+<figure class="my-10 flex flex-col gap-3">
+	<a href="https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md">
+		<Image
+			src={demo}
+			alt="Claude Code uses the MCP server to validate two CFDIs: the first is valid; for the second it explains error IMP-002, a 90.00 withholding where the line items add up to 100.00."
+			widths={[640, 960, 1500]}
+			sizes="(min-width: 1024px) 960px, 100vw"
+			class="rounded-lg border border-border"
+		/>
+	</a>
+	<figcaption class="text-sm text-muted">
+		Clip from the demo: Claude Code validates two invoices with the MCP server and explains the error. The full recording is in the repository.
+	</figcaption>
+</figure>
+
+## What the AI does and doesn't do
+
+The AI **explains, it doesn't decide**. The verdict and findings come from deterministic validation; a test with a "hostile" mock model, which declares the invoice valid and invents findings, checks that the result is identical with or without AI. If the API fails or times out, the report is still delivered with the fixed messages.
+
+Claude only receives the findings and the tag of the affected node; **never** the full CFDI, the seal, the certificate or the stamp. In the MCP server the AI is off by default, because the calling agent already explains the report.
+
+## What it doesn't do
+
+It doesn't stamp invoices, talk to PACs or the SAT, or check an invoice's status, and it stores nothing. It only uses public SAT information and test data.
+
+## How it was built
+
+With spec-driven development (GitHub Spec Kit): each version has its spec, its plan and one PR per task, and every SAT rule was checked against the official Annex 20 text and catalogs. AI agents implemented; I reviewed every change.

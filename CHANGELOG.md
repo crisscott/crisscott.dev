@@ -6,6 +6,20 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.1.0] - 2026-12-14
+
+### Agregado
+
+- Sección de proyectos públicos en `/proyectos/` y `/en/projects/`. Cada proyecto tiene su página con el repositorio, la release, la licencia, el stack, el papel de la IA y una guía para probarlo; el primero es el Asistente CFDI (v0.4.0).
+
+### Cambiado
+
+- La portada y el menú muestran "Proyectos" en lugar de "Casos". Con un solo proyecto, la portada usa una tarjeta ancha.
+
+### Eliminado
+
+- Los casos de estudio (`/casos/` y `/en/case-studies/`) y los enlaces a ellos desde la experiencia laboral. Las URLs viejas redirigen con 301 a proyectos.
+
 ## [3.0.0] - 2026-12-11
 
 ### Cambiado
@@ -76,7 +90,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.0.0...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/crisscott/crisscott.dev/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/crisscott/crisscott.dev/compare/v2.2.0...v3.0.0
 [2.2.0]: https://github.com/crisscott/crisscott.dev/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/crisscott/crisscott.dev/compare/v2.1.0...v2.1.1

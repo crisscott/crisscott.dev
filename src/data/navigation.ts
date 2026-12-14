@@ -7,12 +7,14 @@ export interface NavItem {
 	href: string;
 	/** Solo se muestra si hay notas publicadas (spec §4.4). */
 	requiresNotes?: boolean;
+	/** Solo se muestra si hay proyectos en el idioma (contracts/routes.md). */
+	requiresProjects?: boolean;
 }
 
 // Las anclas apuntan a secciones de la landing nueva (T13–T16), con ids en inglés iguales en ES y EN.
 export const navItems: NavItem[] = [
 	{ label: "nav.howIWork", href: "/#how-i-work" },
-	{ label: "nav.cases", href: "/casos/" },
+	{ label: "nav.projects", href: "/proyectos/", requiresProjects: true },
 	{ label: "nav.notes", href: "/notas/", requiresNotes: true },
 	{ label: "nav.contact", href: "/#contact" },
 ];

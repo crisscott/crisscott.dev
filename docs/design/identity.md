@@ -168,7 +168,7 @@ Aprobados en la hoja de componentes de T004 (ver "Stitch").
 - **Navbar**: `crisscott` en JetBrains Mono con punto `accent-from` de 6 px; enlaces en `muted`, el activo en `link` con subrayado de 2 px; separador vertical antes de idioma y tema. En reposo es transparente; con scroll pasa a `surface` con borde inferior `border`.
 - **Botón primario**: degradado `accent-from` → `accent-to` a 135°, texto `on-accent` en Geist 600, radio `md`; en hover, halo de `accent-from` al 35 %; en foco, el contorno general.
 - **Botón secundario**: `surface` con borde `border-strong` y texto `text`; en hover pasa a `surface-2`.
-- **Enlace con flecha**: `link` con "→" al final, sin subrayado ("Ver todos los casos →", "Leer el caso →").
+- **Enlace con flecha**: `link` con "→" al final, sin subrayado ("Ver todos los proyectos →", "Ver el proyecto →").
 - **Tarjeta de caso**: `surface`, borde `border`, radio `lg`, padding de 24 px; título `h3`, una línea en `muted`, fila de etiquetas y enlace con flecha. En hover, borde `signal` al 35 %.
 - **Tarjeta de nota**: igual, con metadatos en `label` (`2026-12-11 · 6 min`) sobre el título.
 - **Etiqueta**: JetBrains Mono 12 px sobre `surface-2`, borde `border`, radio `md`, con punto `signal` de 6 px. La píldora de estado usa radio `full`.
@@ -195,6 +195,38 @@ Reglas del campo:
 - Unas 120 partículas en escritorio y la mitad en móvil; en CSS solo derivan unas 40, el resto (y las líneas) va en un SVG quieto. No tapan el texto: el titular queda sobre una zona despejada o con un velo de `bg`.
 - Decorativo: `aria-hidden="true"` y sin contenido que haya que leer.
 - No cuenta como LCP ni mueve el layout (posición absoluta, sin CLS).
+
+## Página de proyecto
+
+Elegida por Cristopher en T001 de v3.1.0 (`specs/003-public-projects/`): **A, una columna** (pantalla `ac9e5e48469941ef817ccf80dbe4b9bb` en Stitch). Sirve para `/proyectos/<slug>/` y `/en/projects/<slug>/`.
+
+Composición, de arriba abajo, en el contenedor de 1280 px:
+
+- **Cabecera** alineada a la izquierda:
+  - etiqueta en `label` con punto `signal` ("Proyecto · Activo" o "Proyecto · Archivado");
+  - título en `display`;
+  - resumen en `body-lg` y `muted`, con un ancho máximo de unos 60ch.
+- **Acciones** en una fila: botón primario "Repositorio en GitHub", botón secundario con la release (si hay) y enlace con flecha a la demo (si hay).
+- **Ficha**: una tarjeta (`surface`, borde `border`, radio `lg`) con cuatro celdas en fila. Cada celda lleva la etiqueta en `label` y el valor en Geist:
+  - licencia;
+  - estado, con punto `signal`;
+  - papel de la IA;
+  - stack, con etiquetas.
+
+  En móvil se acomoda en dos columnas; el papel de la IA y el stack van a todo el ancho.
+- **Métricas**: tres tarjetas en fila, con el número en JetBrains Mono `accent-from` y la etiqueta en `muted`. En móvil se apilan. Si el proyecto no tiene métricas, la fila no se muestra.
+- **Móvil** (pantalla `d7b2d9ea7f884a78965836b73b106615`): los botones van a todo el ancho y el enlace a la demo queda debajo. Cada métrica es una tarjeta compacta, con la etiqueta a la izquierda y el número a la derecha. Los bloques de código se desplazan en horizontal. Los botones conservan Geist (en la maqueta salieron en mono).
+- **Artículo**: la columna de 42rem centrada (ver "Componentes de referencia"), con los `h2` del MDX, los bloques de código y la captura de la demo.
+
+Ajustes al pasarla al sitio:
+
+- Sin botón "Copiar" en los bloques de código: necesitaría JavaScript.
+- Los textos y la versión del footer salen del contenido y de `package.json`, no de la maqueta.
+
+Descartadas:
+
+- **B, cabecera en dos columnas** (`1e1724b8776b45be91691317ffd8d385`): el stack se aprieta en tres renglones y en móvil acaba igual que A.
+- **C, barra lateral fija** (`d72f25c40acd4baba6f4d0be46255a62`): obliga a decidir dónde va la barra en móvil y aleja las métricas del texto de la cabecera.
 
 ## Recursos de marca
 

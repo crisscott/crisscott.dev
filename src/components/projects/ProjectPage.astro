@@ -1,0 +1,109 @@
+---
+// Página de un proyecto (identity.md › Página de proyecto, variante A de una columna):
+// cabecera con acciones, ficha, métricas y el cuerpo MDX en la columna de lectura.
+import { render } from "astro:content";
+import Button from "@/components/ui/Button.astro";
+import { Github } from "@/components/ui/BrandIcons";
+import Tag from "@/components/ui/Tag.astro";
+import ArticleLayout from "@/layouts/ArticleLayout.astro";
+import { t } from "@/i18n/utils";
+import { getProjectTranslation, projectPath, type ProjectEntry } from "@/lib/projects";
+
+interface Props {
+	entry: ProjectEntry;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const lang = data.lang;
+const translation = await getProjectTranslation(entry, lang === "es" ? "en" : "es");
+const { Content } = await render(entry);
+const status = t(lang, `project.status.${data.status}`);
+---
+
+<ArticleLayout
+	title={`${data.title} · ${t(lang, "project.titleSuffix")}`}
+	description={data.summary}
+	alternateHref={translation ? projectPath(translation) : null}
+>
+	<Fragment slot="header">
+		<div class="flex flex-col gap-5">
+			<p class="flex items-center gap-2 font-mono text-label uppercase text-muted">
+				<span aria-hidden="true" class="size-1.5 rounded-full bg-signal"></span>
+				{t(lang, "project.label")} · {status}
+			</p>
+			<h1 class="text-h2 md:text-display">{data.title}</h1>
+			<p class="max-w-[60ch] text-body-lg text-muted">{data.summary}</p>
+		</div>
+
+		<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+			<Button href={data.repo}>
+				<Github size={18} aria-hidden="true" />
+				{t(lang, "project.repoButton")}
+			</Button>
+			{data.release && <Button href={data.release.href} variant="secondary">{data.release.label}</Button>}
+			{
+				data.demo && (
+					<a href={data.demo.href} class="py-2 font-semibold text-link underline-offset-4 hover:underline sm:ml-2">
+						{data.demo.label} <span aria-hidden="true">→</span>
+					</a>
+				)
+			}
+		</div>
+
+		<section aria-labelledby="project-facts" class="rounded-lg border border-border bg-surface p-6">
+			<h2 id="project-facts" class="sr-only">{t(lang, "project.facts")}</h2>
+			<dl class="grid grid-cols-2 gap-6 lg:grid-cols-4">
+				<div class="flex flex-col gap-1.5">
+					<dt class="font-mono text-label text-muted">{t(lang, "project.license")}</dt>
+					<dd>{data.license}</dd>
+				</div>
+				<div class="flex flex-col gap-1.5">
+					<dt class="font-mono text-label text-muted">{t(lang, "project.status")}</dt>
+					<dd class="flex items-center gap-2">
+						<span aria-hidden="true" class="size-1.5 rounded-full bg-signal"></span>
+						{status}
+					</dd>
+				</div>
+				<div class="col-span-2 flex flex-col gap-1.5 lg:col-span-1">
+					<dt class="font-mono text-label text-muted">{t(lang, "project.aiRole")}</dt>
+					<dd>{t(lang, `project.aiRole.${data.aiRole}`)}</dd>
+				</div>
+				<div class="col-span-2 flex flex-col gap-1.5 lg:col-span-1">
+					<dt class="font-mono text-label text-muted">{t(lang, "project.stack")}</dt>
+					<dd>
+						<ul class="flex flex-wrap gap-2">
+							{
+								data.stack.map((item) => (
+									<li>
+										<Tag>{item}</Tag>
+									</li>
+								))
+							}
+						</ul>
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		{
+			data.metrics.length > 0 && (
+				<section aria-labelledby="project-metrics">
+					<h2 id="project-metrics" class="sr-only">
+						{t(lang, "project.metrics")}
+					</h2>
+					<ul class="grid gap-3 sm:grid-cols-3 sm:gap-4">
+						{data.metrics.map((metric) => (
+							<li class="flex items-center justify-between gap-4 rounded-lg border border-border bg-surface px-6 py-4 sm:flex-col sm:items-start sm:justify-start sm:gap-2 sm:py-6">
+								<span class="font-mono text-h2 text-accent-from sm:order-first">{metric.value}</span>
+								<span class="text-muted max-sm:order-first">{metric.label}</span>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
+	</Fragment>
+
+	<Content />
+</ArticleLayout>
