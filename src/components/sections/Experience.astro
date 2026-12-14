@@ -16,19 +16,19 @@ const { lang } = Astro.props;
 	<ol class="relative flex max-w-3xl flex-col gap-12 border-l border-border-strong pl-8">
 		{
 			jobs.map((job) => (
-					<li class="relative flex flex-col gap-3">
-						<span
-							aria-hidden="true"
-							class="absolute top-2 -left-[calc(2rem+5px)] size-2.5 rounded-full bg-accent-gradient"
-						/>
-						<p class="text-sm text-muted">
-							<time datetime={job.start}>{job.period[lang]}</time>
-						</p>
-						<h3 class="text-h3">
-							{job.role[lang]} <span class="font-normal text-muted">· {job.company}</span>
-						</h3>
-						<p class="text-muted">{job.summary[lang]}</p>
-					</li>
+				<li class="relative flex flex-col gap-3">
+					<span
+						aria-hidden="true"
+						class="absolute top-2 -left-[calc(2rem+5px)] size-2.5 rounded-full bg-accent-gradient"
+					/>
+					<p class="text-sm text-muted">
+						<time datetime={job.start}>{job.period[lang]}</time>
+					</p>
+					<h3 class="text-h3">
+						{job.role[lang]} <span class="font-normal text-muted">· {job.company}</span>
+					</h3>
+					<p class="text-muted">{job.summary[lang]}</p>
+				</li>
 			))
 		}
 	</ol>
