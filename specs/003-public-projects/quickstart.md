@@ -15,11 +15,11 @@ pnpm check && pnpm build
 ## 2. Sin rastro de los casos privados (SC-001)
 
 ```bash
-grep -rliE "crm|delivery-pos|adf-migration|invoicing" dist/ || echo "ok"
-grep -rlE "/casos/|/en/case-studies/" dist/ || echo "ok"
+grep -rlE "/(casos|case-studies)/" dist/ || echo "ok"
+grep -rlE "CRM integral para contabilidad|All-in-one CRM for accounting|Pedidos de delivery en el punto de venta|Delivery orders in the point of sale|Migración de un sistema en Oracle|Migrating an Oracle ADF|Facturación electrónica automatizada|Automated electronic invoicing" dist/ || echo "ok"
 ```
 
-**Esperado**: `ok` en las dos búsquedas. El sitemap y el RSS no listan rutas viejas.
+**Esperado**: `ok` en las dos búsquedas. El sitemap y el RSS no listan rutas viejas. La segunda búsqueda distingue mayúsculas a propósito: "CRM", "Oracle ADF" y "electronic invoicing" siguen en la experiencia laboral y en el hero, y no cuentan como rastro.
 
 ## 3. Redirecciones (SC-002)
 
