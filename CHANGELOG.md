@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+### Agregado
+
+- Sección de proyectos públicos en `/proyectos/` y `/en/projects/`. Cada proyecto tiene su página con el repositorio, la release, la licencia, el stack, el papel de la IA y una guía para probarlo; el primero es el Asistente CFDI (v0.3.0).
+
 ## [3.0.0] - 2026-12-11
 
 ### Cambiado

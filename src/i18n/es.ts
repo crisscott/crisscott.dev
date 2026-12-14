@@ -142,6 +142,30 @@ export const es = {
 	"case.aiRole.none": "Sin IA",
 	"case.titleSuffix": "Caso de estudio · Cristopher Scott",
 
+	"projects.title": "Proyectos · Cristopher Scott",
+	"projects.description":
+		"Proyectos públicos de Cristopher Scott: herramientas con su repositorio, cómo probarlas y qué papel tiene la IA en cada una.",
+	"projects.heading": "Proyectos",
+	"projects.intro": "Herramientas públicas que puedes instalar y usar. Cada una tiene su repositorio, su licencia y una guía para probarla.",
+	"projects.view": "Ver el proyecto",
+	"projects.repo": "Repositorio",
+	"projects.otherVersion": "Read in English",
+
+	"project.label": "Proyecto",
+	"project.status": "Estado",
+	"project.status.active": "Activo",
+	"project.status.archived": "Archivado",
+	"project.license": "Licencia",
+	"project.stack": "Stack",
+	"project.aiRole": "Papel de la IA",
+	"project.aiRole.tool": "Herramienta de desarrollo",
+	"project.aiRole.feature": "Funcionalidad del producto",
+	"project.aiRole.none": "Sin IA",
+	"project.repoButton": "Repositorio en GitHub",
+	"project.facts": "Ficha del proyecto",
+	"project.metrics": "En números",
+	"project.titleSuffix": "Proyecto · Cristopher Scott",
+
 	"cv.download": "Descargar CV",
 } as const satisfies Record<string, string>;
 

@@ -1,0 +1,11 @@
+---
+// Índice de proyectos. Ruta dinámica para no generarse cuando no hay proyectos en el idioma (contracts/routes.md).
+import ProjectsIndex from "@/components/projects/ProjectsIndex.astro";
+import { getProjects } from "@/lib/projects";
+
+export async function getStaticPaths() {
+	return (await getProjects("es")).length > 0 ? [{ params: { index: undefined } }] : [];
+}
+---
+
+<ProjectsIndex lang="es" />
