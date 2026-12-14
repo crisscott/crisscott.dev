@@ -113,7 +113,7 @@ description: "Tareas de la versión v3.1.0: solo proyectos públicos"
 
 ## Fase 4: Publicación de v3.1.0
 
-- [ ] T006 Preparar el PR final de `003-public-projects` a `main` (pasos de "Publicar una versión" en `AGENTS.md`):
+- [x] T006 Preparar el PR final de `003-public-projects` a `main` (pasos de "Publicar una versión" en `AGENTS.md`):
   1. Recorrer los pasos 1 a 6 de `quickstart.md` y obtener la aprobación de Cristopher de las 12 combinaciones. Confirmar que la release enlazada sigue siendo la más reciente del repo.
   2. Lighthouse móvil con `pnpm preview` sobre `/proyectos/` y `/proyectos/cfdi-assistant/` (paso 7, SC-004).
   3. `version` a `3.1.0` en `package.json`, `[Sin publicar]` a `[3.1.0] - <fecha del merge>` en `CHANGELOG.md` con su enlace de comparación, y 003 a "Publicada" en `specs/README.md`.
