@@ -1,9 +1,11 @@
 ---
-// Índice de notas publicadas de un idioma (spec §4.4). Las notas que solo existen en el otro idioma no aparecen.
-import Tag from "@/components/ui/Tag.astro";
+// Índice de notas publicadas de un idioma (identity.md › Blog › Índice B, filas editoriales).
+// Las notas que solo existen en el otro idioma no aparecen. Sin paginación (spec, aclaración 2026-12-15).
+import NoteRow from "@/components/notes/NoteRow.astro";
+import TagLink from "@/components/notes/TagLink.astro";
 import PageLayout from "@/layouts/PageLayout.astro";
 import { localizePath, t, type Lang } from "@/i18n/utils";
-import { formatDate, getNotes, notePath } from "@/lib/notes";
+import { getNotes, getTags, tagPath } from "@/lib/notes";
 
 interface Props {
 	lang: Lang;
@@ -12,6 +14,7 @@ interface Props {
 const { lang } = Astro.props;
 const otherLang: Lang = lang === "es" ? "en" : "es";
 const notes = await getNotes(lang);
+const tags = await getTags(lang);
 // Si el otro idioma no tiene notas, su índice no existe: el selector lleva a su portada.
 const hasOtherIndex = (await getNotes(otherLang)).length > 0;
 const rssHref = localizePath("/rss.xml", lang);
@@ -25,40 +28,41 @@ const rssHref = localizePath("/rss.xml", lang);
 >
 	<link slot="head" rel="alternate" type="application/rss+xml" title={t(lang, "notes.rssTitle")} href={rssHref} />
 	<section class="container-page py-16 md:py-24" aria-labelledby="notes-heading">
-		<header class="flex max-w-3xl flex-col gap-5 pb-12">
-			<h1 id="notes-heading" class="text-h2 md:text-display">{t(lang, "notes.heading")}</h1>
-			<p class="text-body-lg text-muted">{t(lang, "notes.intro")}</p>
-			<p>
-				<a href={rssHref} class="text-sm font-semibold text-link underline underline-offset-4">{t(lang, "notes.rss")}</a>
-			</p>
-		</header>
+		<div class="mx-auto flex max-w-4xl flex-col">
+			<header class="flex flex-col gap-5 pb-10">
+				<p class="font-mono text-label uppercase text-link">{t(lang, "notes.eyebrow")}</p>
+				<div class="flex flex-wrap items-end justify-between gap-4">
+					<h1 id="notes-heading" class="text-h2 md:text-display">{t(lang, "notes.heading")}</h1>
+					<a
+						href={rssHref}
+						class="rounded-md border border-border px-3 py-1.5 font-mono text-label text-muted transition-colors hover:border-border-strong hover:text-text"
+					>
+						{t(lang, "notes.rss")}
+					</a>
+				</div>
+				<p class="max-w-3xl text-body-lg text-muted">{t(lang, "notes.intro")}</p>
+				{
+					tags.length > 0 && (
+						<ul class="flex flex-wrap gap-2 pt-3" aria-label={t(lang, "notes.allTags")}>
+							{tags.map((tag) => (
+								<li>
+									<TagLink name={tag.name} href={tagPath(tag.slug, lang)} count={tag.count} />
+								</li>
+							))}
+						</ul>
+					)
+				}
+			</header>
 
-		<ul class="flex max-w-3xl flex-col divide-y divide-border border-y border-border">
-			{
-				notes.map((note) => (
-					<li class="flex flex-col gap-3 py-8">
-						<p class="flex flex-wrap items-center gap-3 text-sm text-muted">
-							{note.data.draft && <Tag status>{t(lang, "notes.draft")}</Tag>}
-							<time datetime={note.data.pubDate.toISOString()}>{formatDate(note.data.pubDate, lang)}</time>
-						</p>
-						<h2 class="text-h3">
-							<a href={notePath(note)} class="transition-colors hover:text-link">
-								{note.data.title}
-							</a>
-						</h2>
-						<p class="text-muted">{note.data.description}</p>
-						{note.data.tags.length > 0 && (
-							<ul class="flex flex-wrap gap-2" aria-label={t(lang, "note.tags")}>
-								{note.data.tags.map((tag) => (
-									<li>
-										<Tag>{tag}</Tag>
-									</li>
-								))}
-							</ul>
-						)}
-					</li>
-				))
-			}
-		</ul>
+			<ul class="flex flex-col divide-y divide-border border-y border-border">
+				{
+					notes.map((note) => (
+						<li>
+							<NoteRow note={note} />
+						</li>
+					))
+				}
+			</ul>
+		</div>
 	</section>
 </PageLayout>

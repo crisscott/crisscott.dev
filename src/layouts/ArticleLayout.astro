@@ -3,6 +3,7 @@ import type { SeoExtras } from "@/lib/seo";
 // Layout de textos largos (proyectos y notas): encabezado en el slot "header",
 // cuerpo MDX con estilos de lectura y un slot "aside" opcional al final.
 import PageLayout from "@/layouts/PageLayout.astro";
+import { cn } from "@/lib/cn";
 
 interface Props {
 	title: string;
@@ -15,14 +16,16 @@ interface Props {
 	languageHref?: string | null;
 	/** Imagen para compartir y metadatos de artículo (ver Seo.astro). */
 	seo?: SeoExtras;
+	/** Todo en la columna de lectura centrada (notas, identity.md › Blog › Nota C). */
+	narrow?: boolean;
 }
 
-const { title, description, alternateHref, languageHref, seo } = Astro.props;
+const { title, description, alternateHref, languageHref, seo, narrow = false } = Astro.props;
 ---
 
 <PageLayout title={title} description={description} alternateHref={alternateHref} languageHref={languageHref} seo={seo}>
 	<slot name="head" slot="head" />
-	<article class="container-page py-16 md:py-24">
+	<article class={cn("container-page py-16 md:py-24", narrow && "[&>*]:mx-auto [&>*]:max-w-[42rem]")}>
 		<header class="flex flex-col gap-8 border-b border-border pb-12">
 			<slot name="header" />
 		</header>
