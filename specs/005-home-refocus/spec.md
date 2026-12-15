@@ -6,7 +6,7 @@
 
 **Creada**: 2026-12-10
 
-**Estado**: Borrador
+**Estado**: Aprobada
 
 **Origen**: el giro del sitio: de "developer que usa IA" a un lugar con notas técnicas y proyectos públicos que la gente puede usar.
 
