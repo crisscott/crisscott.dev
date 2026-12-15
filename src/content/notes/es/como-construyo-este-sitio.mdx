@@ -1,25 +1,61 @@
 ---
 title: Cómo construyo este sitio con specs y agentes de IA
-description: El flujo que sigo en este portafolio, de la spec al PR, con agentes de IA en cada paso y CI como red de seguridad.
-pubDate: 2026-12-05
-tags: [IA, Flujo de trabajo, Astro]
+description: El flujo que sigo en este sitio, de la constitución al PR, con GitHub Spec Kit, agentes de IA que implementan y puntos donde la decisión sigue siendo mía.
+pubDate: 2026-12-15
+tags: [IA, Flujo de trabajo, Spec Kit, Astro]
 lang: es
 translationKey: how-i-build-this-site
 draft: true
 ---
 
-> Borrador de ejemplo (T11). Cristopher lo reescribe o lo reemplaza en T12 antes de publicarlo.
+Este sitio es estático (Astro, Tailwind CSS y un poco de React) y se publica en S3 con CloudFront. Lo interesante no es el stack, sino cómo se construye: casi todo el código lo escriben agentes de IA, y casi todas las decisiones están escritas antes de que exista el código.
 
-Este sitio se construye con **desarrollo guiado por specs**: cada cambio grande empieza como un documento que dice qué se quiere lograr, qué queda fuera y cómo se sabe que está terminado.
+## La constitución manda
 
-## El flujo
+El punto de partida es un documento corto con reglas que no se negocian, la *constitución* en el vocabulario de [GitHub Spec Kit](https://github.com/github/spec-kit). Algunas de las de este sitio:
 
-1. **Spec**: objetivo, alcance y criterios de aceptación en `docs/specs/`.
-2. **Plan**: la spec se divide en tareas pequeñas, cada una cabe en un PR.
-3. **Rama por tarea**: sale de la rama de integración y vuelve a ella por PR.
-4. **Agentes de IA**: implementan la tarea, la verifican en el navegador y abren el PR.
-5. **Revisión y CI**: auditoría de dependencias, tipos y build antes de fusionar.
+- Fases pequeñas y medibles: cada versión tiene un objetivo y criterios que se pueden comprobar.
+- Solo trabajo público: si algo no se puede enlazar, no se presenta.
+- Una nota se publica solo cuando yo la apruebo.
+- Rápido y privado: sin rastreadores y con un presupuesto de Lighthouse.
+- La versión es visible (SemVer en el pie de página).
 
-## Por qué funciona
+Cuando una spec o un plan chocan con la constitución, se corrige la spec, no la regla.
 
-La spec le da al agente el contexto que necesita, y las tareas pequeñas hacen que cada cambio sea fácil de revisar.
+## De la spec al PR
+
+Cada versión sigue el mismo camino:
+
+1. **Spec**: qué se quiere y por qué, historias de usuario y criterios de éxito medibles.
+2. **Clarify**: las dudas que cambiarían el diseño se responden antes de planear y quedan escritas en la spec.
+3. **Plan**: decisiones técnicas con sus alternativas, modelo de datos y contratos (rutas, esquemas).
+4. **Tareas**: cada una cabe en un PR y dice qué requisito cubre.
+5. **Analyze**: una revisión cruzada de spec, plan y tareas contra la constitución antes de escribir código.
+6. **Implementación**: una tarea por PR hacia la rama de la versión, y un solo PR de la versión a `main`.
+
+Los agentes (Claude Code y Codex) leen las mismas instrucciones desde un único archivo, `AGENTS.md`. Ahí están los comandos, las convenciones y lo que no deben hacer nunca, como hacer push a `main`.
+
+## Las redes de seguridad
+
+- **CI en cada PR**: auditoría de dependencias, pruebas, tipos (`astro check` sin errores ni warnings) y build. Un PR en rojo no se fusiona.
+- **Dependencias maduras**: pnpm solo instala versiones con siete días o más de publicadas, ningún paquete corre scripts de instalación sin aprobación, y la instalación falla si un paquete pierde su procedencia verificada.
+- **Revisión del diff** con el agente antes de abrir cada PR.
+- **Revisión visual** en el navegador a 375 px y en escritorio, en tema claro y oscuro, cuando cambia algo que se ve.
+
+## Dónde decido yo
+
+El flujo está hecho para que los agentes avancen solos y se detengan en puntos concretos:
+
+- elegir entre variantes de diseño (se generan en Stitch, como máximo tres por ronda, y al repo pasan valores, nunca HTML exportado);
+- aprobar el contenido, como esta nota;
+- aprobar las capturas finales antes de publicar una versión;
+- todo lo que toca credenciales o la consola de AWS.
+
+## Lo que he aprendido
+
+- Una spec con criterios medibles le da al agente un objetivo que puede verificar solo; un "que se vea bien" no.
+- Las tareas pequeñas hacen que revisar sea rápido. Un PR enorme se aprueba sin leer.
+- Las reglas que importan tienen que estar en un archivo que el agente lea siempre, no en la memoria de una conversación.
+- La IA acelera la implementación; el criterio sobre qué construir y cuándo está terminado sigue siendo trabajo humano.
+
+El código de este sitio es público: el [repositorio](https://github.com/crisscott/crisscott.dev) tiene la constitución, las specs de cada versión y el historial de PRs.
