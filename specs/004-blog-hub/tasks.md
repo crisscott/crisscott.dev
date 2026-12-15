@@ -96,7 +96,7 @@ description: "Tareas de la versión v3.2.0: el blog como sección principal"
 
 ## Fase 3: Contenido y publicación
 
-- [ ] T005 [US1] Las 3 notas (SC-001, research.md §9): redactar en `src/content/notes/es/` los 3 borradores con `draft: true`, con etiquetas que compartan temas y al menos un bloque de código. Cristopher aprueba, corrige o reemplaza cada una. Solo con su aprobación se quita `draft`.
+- [x] T005 [US1] Las 3 notas (SC-001, research.md §9): redactar en `src/content/notes/es/` los 3 borradores con `draft: true`, con etiquetas que compartan temas y al menos un bloque de código. Cristopher aprueba, corrige o reemplaza cada una. Solo con su aprobación se quita `draft`.
 - [ ] T006 Preparar el PR final de `004-blog-hub` a `main` (pasos de "Publicar una versión" en `AGENTS.md`):
   1. Recorrer los pasos 1 a 5 de `quickstart.md` y obtener la aprobación de Cristopher de las 12 combinaciones.
   2. Lighthouse móvil sobre `/notas/` y una nota con código (paso 6, SC-004).
