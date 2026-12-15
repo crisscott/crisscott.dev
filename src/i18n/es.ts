@@ -4,23 +4,20 @@ export const es = {
 	"site.name": "Cristopher Scott",
 
 	"og.notesAlt": "Notas técnicas de Cristopher Scott sobre IA, software empresarial y desarrollo.",
-	"og.alt": "Cristopher Scott: construyo software empresarial con IA como herramienta principal, y llevo la IA a tus sistemas.",
+	"og.alt": "Cristopher Scott: notas técnicas y proyectos abiertos sobre IA y software empresarial.",
 
 	"notFound.title": "Página no encontrada · Cristopher Scott",
 	"notFound.heading": "Esta página no existe",
 	"notFound.body": "Puede que el enlace esté roto o que la página se haya movido.",
 	"notFound.home": "Ir al inicio",
 
-	"hero.greeting": "Hola, soy Cristopher Scott.",
-	"hero.titleBefore": "Construyo software empresarial con ",
+	"hero.titleBefore": "Notas técnicas y proyectos abiertos sobre ",
 	"hero.titleEmphasis": "IA",
-	"hero.titleAfter": " como herramienta principal, y llevo la IA a tus sistemas.",
-	"hero.subtitle":
-		"+7 años desarrollando e integrando sistemas empresariales: puntos de venta, ERP, facturación electrónica y plataformas de delivery. Hoy trabajo con agentes de IA en todo el ciclo de desarrollo.",
-	"hero.ctaContact": "Hablemos de un proyecto",
+	"hero.titleAfter": " y software empresarial.",
+	"hero.subtitle": "Soy Cristopher Scott, desarrollador fullstack. Escribo lo que aprendo construyendo software con agentes de IA y publico herramientas que puedes instalar y usar.",
+	"hero.ctaNotes": "Leer las notas",
+	"hero.ctaProjects": "Ver proyectos",
 	"hero.contactSubject": "Proyecto desde crisscott.dev",
-	"hero.status": "Disponible para proyectos",
-	"hero.domains": "POS · ERP · CFDI · Delivery · Agentes de IA",
 
 	"stack.backend": "Backend",
 	"stack.frontend": "Frontend",
@@ -55,9 +52,8 @@ export const es = {
 	"footer.version": "Versión",
 	"footer.changelog": "historial de cambios en GitHub",
 
-	"home.title": "Cristopher Scott · Desarrollador fullstack",
-	"home.description":
-		"Portafolio de Cristopher Scott, desarrollador fullstack que usa la IA como herramienta principal de desarrollo e integra IA en sistemas empresariales.",
+	"home.title": "Cristopher Scott · Notas técnicas y proyectos abiertos",
+	"home.description": "Notas técnicas de Cristopher Scott sobre IA, agentes y software empresarial, y proyectos de código abierto que puedes instalar y usar.",
 
 	"notes.title": "Notas · Cristopher Scott",
 	"notes.description": "Notas de Cristopher Scott sobre desarrollo de software con IA, agentes e integración de sistemas.",

@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+### Cambiado
+
+- La portada abre con un hero más corto que presenta el sitio como notas técnicas y proyectos abiertos, con los botones "Leer las notas" y "Ver proyectos". El título, la descripción y la imagen para compartir de la portada cuentan lo mismo.
+
 ### Eliminado
 
 - La portada deja las secciones "Qué hago", "Cómo trabajo con IA" y "Stack", y el menú deja el enlace "Cómo trabajo".

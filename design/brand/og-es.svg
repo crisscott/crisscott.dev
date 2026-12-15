@@ -286,16 +286,11 @@
   <circle cx="86" cy="78" r="5" fill="#6CC24A"/>
   <text x="102" y="86" class="mono" font-size="24" font-weight="500" fill="#EDEDEB">crisscott</text>
 
-  <rect x="80" y="160" width="307" height="36" rx="18" fill="#16181A" stroke="#EDEDEB" stroke-opacity="0.08"/>
-  <circle cx="100" cy="178" r="4" fill="#B98457"/>
-  <text x="114" y="184" class="mono" font-size="17" font-weight="500" fill="#A3A4A6">Disponible para proyectos</text>
-
-  <text x="80" y="290" class="sans" font-size="64" font-weight="600" letter-spacing="-1.9" fill="#EDEDEB">
-    <tspan x="80" dy="0">Construyo software empresarial</tspan>
-<tspan x="80" dy="72">con <tspan fill="url(#accent)">IA</tspan> como herramienta principal,</tspan>
-<tspan x="80" dy="72">y llevo la IA a tus sistemas.</tspan>
+  <text x="80" y="250" class="sans" font-size="64" font-weight="600" letter-spacing="-1.9" fill="#EDEDEB">
+    <tspan x="80" dy="0">Notas técnicas y proyectos</tspan>
+<tspan x="80" dy="72">abiertos sobre <tspan fill="url(#accent)">IA</tspan> y</tspan>
+<tspan x="80" dy="72">software empresarial.</tspan>
   </text>
 
-  <text x="80" y="566" class="mono" font-size="20" font-weight="500" fill="#A3A4A6">POS · ERP · CFDI · Delivery · Agentes de IA</text>
   <text x="1120" y="566" text-anchor="end" class="mono" font-size="20" font-weight="500" fill="#8FD46E">crisscott.dev</text>
 </svg>

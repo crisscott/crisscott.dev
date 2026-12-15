@@ -31,7 +31,7 @@ const pickTone = (): Tone => {
 	return r < 0.12 ? "accent" : r < 0.17 ? "signal" : "muted";
 };
 
-// Más densidad lejos del centro, donde va el texto: se descartan puntos según su distancia
+// Más densidad lejos del centro: se descartan puntos según su distancia
 // a una elipse centrada.
 const sample = (count: number) => {
 	const points: { x: number; y: number; r: number; tone: Tone; o: number }[] = [];
@@ -136,7 +136,7 @@ const round = (n: number) => Math.round(n * 10) / 10;
 	}
 
 	.particle-veil {
-		background: radial-gradient(ellipse 55% 50% at 50% 48%, var(--color-bg) 30%, transparent 75%);
+		background: radial-gradient(ellipse 55% 60% at 32% 50%, var(--color-bg) 30%, transparent 75%);
 	}
 
 	@media (width < 48rem) {
