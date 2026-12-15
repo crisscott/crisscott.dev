@@ -76,7 +76,7 @@ description: "Tareas de la versión v3.2.0: el blog como sección principal"
 
 ## Fase 2: Diseño y páginas
 
-- [ ] T003 [US1] [US2] Diseñar en Stitch las tres piezas (FR-001):
+- [x] T003 [US1] [US2] Diseñar en Stitch las tres piezas (FR-001):
   - Dónde: en el proyecto `projects/17685696584201812217`, con el design system "crisscott.dev v3 · base neutra".
   - Qué: escritorio, tema oscuro, con textos realistas, una generación por pieza y como máximo 3 variantes cada una:
     1. **Índice de notas**: lista de notas (fecha, tiempo de lectura, título, descripción, etiquetas) y la lista de etiquetas con su número.
