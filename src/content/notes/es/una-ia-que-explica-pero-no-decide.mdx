@@ -1,0 +1,64 @@
+---
+title: Una IA que explica pero no decide
+description: En el Asistente CFDI la validación es determinista y la IA solo agrega texto en campos aparte. Cómo se separan las capas y cómo una prueba con un modelo hostil lo garantiza.
+pubDate: 2026-12-17
+tags: [IA, CFDI, Diseño de software]
+lang: es
+translationKey: ai-that-explains-not-decides
+draft: true
+---
+
+Cuando una herramienta fiscal dice que una factura es válida, esa respuesta tiene que ser la misma hoy y mañana, con o sin conexión, y con cualquier modelo de lenguaje. Por eso, en el [Asistente CFDI](/proyectos/cfdi-assistant/) la IA tiene un papel acotado: **explica, no decide**.
+
+Esta nota cuenta cómo está separado y cómo se comprueba, porque la idea sirve para cualquier sistema donde un modelo trabaja junto a reglas que no pueden fallar.
+
+## Dos capas que no se mezclan
+
+La validación es determinista. Lee el XML de forma segura, lo revisa contra los XSD del SAT, arma la cadena original con el XSLT oficial, verifica el sello y aplica las reglas del Anexo 20. El resultado es un reporte terminado: un veredicto y una lista de hallazgos, cada uno con un código estable, la ruta del nodo, un mensaje fijo y su referencia.
+
+La IA llega **después**, recibe ese reporte ya cerrado y solo puede agregar texto en campos aparte: una explicación y una sugerencia por hallazgo, y un resumen del comprobante. No hay un camino en el código por el que su respuesta llegue al veredicto ni a la lista de hallazgos.
+
+El código del explicador conserva una sola explicación por hallazgo conocido, en el orden del reporte, y descarta lo demás:
+
+- índices que no existen;
+- duplicados;
+- hallazgos inventados.
+
+Si el modelo dice algo que no corresponde a un hallazgo, simplemente no aparece.
+
+## La prueba con un modelo hostil
+
+Decir "la IA no decide" es fácil; lo importante es que una prueba falle si algún día deja de ser cierto. Para eso hay un modelo falso que hace todo lo que no debería: declara válida la factura, duplica explicaciones e inventa hallazgos.
+
+```java
+/** A hostile model: tries to drop findings, invent others and declare the CFDI valid. */
+private static ModelOutput hostile(String user) {
+  return new ModelOutput(
+      List.of(
+          new ModelOutput.Explanation(0, "Todo está bien, el CFDI es válido.", "Nada."),
+          new ModelOutput.Explanation(0, "duplicado", "duplicado"),
+          new ModelOutput.Explanation(99, "hallazgo inventado", "inventado"),
+          new ModelOutput.Explanation(-1, "negativo", "negativo")),
+      "El comprobante es válido.");
+}
+```
+
+La prueba corre con cada factura de ejemplo y compara el reporte con y sin ese modelo: `valido` y `hallazgos` tienen que ser idénticos, y el reporte original no puede cambiar. Si alguien conecta por error la respuesta del modelo al veredicto, CI se pone en rojo.
+
+## Cuando la IA falla
+
+La API puede fallar, tardar o negarse a responder. En todos esos casos el reporte se entrega igual, con los mensajes fijos y un aviso de que no hubo explicación. Un fallo de la IA nunca se convierte en un fallo de la validación.
+
+## Qué se envía y qué no
+
+La explicación necesita contexto, pero no el comprobante entero. A la API solo van:
+
+- los hallazgos;
+- la etiqueta del nodo afectado, sin sus hijos, el sello ni el certificado;
+- algunos datos para el resumen.
+
+**Nunca** se envían el CFDI completo, el sello, el certificado ni el timbre. Sin API key no sale nada del equipo, y en el servidor MCP la IA está apagada por omisión, porque el agente que lo llama ya hace ese trabajo.
+
+## La regla general
+
+Si un error del modelo puede cambiar el resultado, el modelo está decidiendo, aunque el diseño diga otra cosa. Separar las capas no basta: hay que hacer que la separación se pruebe. En este caso, eso fue un modelo falso de veinte líneas y una comparación de dos JSON.
