@@ -6,6 +6,22 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.2.0] - 2026-12-15
+
+### Cambiado
+
+- "Notas" es el primer enlace del menú.
+- Una nota sin traducción lleva al índice de notas del otro idioma, o a su portada si no tiene notas.
+
+### Agregado
+
+- Primeras notas del blog: "Validar facturas CFDI desde Claude Code con un servidor MCP", "Una IA que explica pero no decide" y "Cómo construyo este sitio con specs y agentes de IA".
+- Cada nota muestra su tiempo de lectura, sus etiquetas enlazadas, hasta 3 notas relacionadas y la anterior y la siguiente.
+- Páginas por etiqueta (`/notas/etiquetas/<etiqueta>/` y `/en/notes/tags/<tag>/`) y la lista de etiquetas con su número en el índice de notas.
+- Nuevo diseño del índice de notas y de la nota, elegido en Stitch: filas editoriales y una columna de lectura estrecha.
+- Las notas declaran datos estructurados `BlogPosting` y metadatos de artículo para buscadores y redes.
+- Imagen para compartir propia del blog, en español e inglés.
+
 ## [3.1.0] - 2026-12-14
 
 ### Agregado
@@ -90,7 +106,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.1.0...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.2.0...HEAD
+[3.2.0]: https://github.com/crisscott/crisscott.dev/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/crisscott/crisscott.dev/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/crisscott/crisscott.dev/compare/v2.2.0...v3.0.0
 [2.2.0]: https://github.com/crisscott/crisscott.dev/compare/v2.1.1...v2.2.0

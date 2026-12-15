@@ -6,13 +6,25 @@
 
 **Creada**: 2026-12-10
 
-**Estado**: Borrador
+**Estado**: Aclarada (2026-12-15)
 
 **Origen**: "Darle un peso importante al blog del sitio para tener visibilidad no solo sobre mí, sino con notas tech."
 
 ## Contexto
 
 El blog ya existe (`/notas/`, `/en/notes/`, RSS por idioma), pero no tiene ninguna nota publicada: la única está en borrador, así que el menú lo oculta. Esta versión convierte el blog en un lugar al que se llega por un tema técnico (búsqueda, RSS o un enlace compartido) y en el que dan ganas de leer otra nota. El contenido lo escribe Cristopher; la versión pone la estructura y el diseño.
+
+## Clarifications
+
+### Session 2026-12-15
+
+Respuestas tomadas por el agente con la opción recomendada, según el flujo autónomo que pidió Cristopher; él puede corregir cualquiera en el PR.
+
+- Q: Si no hay ninguna nota publicada en inglés, ¿a dónde lleva el selector de idioma de una nota que solo existe en español? → A: Al índice de notas en inglés si existe; si no hay notas en inglés (el índice no se genera), a la portada en inglés. Nunca a un 404.
+- Q: ¿El índice de notas y las páginas de etiqueta se paginan? → A: No en v3.2.0: muestran la lista completa. Se revisa cuando un idioma pase de 20 notas.
+- Q: ¿Hay una página que liste todas las etiquetas (`/notas/etiquetas/`)? → A: No. La lista de etiquetas con su número de notas vive en el índice de notas; solo se generan las páginas de cada etiqueta.
+- Q: ¿Quién escribe las 3 notas de SC-001? → A: El agente propone temas y redacta borradores con `draft: true` a partir de trabajo público (repos de Cristopher). Cristopher aprueba o reescribe cada una antes de quitar el borrador; la versión no se publica sin su aprobación.
+- Q: ¿Qué imagen Open Graph usan las notas? → A: Una imagen genérica del blog por idioma (`og-notes-es.png`, `og-notes-en.png`), hecha con la identidad de v3.0.0 y exportada como las de la portada.
 
 ## Escenarios de usuario y pruebas
 
@@ -40,7 +52,7 @@ Alguien interesado en un tema (por ejemplo "MCP" o "Astro") ve todas las notas d
 
 **Escenarios de aceptación**:
 
-1. **Dado** el índice de notas, **cuando** lo abro, **entonces** veo las notas de la más reciente a la más vieja y la lista de etiquetas con su número de notas.
+1. **Dado** el índice de notas, **cuando** lo abro, **entonces** veo todas las notas del idioma (sin paginación), de la más reciente a la más vieja, y la lista de etiquetas con su número de notas.
 2. **Dado** una etiqueta, **cuando** la abro (`/notas/etiquetas/<etiqueta>/`, `/en/notes/tags/<tag>/`), **entonces** veo solo las notas de esa etiqueta en ese idioma.
 
 ### Historia 3: El blog se encuentra (Prioridad: P2)
@@ -59,7 +71,7 @@ El blog está a la vista en la navegación, se suscribe por RSS y se ve bien al 
 
 ### Casos límite
 
-- Una nota solo en español no aparece en el índice ni en las etiquetas en inglés, y su selector de idioma lleva al índice de notas en inglés, no a un 404.
+- Una nota solo en español no aparece en el índice ni en las etiquetas en inglés, y su selector de idioma lleva al índice de notas en inglés, o a la portada en inglés si no hay notas en ese idioma; nunca a un 404.
 - Una etiqueta con una sola nota también tiene su página.
 - Las etiquetas se normalizan a minúsculas y sin acentos en la URL ("Flujo de trabajo" → `flujo-de-trabajo`) y conservan su texto original al mostrarse.
 - Una nota sin etiquetas no rompe el build ni las notas relacionadas.
@@ -72,7 +84,7 @@ El blog está a la vista en la navegación, se suscribe por RSS y se ve bien al 
 - **FR-002**: Cada nota MUST mostrar el tiempo de lectura calculado al construir el sitio (palabras / 200, redondeado hacia arriba), sin JavaScript en el cliente.
 - **FR-003**: MUST existir una página por etiqueta y por idioma, generada a partir de las notas publicadas.
 - **FR-004**: Cada nota MUST mostrar hasta 3 notas relacionadas, además de la anterior y la siguiente por fecha.
-- **FR-005**: Cada nota MUST incluir datos estructurados `BlogPosting` (JSON-LD) y una imagen Open Graph. Puede ser una imagen genérica del blog con la identidad nueva; una imagen por nota es opcional.
+- **FR-005**: Cada nota MUST incluir datos estructurados `BlogPosting` (JSON-LD) y una imagen Open Graph genérica del blog por idioma (`og-notes-es.png`, `og-notes-en.png`) con la identidad de v3.0.0.
 - **FR-006**: "Notas" / "Notes" MUST ser el primer enlace de la navegación y mostrarse siempre que haya al menos una nota publicada en ese idioma.
 - **FR-007**: Los bloques de código MUST tener un tema de resaltado acorde a la identidad nueva, con contraste AA en claro y oscuro.
 - **FR-008**: El esquema de notas MUST conservar los campos actuales y no exigir campos nuevos a las notas existentes.
@@ -92,7 +104,7 @@ El blog está a la vista en la navegación, se suscribe por RSS y se ve bien al 
 
 ## Supuestos
 
-- Las notas nuevas las escribe Cristopher (la IA puede ayudar a redactarlas). Si al terminar el código no hay 3 notas aprobadas, la versión se publica cuando las haya; el código puede esperar en su rama.
+- Las notas nuevas las aprueba Cristopher: el agente puede proponer temas y redactar borradores con `draft: true`, y él los aprueba o reescribe. Si al terminar el código no hay 3 notas aprobadas, la versión se publica cuando las haya; el código puede esperar en su rama.
 - El español es el idioma principal del blog; traducir cada nota al inglés es opcional.
 - No hay comentarios en las notas.
 

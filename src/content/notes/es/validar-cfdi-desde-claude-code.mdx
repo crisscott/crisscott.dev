@@ -1,0 +1,103 @@
+---
+title: Validar facturas CFDI desde Claude Code con un servidor MCP
+description: Cómo instalar el Asistente CFDI, validar una factura desde la terminal y conectarlo a Claude Code, Claude Desktop o Codex para que el agente revise y explique los errores.
+pubDate: 2026-12-15T16:00:00Z
+tags: [MCP, CFDI, Claude Code, Java]
+lang: es
+translationKey: validate-cfdi-from-claude-code
+---
+
+Una factura electrónica en México es un CFDI: un XML que debe cumplir el esquema del SAT, llevar un sello válido y respetar las reglas del Anexo 20. Cuando algo falla, el mensaje de error rara vez dice qué corregir.
+
+El [Asistente CFDI](/proyectos/cfdi-assistant/) es una herramienta de código abierto que valida un CFDI 4.0 y explica cada hallazgo. En esta nota lo instalamos, validamos una factura desde la terminal y lo conectamos a un agente por MCP (Model Context Protocol), para que la revisión se pida en lenguaje natural.
+
+## Lo que necesitas
+
+- **Java 25** o posterior (`java -version`).
+- Los dos jars de la [última release](https://github.com/crisscott/cfdi-assistant/releases/latest): `cfdi-<versión>.jar` (la CLI) y `cfdi-mcp-server-<versión>.jar` (el servidor MCP), más el archivo `SHA256SUMS`.
+- Una factura para probar. El repositorio trae CFDIs firmados con el certificado de prueba del SAT y datos ficticios: [`valid/ingreso.xml`](https://github.com/crisscott/cfdi-assistant/blob/main/cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/cfdi/valid/ingreso.xml) es válido y [`imp-002/retencion.xml`](https://github.com/crisscott/cfdi-assistant/blob/main/cfdi-core/src/test/resources/dev/crisscott/cfdi/fixtures/cfdi/imp-002/retencion.xml) tiene la retención mal sumada.
+
+Antes de ejecutar nada, comprueba que los jars son los publicados:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+## 1. Validar desde la terminal
+
+```sh
+java -jar cfdi-0.4.0.jar validate factura.xml
+```
+
+La salida da el veredicto y, por cada hallazgo, un código estable (por ejemplo `IMP-002`), la ruta del nodo, un mensaje fijo y la referencia al Anexo 20. Sin API key no sale nada de tu equipo: la validación es completa y local.
+
+Dos opciones que conviene conocer:
+
+- `--format json` imprime el reporte completo (`valido`, `hallazgos` y `datos`), útil para procesarlo con otra herramienta.
+- `--lang en` da los mensajes en inglés.
+
+Los códigos de salida (`0` válido, `1` inválido, `2` error de uso o de lectura) permiten usarlo en un script. Por ejemplo, para revisar una carpeta y quedarte solo con las que fallan:
+
+```sh
+for f in facturas/*.xml; do
+  java -jar cfdi-0.4.0.jar validate "$f" --format json > "${f%.xml}.json" || echo "Revisar: $f"
+done
+```
+
+## 2. Conectarlo a Claude Code
+
+El servidor MCP expone la misma validación como herramientas que el agente puede llamar. Se agrega con una línea; usa la ruta **absoluta** del jar:
+
+```sh
+claude mcp add cfdi -- java -jar /ruta/absoluta/cfdi-mcp-server-0.4.0.jar
+```
+
+Agrega `--scope user` si lo quieres en todos tus proyectos, y revisa que esté conectado con `claude mcp list` o con `/mcp` dentro de Claude Code.
+
+El servidor tiene dos herramientas, las dos de solo lectura:
+
+| Herramienta | Qué recibe | Qué devuelve |
+|---|---|---|
+| `validate_cfdi` | El XML como texto o la ruta de un archivo, y el idioma | El reporte: veredicto, hallazgos y datos del comprobante |
+| `explain_code` | Un código, como `TOTAL-004` | Su severidad, el mensaje fijo y la referencia del Anexo 20 |
+
+Ahora se le puede pedir al agente:
+
+> Valida /ruta/factura.xml con validate_cfdi y explícame los errores.
+
+El agente llama a la herramienta, recibe el reporte y lo explica con el contexto de tu conversación. Si le pides que corrija el XML, vuelve a validarlo: cualquier cambio después de firmar rompe el sello, y la herramienta lo marca como `SELLO-003`.
+
+## 3. Claude Desktop y Codex
+
+La configuración es la misma idea: lanzar el jar con `java`.
+
+En Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "cfdi": {
+      "command": "java",
+      "args": ["-jar", "/ruta/absoluta/cfdi-mcp-server-0.4.0.jar"]
+    }
+  }
+}
+```
+
+En Codex (`~/.codex/config.toml`):
+
+```toml
+[mcp_servers.cfdi]
+command = "java"
+args = ["-jar", "/ruta/absoluta/cfdi-mcp-server-0.4.0.jar"]
+```
+
+## ¿Y la IA del propio servidor?
+
+El servidor MCP arranca con la IA **apagada**: el agente que lo llama ya explica el reporte, y así ningún dato sale a la red por parte de la herramienta. Si quieres que el reporte traiga además explicaciones escritas por Claude, arráncalo con `--ai` y con `ANTHROPIC_API_KEY` en su entorno. En cualquier caso, el veredicto lo da la validación determinista; la IA solo agrega texto. En [otra nota](/notas/una-ia-que-explica-pero-no-decide/) explico por qué está diseñado así.
+
+## Qué no hace
+
+No timbra, no se conecta a un PAC ni al SAT, no consulta si un CFDI fue cancelado y no guarda nada. Revisa el comprobante que le das, con información pública del SAT.
+
+Si encuentras un caso que valida mal, el [repositorio](https://github.com/crisscott/cfdi-assistant) acepta issues con el XML de prueba (sin datos reales).

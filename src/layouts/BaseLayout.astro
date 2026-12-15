@@ -1,4 +1,5 @@
 ---
+import type { SeoExtras } from "@/lib/seo";
 import "@/styles/global.css";
 import Seo from "@/components/Seo.astro";
 import { getLang } from "@/i18n/utils";
@@ -8,10 +9,12 @@ interface Props {
 	description: string;
 	/** Ruta de esta página en el otro idioma si no se deduce de la URL; `null` si no tiene traducción. */
 	alternateHref?: string | null;
+	/** Imagen para compartir y metadatos de artículo (ver Seo.astro). */
+	seo?: SeoExtras;
 	noindex?: boolean;
 }
 
-const { title, description, alternateHref, noindex } = Astro.props;
+const { title, description, alternateHref, noindex, seo } = Astro.props;
 // El idioma sale de la URL (`/en/...`), igual que en Navbar, Footer y Seo.
 const lang = getLang(Astro.url);
 ---
@@ -23,7 +26,7 @@ const lang = getLang(Astro.url);
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="color-scheme" content="dark light" />
-		<Seo title={title} description={description} alternateHref={alternateHref} noindex={noindex} />
+		<Seo title={title} description={description} alternateHref={alternateHref} noindex={noindex} {...seo} />
 		<!--
 			Tema sin parpadeo: corre antes de pintar. Oscuro por defecto (identity.md);
 			solo cambia a claro si el usuario lo eligió antes y quedó guardado.
