@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+### Eliminado
+
+- La portada deja las secciones "Qué hago", "Cómo trabajo con IA" y "Stack", y el menú deja el enlace "Cómo trabajo".
+
 ## [3.2.0] - 2026-12-15
 
 ### Cambiado
