@@ -5,23 +5,20 @@ export const en: Record<UiKey, string> = {
 	"site.name": "Cristopher Scott",
 
 	"og.notesAlt": "Technical notes by Cristopher Scott on AI, enterprise software and development.",
-	"og.alt": "Cristopher Scott: I build enterprise software with AI as my main tool, and bring AI into your systems.",
+	"og.alt": "Cristopher Scott: technical notes and open-source projects on AI and enterprise software.",
 
 	"notFound.title": "Page not found · Cristopher Scott",
 	"notFound.heading": "This page doesn’t exist",
 	"notFound.body": "The link may be broken, or the page may have moved.",
 	"notFound.home": "Go to the home page",
 
-	"hero.greeting": "Hi, I’m Cristopher Scott.",
-	"hero.titleBefore": "I build enterprise software with ",
+	"hero.titleBefore": "Technical notes and open-source projects on ",
 	"hero.titleEmphasis": "AI",
-	"hero.titleAfter": " as my main tool, and bring AI into your systems.",
-	"hero.subtitle":
-		"7+ years building and integrating enterprise systems: points of sale, ERPs, electronic invoicing and delivery platforms. Today I work with AI agents across the whole development cycle.",
-	"hero.ctaContact": "Let’s talk about a project",
+	"hero.titleAfter": " and enterprise software.",
+	"hero.subtitle": "I’m Cristopher Scott, a full-stack developer. I write about what I learn building software with AI agents and publish tools you can install and use.",
+	"hero.ctaNotes": "Read the notes",
+	"hero.ctaProjects": "See projects",
 	"hero.contactSubject": "Project from crisscott.dev",
-	"hero.status": "Available for projects",
-	"hero.domains": "POS · ERP · CFDI · Delivery · AI agents",
 
 	"stack.backend": "Backend",
 	"stack.frontend": "Frontend",
@@ -56,9 +53,8 @@ export const en: Record<UiKey, string> = {
 	"footer.version": "Version",
 	"footer.changelog": "changelog on GitHub",
 
-	"home.title": "Cristopher Scott · Full-stack developer",
-	"home.description":
-		"Portfolio of Cristopher Scott, a full-stack developer who uses AI as the main development tool and integrates AI into enterprise systems.",
+	"home.title": "Cristopher Scott · Technical notes and open-source projects",
+	"home.description": "Technical notes by Cristopher Scott on AI, agents and enterprise software, plus open-source projects you can install and use.",
 
 	"notes.title": "Notes · Cristopher Scott",
 	"notes.description": "Notes by Cristopher Scott on building software with AI, agents and systems integration.",
