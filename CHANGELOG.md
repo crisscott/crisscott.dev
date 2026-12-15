@@ -13,6 +13,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ### Agregado
 
+- Primeras notas del blog: "Validar facturas CFDI desde Claude Code con un servidor MCP", "Una IA que explica pero no decide" y "Cómo construyo este sitio con specs y agentes de IA".
 - Cada nota muestra su tiempo de lectura, sus etiquetas enlazadas, hasta 3 notas relacionadas y la anterior y la siguiente.
 - Páginas por etiqueta (`/notas/etiquetas/<etiqueta>/` y `/en/notes/tags/<tag>/`) y la lista de etiquetas con su número en el índice de notas.
 - Nuevo diseño del índice de notas y de la nota, elegido en Stitch: filas editoriales y una columna de lectura estrecha.
