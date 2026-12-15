@@ -29,6 +29,7 @@ Sitio personal estático. Se está reorientando a **notas técnicas y proyectos 
 - `pnpm check`: `astro check` (tipos de TS y contenido). Debe pasar sin errores ni warnings.
 - `pnpm build`: build de producción en `dist/`. `pnpm check && pnpm build` es la verificación mínima antes de cualquier commit.
 - `pnpm preview`: sirve `dist/`
+- `node --test src/lib/`: pruebas de la lógica pura del blog (`src/lib/blog.ts`). Node 26 ejecuta TypeScript sin compilar, así que lo que se prueba ahí no importa nada de Astro.
 - `node --test infra/cloudfront/`: pruebas de la CloudFront Function. Si cambias `infra/cloudfront/index-rewrite.js`, hay que volver a publicarla en AWS (no se despliega sola).
 - `pnpm audit --audit-level high`: el CI falla si hay vulnerabilidades altas.
 

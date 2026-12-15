@@ -45,7 +45,7 @@ description: "Tareas de la versión v3.2.0: el blog como sección principal"
 
 ## Fase 1: Base (sin cambios visibles de diseño)
 
-- [ ] T001 [P] [US1] [US2] Lógica del blog (FR-002, FR-003, FR-004; research.md §1 a §3):
+- [x] T001 [P] [US1] [US2] Lógica del blog (FR-002, FR-003, FR-004; research.md §1 a §3):
   - `src/lib/blog.ts`, sin imports de Astro, con:
     - `tagSlug(texto)`, que calcula data-model.md → Etiqueta.`slug`;
     - `readingTime(cuerpo)`, que calcula data-model.md → Nota.`readingMinutes`;
