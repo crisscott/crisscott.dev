@@ -1,11 +1,23 @@
 ---
-// Página de una nota (spec §4.4). Si la nota no tiene traducción publicada, no declara hreflang
+// Página de una nota (spec §4.4; identity.md › Blog › Nota C, columna estrecha). Si la nota no tiene traducción publicada, no declara hreflang
 // y el selector de idioma lleva al índice de notas del otro idioma, o a su portada si no tiene notas.
 import { render } from "astro:content";
+import NoteRow from "@/components/notes/NoteRow.astro";
+import TagLink from "@/components/notes/TagLink.astro";
 import Tag from "@/components/ui/Tag.astro";
 import ArticleLayout from "@/layouts/ArticleLayout.astro";
 import { localizePath, t } from "@/i18n/utils";
-import { formatDate, getNotes, getNoteTranslation, notePath, type NoteEntry } from "@/lib/notes";
+import { tagSlug } from "@/lib/blog";
+import {
+	formatDate,
+	getNotes,
+	getNoteTranslation,
+	notePath,
+	readingMinutes,
+	relatedNotes,
+	tagPath,
+	type NoteEntry,
+} from "@/lib/notes";
 
 interface Props {
 	entry: NoteEntry;
@@ -23,6 +35,10 @@ const seo = {
 	imageAlt: t(lang, "og.notesAlt"),
 	article: { headline: data.title, published: data.pubDate, modified: data.updatedDate, tags: data.tags },
 };
+const { related, previous, next } = await relatedNotes(entry);
+const tags = data.tags.map((name) => ({ name, slug: tagSlug(name) })).filter((tag) => tag.slug);
+const boxClass =
+	"flex flex-col gap-2 rounded-lg border border-border bg-surface p-5 transition-colors hover:border-border-strong";
 const { Content } = await render(entry);
 ---
 
@@ -32,6 +48,7 @@ const { Content } = await render(entry);
 	alternateHref={translation ? notePath(translation) : null}
 	languageHref={translation ? undefined : otherIndex}
 	seo={seo}
+	narrow
 >
 	<link
 		slot="head"
@@ -41,31 +58,37 @@ const { Content } = await render(entry);
 		href={localizePath("/rss.xml", lang)}
 	/>
 	<Fragment slot="header">
-		<p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-			{data.draft && <Tag status>{t(lang, "notes.draft")}</Tag>}
-			<span>
-				{t(lang, "note.published")}{" "}
-				<time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate, lang)}</time>
-			</span>
-			{
-				data.updatedDate && (
-					<span>
-						{t(lang, "note.updated")}{" "}
-						<time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate, lang)}</time>
-					</span>
-				)
-			}
-		</p>
-		<div class="flex max-w-4xl flex-col gap-5">
+		<div class="flex flex-col gap-5">
+			<a href={localizePath("/notas/", lang)} class="w-fit font-mono text-label text-muted transition-colors hover:text-text">
+				<span aria-hidden="true">←</span>{" "}
+				{t(lang, "note.back")}
+			</a>
+			<p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-label text-muted">
+				{data.draft && <Tag status>{t(lang, "notes.draft")}</Tag>}
+				<span>
+					<span class="sr-only">{t(lang, "note.published")}</span>
+					<time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate, lang)}</time>
+				</span>
+				<span aria-hidden="true">·</span>
+				<span>{readingMinutes(entry)} {t(lang, "note.minRead")}</span>
+				{
+					data.updatedDate && (
+						<span class="basis-full">
+							{t(lang, "note.updated")}{" "}
+							<time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate, lang)}</time>
+						</span>
+					)
+				}
+			</p>
 			<h1 class="text-h2 md:text-display">{data.title}</h1>
-			<p class="max-w-3xl text-body-lg text-muted">{data.description}</p>
+			<p class="text-body-lg text-muted">{data.description}</p>
 		</div>
 		{
-			data.tags.length > 0 && (
+			tags.length > 0 && (
 				<ul class="flex flex-wrap gap-2" aria-label={t(lang, "note.tags")}>
-					{data.tags.map((tag) => (
+					{tags.map((tag) => (
 						<li>
-							<Tag>{tag}</Tag>
+							<TagLink name={tag.name} href={tagPath(tag.slug, lang)} />
 						</li>
 					))}
 				</ul>
@@ -74,4 +97,45 @@ const { Content } = await render(entry);
 	</Fragment>
 
 	<Content />
+
+	{
+		(related.length > 0 || previous || next) && (
+			<Fragment slot="aside">
+				{related.length > 0 && (
+					<section aria-labelledby="related-heading" class="flex flex-col gap-2">
+						<h2 id="related-heading" class="text-h3">
+							{t(lang, "note.related")}
+						</h2>
+						<ul class="flex flex-col divide-y divide-border border-b border-border">
+							{related.map((note) => (
+								<li>
+									<NoteRow note={note} variant="compact" headingLevel={3} />
+								</li>
+							))}
+						</ul>
+					</section>
+				)}
+				{(previous || next) && (
+					<nav aria-label={t(lang, "note.pagination")} class="grid gap-4 sm:grid-cols-2">
+						{previous && (
+							<a href={notePath(previous)} class={boxClass}>
+								<span class="font-mono text-label text-muted">
+									<span aria-hidden="true">←</span> {t(lang, "note.previous")}
+								</span>
+								<span class="font-semibold">{previous.data.title}</span>
+							</a>
+						)}
+						{next && (
+							<a href={notePath(next)} class={`${boxClass} sm:col-start-2 sm:items-end sm:text-right`}>
+								<span class="font-mono text-label text-muted">
+									{t(lang, "note.next")} <span aria-hidden="true">→</span>
+								</span>
+								<span class="font-semibold">{next.data.title}</span>
+							</a>
+						)}
+					</nav>
+				)}
+			</Fragment>
+		)
+	}
 </ArticleLayout>

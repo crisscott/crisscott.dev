@@ -98,7 +98,7 @@ src/
 ├── lib/blog.ts                     # nuevo y puro: tagSlug, readingTime, pickRelated, neighbors
 ├── lib/blog.test.ts                # nuevo: pruebas con node --test
 ├── lib/notes.ts                    # + getTags, tagPath, readingMinutes, relatedNotes
-├── components/notes/               # NotesIndex, NotePage y TagPage (nuevo), NoteCard (nuevo)
+├── components/notes/               # NotesIndex, NotePage y TagPage (nuevo), NoteRow y TagLink (nuevos)
 ├── components/Seo.astro            # + type="article" y JSON-LD
 ├── pages/notas/etiquetas/[tag].astro
 ├── pages/en/notes/tags/[tag].astro

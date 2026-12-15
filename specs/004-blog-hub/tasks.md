@@ -84,8 +84,8 @@ description: "Tareas de la versión v3.2.0: el blog como sección principal"
     3. **Etiqueta**: título con la etiqueta y el número de notas, y la lista de sus notas.
 
   Cristopher elige una variante de cada pieza. Después se genera la versión móvil (375 px) de cada una, hasta que la apruebe. Se registran en `docs/design/identity.md`, en la sección "Blog": composición, IDs de pantalla y variantes descartadas con su motivo. Solo valores; el HTML no entra al repo.
-- [ ] T004 [US1] [US2] Páginas del blog según T003 (FR-002, FR-003, FR-004):
-  - `NoteCard.astro`: la usan el índice, la etiqueta y las relacionadas.
+- [x] T004 [US1] [US2] Páginas del blog según T003 (FR-002, FR-003, FR-004):
+  - `NoteRow.astro` y `TagLink.astro`: los usan el índice, la etiqueta y las relacionadas.
   - `NotesIndex.astro`: lista completa, sin paginación, y etiquetas con su número de notas.
   - `NotePage.astro`: tiempo de lectura, etiquetas enlazadas, relacionadas, y anterior y siguiente.
   - `TagPage.astro`, con las páginas `src/pages/notas/etiquetas/[tag].astro` y `src/pages/en/notes/tags/[tag].astro`, y el selector de idioma según `contracts/routes.md`.

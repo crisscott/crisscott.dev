@@ -1,0 +1,79 @@
+---
+// Página de una etiqueta (identity.md › Blog › Etiqueta A, con las filas del índice).
+// Selector de idioma (contracts/routes.md): la misma etiqueta en el otro idioma; si no existe,
+// el índice de notas de ese idioma; si tampoco hay notas, su portada.
+import NoteRow from "@/components/notes/NoteRow.astro";
+import TagLink from "@/components/notes/TagLink.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
+import { localizePath, t, type Lang } from "@/i18n/utils";
+import { getNotes, getTags, tagPath, type NoteTag } from "@/lib/notes";
+
+interface Props {
+	lang: Lang;
+	tag: NoteTag;
+	tags: NoteTag[];
+}
+
+const { lang, tag, tags } = Astro.props;
+const otherLang: Lang = lang === "es" ? "en" : "es";
+const sameTagElsewhere = (await getTags(otherLang)).some((other) => other.slug === tag.slug);
+const otherIndex = (await getNotes(otherLang)).length > 0 ? localizePath("/notas/", otherLang) : null;
+const others = tags.filter((other) => other.slug !== tag.slug);
+const count = `${tag.count} ${t(lang, tag.count === 1 ? "tag.noteOne" : "tag.noteMany")}`;
+---
+
+<PageLayout
+	title={`${tag.name} · ${t(lang, "note.titleSuffix")}`}
+	description={`${t(lang, "tag.description")} ${tag.name}.`}
+	alternateHref={sameTagElsewhere ? tagPath(tag.slug, otherLang) : null}
+	languageHref={sameTagElsewhere ? undefined : otherIndex}
+	seo={{ image: `/og-notes-${lang}.png`, imageAlt: t(lang, "og.notesAlt") }}
+>
+	<link
+		slot="head"
+		rel="alternate"
+		type="application/rss+xml"
+		title={t(lang, "notes.rssTitle")}
+		href={localizePath("/rss.xml", lang)}
+	/>
+	<section class="container-page py-16 md:py-24" aria-labelledby="tag-heading">
+		<div class="mx-auto flex max-w-4xl flex-col">
+			<header class="flex flex-col gap-4 pb-10">
+				<a href={localizePath("/notas/", lang)} class="w-fit font-mono text-label text-muted transition-colors hover:text-text">
+					<span aria-hidden="true">←</span>{" "}
+					{t(lang, "tag.back")}
+				</a>
+				<p class="pt-4 font-mono text-label uppercase text-link">{t(lang, "tag.eyebrow")}</p>
+				<h1 id="tag-heading" class="text-h2 md:text-display">{tag.name}</h1>
+				<p class="font-mono text-label text-muted">{count}</p>
+			</header>
+
+			<ul class="flex flex-col divide-y divide-border border-y border-border">
+				{
+					tag.notes.map((note) => (
+						<li>
+							<NoteRow note={note} activeTag={tag.slug} />
+						</li>
+					))
+				}
+			</ul>
+
+			{
+				others.length > 0 && (
+					<section aria-labelledby="other-tags" class="flex flex-col gap-4 pt-10">
+						<h2 id="other-tags" class="font-mono text-label text-muted">
+							{t(lang, "tag.others")}
+						</h2>
+						<ul class="flex flex-wrap gap-2">
+							{others.map((other) => (
+								<li>
+									<TagLink name={other.name} href={tagPath(other.slug, lang)} count={other.count} />
+								</li>
+							))}
+						</ul>
+					</section>
+				)
+			}
+		</div>
+	</section>
+</PageLayout>

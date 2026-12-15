@@ -1,0 +1,14 @@
+---
+// Página de cada etiqueta usada en notas publicadas (specs/004-blog-hub, FR-003).
+import TagPage from "@/components/notes/TagPage.astro";
+import { getTags, type NoteTag } from "@/lib/notes";
+
+export async function getStaticPaths() {
+	const tags = await getTags("es");
+	return tags.map((tag) => ({ params: { tag: tag.slug }, props: { tag, tags } }));
+}
+
+const { tag, tags } = Astro.props as { tag: NoteTag; tags: NoteTag[] };
+---
+
+<TagPage lang="es" tag={tag} tags={tags} />

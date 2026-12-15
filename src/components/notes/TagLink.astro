@@ -1,0 +1,25 @@
+---
+// Etiqueta de nota enlazada a su página (identity.md › Blog). `active` la resalta en la página de esa etiqueta.
+import { cn } from "@/lib/cn";
+
+interface Props {
+	name: string;
+	href: string;
+	/** Número de notas, para la lista de etiquetas del índice: "IA (2)". */
+	count?: number;
+	active?: boolean;
+}
+
+const { name, href, count, active = false } = Astro.props;
+---
+
+<a
+	href={href}
+	aria-current={active ? "page" : undefined}
+	class={cn(
+		"inline-flex items-center gap-1.5 rounded-md border bg-surface-2 px-2.5 py-1 font-mono text-label transition-colors",
+		active ? "border-link text-link" : "border-border text-muted hover:border-border-strong hover:text-text",
+	)}
+>
+	{name}{count !== undefined && <span>({count})</span>}
+</a>
