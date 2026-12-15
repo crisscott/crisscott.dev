@@ -15,7 +15,6 @@ export interface NavItem {
 export const navItems: NavItem[] = [
 	// "Notas" va primero: el blog es la sección principal (specs/004-blog-hub, FR-006).
 	{ label: "nav.notes", href: "/notas/", requiresNotes: true },
-	{ label: "nav.howIWork", href: "/#how-i-work" },
 	{ label: "nav.projects", href: "/proyectos/", requiresProjects: true },
 	{ label: "nav.contact", href: "/#contact" },
 ];

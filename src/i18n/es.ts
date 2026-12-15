@@ -2,11 +2,7 @@
 // toda clave que se agregue aquí debe existir también en en.ts, o `pnpm check` falla.
 export const es = {
 	"site.name": "Cristopher Scott",
-	"site.role": "Desarrollador fullstack",
 
-	"lang.name": "Español",
-
-	"site.tagline": "Construyo software empresarial con IA como herramienta principal, y llevo la IA a tus sistemas.",
 	"og.notesAlt": "Notas técnicas de Cristopher Scott sobre IA, software empresarial y desarrollo.",
 	"og.alt": "Cristopher Scott: construyo software empresarial con IA como herramienta principal, y llevo la IA a tus sistemas.",
 
@@ -26,49 +22,10 @@ export const es = {
 	"hero.status": "Disponible para proyectos",
 	"hero.domains": "POS · ERP · CFDI · Delivery · Agentes de IA",
 
-	"whatIDo.heading": "Qué hago",
-	"whatIDo.fullstack.title": "Desarrollo fullstack acelerado con IA",
-	"whatIDo.fullstack.body":
-		"Aplicaciones web y backends completos, con agentes de IA en el diseño, el código, las pruebas y la revisión. Más rápido, sin perder control de lo que se entrega.",
-	"whatIDo.ai.title": "Integración de IA en tus sistemas",
-	"whatIDo.ai.body":
-		"LLMs, agentes y servidores MCP conectados a tus datos y procesos, con validaciones deterministas donde los errores cuestan.",
-	"whatIDo.systems.title": "Integración de sistemas empresariales",
-	"whatIDo.systems.body":
-		"Puntos de venta, ERP, facturación electrónica (CFDI) y plataformas de delivery hablando entre sí, en tiempo real.",
-
-	"howIWork.heading": "Cómo trabajo con IA",
-	"howIWork.intro":
-		"Así se construye este mismo sitio. El repositorio es público: cada spec, cada tarea y cada PR están a la vista.",
-	"howIWork.spec.title": "Spec",
-	"howIWork.spec.body": "Antes de escribir código, defino qué se quiere lograr, qué queda fuera y cómo se sabe que está terminado.",
-	"howIWork.plan.title": "Plan",
-	"howIWork.plan.body": "La spec se divide en tareas pequeñas. Cada una cabe en un PR y se puede verificar por separado.",
-	"howIWork.branches.title": "Una rama por tarea",
-	"howIWork.branches.body": "Cada tarea vive en su propia rama. Nada llega a producción sin pasar por un pull request.",
-	"howIWork.agents.title": "Agentes de IA",
-	"howIWork.agents.body":
-		"Claude Code y Codex implementan la tarea con el contexto de la spec, la prueban en el navegador y abren el PR.",
-	"howIWork.review.title": "Revisión",
-	"howIWork.review.body": "Reviso cada diff, con ayuda del agente, antes de fusionar. El código es mi responsabilidad aunque lo escriba un agente.",
-	"howIWork.ci.title": "CI",
-	"howIWork.ci.body": "Auditoría de dependencias, tipos y build en cada PR. Si está en rojo, no se fusiona.",
-	"howIWork.repoLink": "Ver el repositorio de este sitio",
-
-	"stack.heading": "Stack",
-	"stack.tech": "Stack técnico",
-	"stack.tech.intro": "Con lo que construyo hoy. Los marcados con punto son los que más uso.",
-	"stack.main": "De uso principal",
 	"stack.backend": "Backend",
 	"stack.frontend": "Frontend",
 	"stack.data": "Bases de datos",
 	"stack.ops": "Infraestructura y herramientas",
-	"stack.ai": "Stack de IA",
-	"stack.ai.intro": "Las herramientas de IA con las que trabajo a diario.",
-	"stack.ai.claudeCode": "Agente de desarrollo principal, en terminal y en la app de escritorio: implementa tareas desde la spec, prueba en el navegador y abre PRs.",
-	"stack.ai.claudeDesktop": "Investigación, diseño de soluciones y redacción, conectado a mis herramientas por MCP.",
-	"stack.ai.codex": "Segundo agente para implementar y revisar cambios, con las mismas instrucciones del repositorio.",
-	"stack.ai.mcp": "Servidores MCP que conectan a los agentes con el navegador, AWS y herramientas de diseño como Google Stitch.",
 
 	"experience.heading": "Experiencia",
 	"experience.education": "Formación",
@@ -82,8 +39,6 @@ export const es = {
 
 	"notes.draft": "Borrador",
 	"nav.label": "Principal",
-	"nav.home": "Inicio",
-	"nav.howIWork": "Cómo trabajo",
 	"nav.projects": "Proyectos",
 	"nav.notes": "Notas",
 	"nav.contact": "Contacto",
@@ -128,7 +83,6 @@ export const es = {
 	"note.updated": "Actualizado el",
 	"note.tags": "Temas",
 	"note.titleSuffix": "Notas · Cristopher Scott",
-	"note.otherVersion": "Read in English",
 
 	"projects.title": "Proyectos · Cristopher Scott",
 	"projects.description":
