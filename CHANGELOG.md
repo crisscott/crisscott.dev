@@ -6,6 +6,16 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+### Cambiado
+
+- "Notas" es el primer enlace del menú.
+- Una nota sin traducción lleva al índice de notas del otro idioma, o a su portada si no tiene notas.
+
+### Agregado
+
+- Las notas declaran datos estructurados `BlogPosting` y metadatos de artículo para buscadores y redes.
+- Imagen para compartir propia del blog, en español e inglés.
+
 ## [3.1.0] - 2026-12-14
 
 ### Agregado

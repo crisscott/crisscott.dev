@@ -21,6 +21,7 @@ const rssHref = localizePath("/rss.xml", lang);
 	title={t(lang, "notes.title")}
 	description={t(lang, "notes.description")}
 	alternateHref={hasOtherIndex ? undefined : null}
+	seo={{ image: `/og-notes-${lang}.png`, imageAlt: t(lang, "og.notesAlt") }}
 >
 	<link slot="head" rel="alternate" type="application/rss+xml" title={t(lang, "notes.rssTitle")} href={rssHref} />
 	<section class="container-page py-16 md:py-24" aria-labelledby="notes-heading">

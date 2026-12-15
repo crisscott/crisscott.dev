@@ -62,7 +62,7 @@ description: "Tareas de la versión v3.2.0: el blog como sección principal"
     - `tagPath(slug, lang)`;
     - `readingMinutes(entry)`;
     - `relatedNotes(entry)`, con `{ related, previous, next }`.
-- [ ] T002 [P] [US3] Descubrimiento y SEO (FR-005, FR-006, FR-007; research.md §5 a §8):
+- [x] T002 [P] [US3] Descubrimiento y SEO (FR-005, FR-006, FR-007; research.md §5 a §8):
   - `src/data/navigation.ts`: "Notas" pasa a ser el primer enlace.
   - `Seo.astro`: props `type` y `article`, con las etiquetas `og:type`/`article:*` y el JSON-LD `BlogPosting` de `contracts/routes.md`.
   - `NotePage` las pasa; `NotesIndex` y `NotePage` usan `og-notes-<lang>.png`.
