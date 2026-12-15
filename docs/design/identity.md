@@ -181,13 +181,16 @@ Aprobados en la hoja de componentes de T004 (ver "Stitch").
 
 La constelación de v2 se reemplaza por un **campo de partículas**: puntos pequeños sobre el fondo neutro, casi todos en `muted` con baja opacidad y unos pocos en verde (`accent-from`/`link`) y café (`signal`). Variante aprobada en T003: **"Campo de señales"** (ver "Stitch").
 
-Composición:
+Composición (desde v3.3.0, variante A de `specs/005-home-refocus/`, ver "Portada"):
 
 - Navbar mínima y transparente: `crisscott` en mono con un punto verde a la izquierda; enlaces, idioma y tema a la derecha.
-- Hero a pantalla completa, todo centrado: etiqueta mono en píldora con punto café ("Disponible para proyectos"), titular de unos 64 px en Geist 600 con tracking ajustado, párrafo en `muted` y los dos botones.
-- Solo la primera "IA" del titular lleva el degradado verde; la segunda va en `text`.
-- Detrás, a todo lo ancho: retícula de líneas al 4 % y una red de unas 120 partículas unidas por líneas finas (blanco al 10–14 %), más densa en las esquinas. Un velo radial del color `bg` deja limpia la zona del texto.
-- Al pie del hero, una fila en mono gris: "POS · ERP · CFDI · Delivery · Agentes de IA". Reemplaza a la constelación de v2, que se quita junto con `Constellation.astro` en T006.
+- Hero **compacto**, no a pantalla completa: su altura la marca el contenido, para que en 1280 × 800 se vea debajo el inicio de "Últimas notas". El bloque de texto se alinea al borde izquierdo del contenedor, el mismo de las secciones de abajo, con un ancho máximo de unos 20ch para el titular y 60ch para el párrafo.
+- Titular de unos 56 px en Geist 600 con tracking ajustado; solo "IA" lleva el degradado verde. Debajo, un párrafo en `muted` y dos botones: "Leer las notas" (principal) y "Ver proyectos" (secundario). En un idioma sin notas queda solo "Ver proyectos", como principal.
+- Sin píldora de disponibilidad, botones de email o CV, ni fila de dominios: la disponibilidad y el CV pasan a "Sobre mí" y contacto.
+- Detrás, a todo lo ancho: retícula de líneas al 4 % y la red de partículas, tenue, con un velo radial del color `bg` en la zona del texto.
+- **Móvil**: texto alineado a la izquierda, titular de unos 34 px, botones apilados a todo el ancho y la mitad de partículas.
+
+Hasta v3.2.0 el hero ocupaba toda la pantalla, centrado, con la píldora "Disponible para proyectos", los botones de contacto y CV y la fila "POS · ERP · CFDI · Delivery · Agentes de IA".
 
 Reglas del campo:
 
@@ -283,6 +286,26 @@ Pantalla `3e25cf3ca89f40f782b35af6d18d4c73`; móvil `57ac38b38e294972b10f9facfea
 - **Nota B, riel lateral** (`ed5795fcec87480cb842cc3592f2d027`): separa fecha y etiquetas del título y en móvil se pierde.
 - **Etiqueta B, filas con barra lateral** (`dbd3fbfe6c46426183952c76dd1e5a9d`): con dos notas la barra queda vacía a media página.
 
+## Portada
+
+Elegida por Cristopher en T002 de v3.3.0 (`specs/005-home-refocus/`). Orden de secciones: hero, últimas notas, proyectos, sobre mí y contacto.
+
+### Hero: A, compacto
+
+Pantalla `d73275984176403ab33f7ec314e243b6` en Stitch; móvil `2fedf8470de7405ea55791ac6912d9ef`. Composición en "Hero".
+
+Textos aprobados el 2026-12-15:
+
+- ES: "Notas técnicas y proyectos abiertos sobre IA y software empresarial." y "Soy Cristopher Scott, desarrollador fullstack. Escribo lo que aprendo construyendo software con agentes de IA y publico herramientas que puedes instalar y usar."
+- EN: "Technical notes and open-source projects on AI and enterprise software." y "I'm Cristopher Scott, a full-stack developer. I write about what I learn building software with AI agents and publish tools you can install and use."
+
+Ajustes al pasarlo al sitio: la fila de "Últimas notas" de la maqueta es de relleno; su diseño sale de su propia ronda (T004). En móvil, la maqueta la muestra como tarjeta.
+
+### Descartadas
+
+- **Hero B, alineado a la izquierda con red densa a la derecha** (`4b7a8dcaf43143f0bf2d2171e16602c7`): la red compite con el titular y el texto queda fuera del contenedor de las otras secciones.
+- **Hero C, dos columnas con la nota más reciente** (`079a204bbd214c66a98ad4ee574c89ee`): repite la misma nota justo arriba de "Últimas notas".
+
 ## Recursos de marca
 
 Las fuentes son SVG en `design/brand/`, con los hex de la paleta oscura y las fuentes de Fontsource cargadas con `@font-face` desde `node_modules` (por eso se exportan desde la raíz del repo, después de `pnpm install`).
@@ -347,6 +370,7 @@ Proyecto: `crisscott.dev v3` (`projects/17685696584201812217`).
 
 | T004, derivadas (2026-12-11) | `b3a84b9c…` hero móvil (375 px, texto alineado a la izquierda), `c591ca2a…` hero en tema claro | **Aprobadas** el 2026-12-11. En móvil el texto va alineado a la izquierda. |
 | T004, hoja de componentes (2026-12-11) | En dos pantallas por tema. Oscuro: `41a0bf66…` "Componentes 1 · Controles" (navbar, botones, etiquetas, enlaces, footer) y `a957d6e8…` "Componentes 2 · Contenido" (tarjetas y bloque de artículo). Claro: `c618f2c0…` "Componentes 2 · Contenido (claro)"; "Componentes 1 · Controles (claro)" pedida, la solicitud expiró antes de devolver la pantalla. La primera petición de hoja completa en oscuro también expiró y no apareció. | **Aprobada** el 2026-12-11. "Componentes 1 · Controles (claro)" no llegó a aparecer en el proyecto; sus valores salen de la paleta clara, ya aprobada con el hero claro y "Componentes 2 · Contenido (claro)". |
+| 005 T002, hero (2026-12-15) | `d7327598…` A compacto, `4b7a8dca…` B a la izquierda, `079a204b…` C dos columnas; móvil de A `2fedf847…` | **A aprobada** el 2026-12-15, con su móvil y los textos. B y C descartadas (ver "Portada"). |
 
 Las rondas siguientes y las pantallas aprobadas se agregan aquí.
 
