@@ -36,6 +36,9 @@ jobs:
       - name: Infra tests (CloudFront Function)
         run: node --test infra/cloudfront/
 
+      - name: Blog logic tests
+        run: node --test src/lib/
+
       - name: Type and content check
         run: pnpm check
 
