@@ -1,4 +1,5 @@
 ---
+import type { SeoExtras } from "@/lib/seo";
 // Layout de las páginas del sitio: BaseLayout + barra de navegación + footer.
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Navbar from "@/components/layout/Navbar.astro";
@@ -10,14 +11,21 @@ interface Props {
 	description: string;
 	/** Ruta de esta página en el otro idioma si no se deduce de la URL; `null` si no tiene traducción. */
 	alternateHref?: string | null;
+	/**
+	 * Destino del selector de idioma cuando no coincide con la página alterna: por ejemplo, una nota
+	 * sin traducción (sin hreflang) lleva al índice de notas del otro idioma.
+	 */
+	languageHref?: string | null;
+	/** Imagen para compartir y metadatos de artículo (ver Seo.astro). */
+	seo?: SeoExtras;
 	noindex?: boolean;
 }
 
-const { title, description, alternateHref, noindex } = Astro.props;
+const { title, description, alternateHref, languageHref, noindex, seo } = Astro.props;
 const lang = getLang(Astro.url);
 ---
 
-<BaseLayout title={title} description={description} alternateHref={alternateHref} noindex={noindex}>
+<BaseLayout title={title} description={description} alternateHref={alternateHref} noindex={noindex} seo={seo}>
 	<slot name="head" slot="head" />
 	<a
 		href="#main"
@@ -26,7 +34,7 @@ const lang = getLang(Astro.url);
 		{t(lang, "a11y.skipToContent")}
 	</a>
 	<div class="flex min-h-dvh flex-col">
-		<Navbar alternateHref={alternateHref} />
+		<Navbar alternateHref={languageHref ?? alternateHref} />
 		<main id="main" tabindex="-1" class="flex-1 focus:outline-none">
 			<slot />
 		</main>

@@ -233,13 +233,14 @@ Descartadas:
 Las fuentes son SVG en `design/brand/`, con los hex de la paleta oscura y las fuentes de Fontsource cargadas con `@font-face` desde `node_modules` (por eso se exportan desde la raíz del repo, después de `pnpm install`).
 
 - **Favicon** (`favicon.svg`, copia directa en `public/`): cuadro grafito con una señal verde al centro unida a tres nodos, uno café. El mismo dibujo, sin esquinas redondeadas, es `apple-touch-icon.svg` (iOS las redondea).
+- **Open Graph del blog** (`og-notes-es.svg`, `og-notes-en.svg`): la misma base (retícula, partículas y velo) con la píldora "Notas técnicas" / "Technical notes", el titular "Notas sobre IA, software empresarial y desarrollo" con "IA" en verde, la fila de temas y `crisscott.dev/notas` en `link`. La usan el índice de notas, las etiquetas y cada nota.
 - **Open Graph** (`og-es.svg`, `og-en.svg`): composición del hero "Campo de señales" en 1200×630: logotipo `crisscott`, píldora de disponibilidad, titular con la primera "IA" en verde, fila de dominios y `crisscott.dev` en `link`, sobre la retícula y la red de partículas con velo `bg` en la zona del texto.
 
 Exportar los PNG con Chrome headless (macOS):
 
 ```bash
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-for f in og-es og-en; do
+for f in og-es og-en og-notes-es og-notes-en; do
   "$CHROME" --headless=new --hide-scrollbars --allow-file-access-from-files --virtual-time-budget=3000 \
     --window-size=1200,630 --screenshot="public/$f.png" "file://$PWD/design/brand/$f.svg"
 done
@@ -249,6 +250,19 @@ cp design/brand/favicon.svg public/favicon.svg
 ```
 
 `--allow-file-access-from-files` y `--virtual-time-budget` dejan que Chrome cargue las fuentes antes de la captura; sin ellos el texto sale en la fuente del sistema.
+
+## Resaltado de código
+
+Los bloques de código usan el tema `css-variables` de Shiki, mapeado a los tokens en `.prose-nc pre` (`global.css`). Contraste medido sobre `surface-2` (specs/004-blog-hub, FR-007):
+
+| Token de Shiki | Color | Oscuro (`#1f2124`) | Claro (`#f1f1ef`) |
+|---|---|---|---|
+| Texto, palabras clave, constantes y funciones | `text` | 13,77:1 | 15,71:1 |
+| Parámetros y puntuación | `muted` | 6,47:1 | 5,57:1 |
+| Cadenas | `link` | 9,08:1 | 6,29:1 |
+| Comentarios | `signal` | 5,00:1 | 4,93:1 |
+
+Todo pasa AA (≥ 4,5:1). Si cambia un token, se vuelve a medir.
 
 ## Movimiento
 

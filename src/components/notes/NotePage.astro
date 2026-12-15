@@ -1,11 +1,11 @@
 ---
 // Página de una nota (spec §4.4). Si la nota no tiene traducción publicada, no declara hreflang
-// y el selector de idioma lleva a la portada del otro idioma.
+// y el selector de idioma lleva al índice de notas del otro idioma, o a su portada si no tiene notas.
 import { render } from "astro:content";
 import Tag from "@/components/ui/Tag.astro";
 import ArticleLayout from "@/layouts/ArticleLayout.astro";
 import { localizePath, t } from "@/i18n/utils";
-import { formatDate, getNoteTranslation, notePath, type NoteEntry } from "@/lib/notes";
+import { formatDate, getNotes, getNoteTranslation, notePath, type NoteEntry } from "@/lib/notes";
 
 interface Props {
 	entry: NoteEntry;
@@ -14,7 +14,15 @@ interface Props {
 const { entry } = Astro.props;
 const { data } = entry;
 const lang = data.lang;
-const translation = await getNoteTranslation(entry, lang === "es" ? "en" : "es");
+const otherLang = lang === "es" ? "en" : "es";
+const translation = await getNoteTranslation(entry, otherLang);
+// Sin traducción: el selector lleva al índice del otro idioma (o a su portada), sin declarar hreflang.
+const otherIndex = (await getNotes(otherLang)).length > 0 ? localizePath("/notas/", otherLang) : null;
+const seo = {
+	image: `/og-notes-${lang}.png`,
+	imageAlt: t(lang, "og.notesAlt"),
+	article: { headline: data.title, published: data.pubDate, modified: data.updatedDate, tags: data.tags },
+};
 const { Content } = await render(entry);
 ---
 
@@ -22,6 +30,8 @@ const { Content } = await render(entry);
 	title={`${data.title} · ${t(lang, "note.titleSuffix")}`}
 	description={data.description}
 	alternateHref={translation ? notePath(translation) : null}
+	languageHref={translation ? undefined : otherIndex}
+	seo={seo}
 >
 	<link
 		slot="head"
