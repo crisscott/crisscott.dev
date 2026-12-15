@@ -228,6 +228,61 @@ Descartadas:
 - **B, cabecera en dos columnas** (`1e1724b8776b45be91691317ffd8d385`): el stack se aprieta en tres renglones y en móvil acaba igual que A.
 - **C, barra lateral fija** (`d72f25c40acd4baba6f4d0be46255a62`): obliga a decidir dónde va la barra en móvil y aleja las métricas del texto de la cabecera.
 
+## Blog
+
+Elegido por Cristopher en T003 de v3.2.0 (`specs/004-blog-hub/`). Las tres piezas comparten la misma fila de nota y la misma columna.
+
+### Índice de notas: B, filas editoriales
+
+Pantalla `0e6f9edc01f543fc9907b666ec9e4f18` en Stitch; móvil `1a0422a696e0487183e12c4344c8539a`. Sirve para `/notas/` y `/en/notes/`.
+
+- **Cabecera**:
+  - etiqueta `label` en `accent` ("Notas técnicas");
+  - título en `display`;
+  - introducción en `body-lg` y `muted`;
+  - enlace secundario "RSS" a la derecha del título.
+- **Etiquetas**: chips en JetBrains Mono con su número, por ejemplo "IA (2)". Enlazan a su página, en orden de más a menos notas.
+- **Lista**: filas sin tarjeta, separadas por `border`. En escritorio la fecha y el tiempo de lectura van en una columna mono a la izquierda; en móvil van arriba del título. Después vienen el título (enlace), la descripción en `muted` y las etiquetas.
+
+### Nota: C, columna estrecha
+
+Pantalla `106be1679c6d4c4898c1d01395f71787`; móvil `908ef1d7068f4387953f830efc584c32`.
+
+- **Cabecera**:
+  - enlace "← Notas";
+  - fecha y tiempo de lectura en mono;
+  - título en `display`;
+  - descripción;
+  - etiquetas enlazadas.
+- **Cuerpo**: la columna de 42rem. Los bloques de código se desplazan dentro de su caja.
+- **Al final**:
+  - "Notas relacionadas", una lista con divisores (título, fecha mono y etiquetas), que no se muestra si no hay;
+  - anterior y siguiente como dos cajas con borde, lado a lado en escritorio y apiladas en móvil. Si falta una, la caja no se dibuja.
+
+### Etiqueta: A, con las filas del índice
+
+Pantalla `3e25cf3ca89f40f782b35af6d18d4c73`; móvil `57ac38b38e294972b10f9facfeaa7612`. Sirve para `/notas/etiquetas/<slug>/` y `/en/notes/tags/<slug>/`.
+
+- **Cabecera**:
+  - enlace "← Todas las notas";
+  - etiqueta `label` "Etiqueta";
+  - nombre en `display`;
+  - número de notas en mono.
+- **Lista**: las mismas filas del índice. La etiqueta actual se resalta (borde y texto `accent`), y "Otras etiquetas" va debajo con sus números.
+
+### Ajustes al pasarlo al sitio
+
+- El logotipo conserva el punto antes del nombre. Las fechas usan el formato largo del sitio, y el footer y la versión salen del sitio, no de la maqueta.
+- El código de las maquetas es de relleno; los colores del código son los de "Resaltado de código".
+
+### Descartadas
+
+- **Índice A, tarjetas** (`44734e4303ae4ca7b1404de8ebb5f253`): mucho borde para tres notas; las filas se leen más rápido.
+- **Índice C, barra lateral de etiquetas** (`b0c7ed786d0c40ea9ca4131bec690621`): en móvil la barra acaba arriba o abajo de todas formas.
+- **Nota A, una columna con tarjetas al final** (`6e972ad3018c4c789e9ce8ff33ea77c1`): las relacionadas compiten con el artículo.
+- **Nota B, riel lateral** (`ed5795fcec87480cb842cc3592f2d027`): separa fecha y etiquetas del título y en móvil se pierde.
+- **Etiqueta B, filas con barra lateral** (`dbd3fbfe6c46426183952c76dd1e5a9d`): con dos notas la barra queda vacía a media página.
+
 ## Recursos de marca
 
 Las fuentes son SVG en `design/brand/`, con los hex de la paleta oscura y las fuentes de Fontsource cargadas con `@font-face` desde `node_modules` (por eso se exportan desde la raíz del repo, después de `pnpm install`).
