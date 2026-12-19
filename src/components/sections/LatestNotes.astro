@@ -1,0 +1,50 @@
+---
+// Últimas notas en la portada (identity.md › Portada, variante C): la más reciente destacada y las dos
+// siguientes en columnas. Sin notas en el idioma, la sección no se muestra (data-model.md › Sección de portada).
+import NoteRow from "@/components/notes/NoteRow.astro";
+import { localizePath, t, type Lang } from "@/i18n/utils";
+import { getNotes } from "@/lib/notes";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [featured, ...rest] = (await getNotes(lang)).slice(0, 3);
+---
+
+{
+	featured && (
+		<section id="latest-notes" aria-labelledby="latest-notes-title" class="container-page pt-10 pb-12 md:pt-12 md:pb-16">
+			<div class="flex flex-col gap-3 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
+				<h2 id="latest-notes-title" class="text-h2">
+					{t(lang, "home.latestNotes")}
+				</h2>
+				<a
+					href={localizePath("/notas/", lang)}
+					class="shrink-0 font-semibold text-link underline-offset-4 hover:underline"
+				>
+					{t(lang, "home.allNotes")} <span aria-hidden="true">→</span>
+				</a>
+			</div>
+			<div class="pt-6 pb-8 md:pt-8 md:pb-10">
+				<NoteRow note={featured} headingLevel={3} variant="stacked" featured />
+			</div>
+			{rest.length > 0 && (
+				<ul class="grid border-t border-border md:grid-cols-2">
+					{rest.map((note, i) => (
+						<li
+							class:list={[
+								"py-8",
+								i > 0 && "border-t border-border md:border-t-0 md:border-l md:pl-8",
+								i === 0 && rest.length > 1 && "md:pr-8",
+							]}
+						>
+							<NoteRow note={note} headingLevel={3} variant="stacked" />
+						</li>
+					))}
+				</ul>
+			)}
+		</section>
+	)
+}

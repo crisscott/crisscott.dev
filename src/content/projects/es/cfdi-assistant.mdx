@@ -19,6 +19,15 @@ metrics:
     label: Pruebas automatizadas en CI
   - value: "0"
     label: Datos enviados a la red sin API key
+terminal:
+  command: cfdi validate retencion.xml
+  output: |-
+    retencion.xml: INVÁLIDO (1 error, 0 avisos)
+
+      [error] IMP-002  …/cfdi:Retencion/@Importe
+        La retención del comprobante en …/cfdi:Retencion/@Importe (90.00) no es igual a la suma
+        redondeada de las retenciones de los conceptos con el mismo impuesto (100.00).
+        Referencia: Anexo 20, nodo Comprobante/Impuestos/Retenciones/Retencion
 order: 1
 lang: es
 translationKey: cfdi-assistant

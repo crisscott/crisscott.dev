@@ -1,0 +1,67 @@
+---
+// Sobre mí (identity.md › Portada, variante A): a la izquierda estado, párrafo y CV; a la derecha experiencia,
+// formación en una línea y stack principal (data-model.md › Trabajo y Stack principal).
+import { Download } from "lucide-react";
+import Button from "@/components/ui/Button.astro";
+import Tag from "@/components/ui/Tag.astro";
+import { education, jobs } from "@/data/experience";
+import { mainStack } from "@/data/techStack";
+import { t, type Lang } from "@/i18n/utils";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const labelClass = "font-mono text-label text-muted";
+---
+
+<section id="about" aria-labelledby="about-title" class="container-page pt-12 pb-8 md:pt-16">
+	<div class="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+		<div class="flex flex-col items-start gap-5">
+			<Tag status pill>{t(lang, "about.status")}</Tag>
+			<h2 id="about-title" class="text-h2">{t(lang, "about.heading")}</h2>
+			<p class="text-body-lg text-muted">{t(lang, "about.intro")}</p>
+			<Button href="/cv.pdf" variant="secondary" hreflang="es" class="mt-1">
+				<Download size={18} aria-hidden="true" />
+				{t(lang, "cv.download")}
+			</Button>
+		</div>
+
+		<div class="flex flex-col divide-y divide-border self-start rounded-lg border border-border bg-surface">
+			<div class="flex flex-col gap-4 p-6">
+				<h3 class={labelClass}>{t(lang, "about.experience")}</h3>
+				<ol class="flex flex-col divide-y divide-border">
+					{
+						jobs.map((job) => (
+							<li class="flex flex-col gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+								<p class="font-medium">
+									{job.role[lang]} <span aria-hidden="true">·</span> {job.company}
+								</p>
+								<p class="shrink-0 font-mono text-label text-muted">
+									<time datetime={job.start}>{job.period[lang]}</time>
+								</p>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+			<div class="flex flex-col gap-2 p-6">
+				<h3 class={labelClass}>{t(lang, "about.education")}</h3>
+				<p>{education.degree[lang]}</p>
+			</div>
+			<div class="flex flex-col gap-3 p-6">
+				<h3 class={labelClass}>{t(lang, "about.stack")}</h3>
+				<ul class="flex flex-wrap gap-2" aria-label={t(lang, "about.stack")}>
+					{
+						mainStack.map((item) => (
+							<li>
+								<Tag>{item}</Tag>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
