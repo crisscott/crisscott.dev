@@ -85,7 +85,7 @@ description: "Tareas de la versión v3.3.0: portada centrada en notas y proyecto
   Cristopher elige una variante de cada pieza. Después se genera la versión móvil de cada una, hasta que la apruebe. Se registran en `docs/design/identity.md` › "Portada".
 
   Resultado (2026-12-18): Últimas notas C (destacada y dos columnas), Proyectos C (tarjeta con terminal, con la salida real del README del Asistente CFDI) y Sobre mí A (dos columnas y franja de contacto), con sus móviles y el párrafo aprobado.
-- [ ] T005 [US1] Últimas notas y proyectos según T004 (FR-001, SC-001, SC-002; contracts/home.md):
+- [x] T005 [US1] Últimas notas y proyectos según T004 (FR-001, SC-001, SC-002; contracts/home.md):
   - `src/components/sections/LatestNotes.astro` (nuevo, `id="latest-notes"`): data-model.md › Nota reciente, con la nota más reciente destacada y las dos siguientes en columnas (variante C, así que no reutiliza `NoteRow` tal cual); no se renderiza si el idioma no tiene notas (data-model.md › Sección de portada.visible).
   - `src/components/sections/FeaturedProjects.astro`: tarjeta con la terminal de la variante C.
   - `src/pages/index.astro` y `src/pages/en/index.astro`: orden de data-model.md › Sección de portada.
