@@ -11,9 +11,9 @@ Las reglas que rigen todas las versiones están en la constitución (`.specify/m
 | 003 | [`003-public-projects`](003-public-projects/spec.md) | v3.1.0 | Los casos de estudio pasan a "Proyectos" y solo se muestra trabajo con repo público | Publicada |
 | 004 | [`004-blog-hub`](004-blog-hub/spec.md) | v3.2.0 | El blog se vuelve sección principal: etiquetas, tiempo de lectura y páginas de nota rediseñadas | Publicada |
 | 005 | [`005-home-refocus`](005-home-refocus/spec.md) | v3.3.0 | La portada se reorganiza alrededor de notas y proyectos | Publicada |
-| 006 | [`006-ethical-ads`](006-ethical-ads/spec.md) | v3.4.0 | Un anuncio no invasivo de EthicalAds en las notas | Spec escrita |
+| 006 | [`006-ethical-ads`](006-ethical-ads/spec.md) | v3.4.0 | Un anuncio no invasivo de EthicalAds en las notas | En espera |
 
-**Estados**: "Spec escrita" → "Aprobada" (spec revisada) → "En curso" (rama de la versión abierta) → "Publicada" (fusionada en `main` y con su tag `vX.Y.Z`). Una versión no cuenta como publicada hasta que su tag existe.
+**Estados**: "Spec escrita" → "Aprobada" (spec revisada) → "En curso" (rama de la versión abierta) → "Publicada" (fusionada en `main` y con su tag `vX.Y.Z`). Una versión no cuenta como publicada hasta que su tag existe. "En espera" es una spec detenida por una condición externa, anotada en su `spec.md`.
 
 ## Historial previo a Spec Kit
 
