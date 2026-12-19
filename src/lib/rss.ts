@@ -6,10 +6,13 @@ import { getNotes, notePath } from "@/lib/notes";
 export async function notesFeed(lang: Lang, site: URL | undefined): Promise<Response> {
 	if (!site) throw new Error("Falta `site` en astro.config.mjs: el RSS necesita URLs absolutas.");
 	const notes = await getNotes(lang);
+	// Enlace a sí mismo que pide el validador de feeds del W3C (`atom:link rel="self"`).
+	const self = new URL(lang === "es" ? "/rss.xml" : "/en/rss.xml", site).href;
 	return rss({
 		title: t(lang, "notes.rssTitle"),
 		description: t(lang, "notes.description"),
 		site,
+		xmlns: { atom: "http://www.w3.org/2005/Atom" },
 		items: notes.map((note) => ({
 			title: note.data.title,
 			description: note.data.description,
@@ -17,7 +20,7 @@ export async function notesFeed(lang: Lang, site: URL | undefined): Promise<Resp
 			link: notePath(note),
 			categories: note.data.tags,
 		})),
-		customData: `<language>${lang === "es" ? "es-MX" : "en-US"}</language>`,
+		customData: `<language>${lang === "es" ? "es-MX" : "en-US"}</language><atom:link href="${self}" rel="self" type="application/rss+xml"/>`,
 	});
 }
 

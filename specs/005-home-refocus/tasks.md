@@ -114,7 +114,7 @@ description: "Tareas de la versión v3.3.0: portada centrada en notas y proyecto
 
 ## Fase 4: Publicación
 
-- [ ] T007 Preparar el PR final de `005-home-refocus` a `main` (pasos de "Publicar una versión" en `AGENTS.md`):
+- [x] T007 Preparar el PR final de `005-home-refocus` a `main` (pasos de "Publicar una versión" en `AGENTS.md`):
   1. Recorrer los pasos 1 a 6 de `quickstart.md` y obtener la aprobación de Cristopher de las 8 combinaciones.
   2. Lighthouse móvil sobre `/` y `/en/` (paso 7, SC-004).
   3. Publicar la versión:
