@@ -77,15 +77,17 @@ description: "Tareas de la versión v3.3.0: portada centrada en notas y proyecto
   - `src/i18n/{es,en}.ts`: textos aprobados (`hero.*`, `home.title`, `home.description`, `og.alt`); borrar `hero.ctaContact`, `hero.status` (pasa a `about.status` en T006, que la recrea) y `hero.domains` si el diseño la quita.
   - `design/brand/og-{es,en}.svg` con el titular nuevo y sin píldora, exportadas a `public/og-{es,en}.png` con el comando de `identity.md` › Recursos de marca. Actualizar su descripción ahí.
   - Verificar el paso 4.2 de `quickstart.md`. El paso 5 (SC-002) se cierra en T005, cuando exista la sección de notas.
-- [ ] T004 [US1] [US2] Diseñar en Stitch las otras tres piezas (FR-004; research.md §2, §5 y §9), cada una en su generación, en escritorio, tema oscuro y con como máximo 3 variantes:
+- [x] T004 [US1] [US2] Diseñar en Stitch las otras tres piezas (FR-004; research.md §2, §5 y §9), cada una en su generación, en escritorio, tema oscuro y con como máximo 3 variantes:
   1. **Últimas notas**: 3 notas (fecha, tiempo de lectura, título, descripción, etiquetas) y "Todas las notas", partiendo de la fila del índice de notas.
   2. **Proyectos**: con 1 proyecto (el caso de hoy) y enlace a todos.
   3. **Sobre mí con contacto**: párrafo, "Disponible para proyectos", experiencia resumida (empresa, puesto y periodo), formación en una línea, stack principal, CV; y contacto con email, LinkedIn, GitHub y CV.
 
   Cristopher elige una variante de cada pieza. Después se genera la versión móvil de cada una, hasta que la apruebe. Se registran en `docs/design/identity.md` › "Portada".
+
+  Resultado (2026-12-18): Últimas notas C (destacada y dos columnas), Proyectos C (tarjeta con terminal, con la salida real del README del Asistente CFDI) y Sobre mí A (dos columnas y franja de contacto), con sus móviles y el párrafo aprobado.
 - [ ] T005 [US1] Últimas notas y proyectos según T004 (FR-001, SC-001, SC-002; contracts/home.md):
-  - `src/components/sections/LatestNotes.astro` (nuevo, `id="latest-notes"`): data-model.md › Nota reciente, con `NoteRow`; no se renderiza si el idioma no tiene notas (data-model.md › Sección de portada.visible).
-  - `src/components/sections/FeaturedProjects.astro`: ajustes del diseño.
+  - `src/components/sections/LatestNotes.astro` (nuevo, `id="latest-notes"`): data-model.md › Nota reciente, con la nota más reciente destacada y las dos siguientes en columnas (variante C, así que no reutiliza `NoteRow` tal cual); no se renderiza si el idioma no tiene notas (data-model.md › Sección de portada.visible).
+  - `src/components/sections/FeaturedProjects.astro`: tarjeta con la terminal de la variante C.
   - `src/pages/index.astro` y `src/pages/en/index.astro`: orden de data-model.md › Sección de portada.
   - Claves i18n nuevas en ES y EN.
   - Verificar los pasos 2, 4.1 a 4.4 y 5 de `quickstart.md`.

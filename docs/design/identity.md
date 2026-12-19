@@ -288,7 +288,7 @@ Pantalla `3e25cf3ca89f40f782b35af6d18d4c73`; móvil `57ac38b38e294972b10f9facfea
 
 ## Portada
 
-Elegida por Cristopher en T002 de v3.3.0 (`specs/005-home-refocus/`). Orden de secciones: hero, últimas notas, proyectos, sobre mí y contacto.
+Elegida por Cristopher en T002 y T004 de v3.3.0 (`specs/005-home-refocus/`). Orden de secciones: hero, últimas notas, proyectos, sobre mí y contacto.
 
 ### Hero: A, compacto
 
@@ -299,12 +299,45 @@ Textos aprobados el 2026-12-15:
 - ES: "Notas técnicas y proyectos abiertos sobre IA y software empresarial." y "Soy Cristopher Scott, desarrollador fullstack. Escribo lo que aprendo construyendo software con agentes de IA y publico herramientas que puedes instalar y usar."
 - EN: "Technical notes and open-source projects on AI and enterprise software." y "I'm Cristopher Scott, a full-stack developer. I write about what I learn building software with AI agents and publish tools you can install and use."
 
-Ajustes al pasarlo al sitio: la fila de "Últimas notas" de la maqueta es de relleno; su diseño sale de su propia ronda (T004). En móvil, la maqueta la muestra como tarjeta.
+Ajustes al pasarlo al sitio: la fila de "Últimas notas" de la maqueta es de relleno; su diseño es el de abajo.
+
+### Últimas notas: C, destacada y dos columnas
+
+Pantalla `e902f371636d4c5d95432ca2ff2b0155` en Stitch; móvil (junto con Proyectos) `c487870e61bf42ceab7516d5b2008e09`. Elegida el 2026-12-18.
+
+- Encabezado: `h2` "Últimas notas" y a la derecha el enlace "Todas las notas →" (en móvil, debajo del título).
+- La nota más reciente va destacada: fecha y lectura en mono, título grande (`text-display-sm`), descripción y etiquetas.
+- Las dos siguientes van en dos columnas separadas por un borde de 1 px; en móvil se apilan en una columna.
+- Con una sola nota solo se ve la destacada; sin notas en el idioma, la sección no se muestra.
+
+### Proyectos: C, tarjeta con terminal
+
+Pantalla corregida `f3c2c47ee6944e5fabc873185c3306cb` (sale de `bf2cdf11236143fc9ef2d24ce012e67f`). Elegida el 2026-12-18.
+
+- Tarjeta ancha: a la izquierda estado, título, resumen, stack y enlaces; a la derecha una terminal plana (`surface`, borde de 1 px, radio 8 px, barra con tres puntos grises). En móvil la terminal va debajo de los enlaces.
+- La terminal muestra la salida de ejemplo del README del Asistente CFDI (`cfdi validate retencion.xml` → `INVÁLIDO` → `[error] IMP-002`), no texto inventado. `INVÁLIDO` y `[error]` en `signal`, el código en `link`, el resto en `muted`. Nada de rojo.
+- Al pasarlo al sitio la terminal lleva `overflow-x-auto`: en la maqueta las líneas largas se cortan.
+
+### Sobre mí y contacto: A, dos columnas y franja de contacto
+
+Pantalla `50674933a04d4c829bb6d08bf1770ead`; móvil `5dd6fcf5a6e743368cf722a589a39470`. Elegida el 2026-12-18.
+
+- "Sobre mí": a la izquierda la pastilla de estado, el `h2`, el párrafo y "Descargar CV"; a la derecha una tarjeta con experiencia (puesto · empresa y periodo), formación en una línea y stack principal en chips. En móvil, una columna y el periodo debajo del puesto.
+- "Hablemos" va en su propia tarjeta debajo, con el correo como botón principal, el CV y los enlaces a LinkedIn y GitHub. En móvil los botones ocupan todo el ancho.
+- En las maquetas móviles los botones salieron en mono; en el sitio se usan los `Button` de siempre, en Geist.
+
+Párrafo aprobado el 2026-12-18:
+
+- ES: "Soy desarrollador fullstack con más de 7 años integrando sistemas empresariales: puntos de venta, ERP, facturación electrónica (CFDI) y plataformas de delivery. Hoy uso agentes de IA en todo el ciclo de desarrollo y escribo aquí lo que aprendo."
+- EN: "I'm a full-stack developer with more than 7 years of experience integrating enterprise systems: point of sale, ERP, electronic invoicing (CFDI) and delivery platforms. Today I use AI agents across the whole development cycle and write here about what I learn."
 
 ### Descartadas
 
 - **Hero B, alineado a la izquierda con red densa a la derecha** (`4b7a8dcaf43143f0bf2d2171e16602c7`): la red compite con el titular y el texto queda fuera del contenedor de las otras secciones.
 - **Hero C, dos columnas con la nota más reciente** (`079a204bbd214c66a98ad4ee574c89ee`): repite la misma nota justo arriba de "Últimas notas".
+- **Últimas notas A, filas del índice** (`2e8d23fee69442aa90f162fdaaf0c6a5`) y **B, lista compacta** (`aadbe63fbd1040499d09d921a4b63fde`).
+- **Proyectos A, tarjeta ancha** (`f9ffcab12d4644d1af03d0fec716343c`) y **B, fila editorial** (`7a9c07b4fa3c4bf18c32aed804969a83`).
+- **Sobre mí B** (`5b70ccf50547407db6e0e4b39dba35f3`): salió casi idéntica a A. **C, una sola tarjeta** (`f26f71f639cf4d1a8b407de6e19e9093`): junta dos secciones distintas.
 
 ## Recursos de marca
 
@@ -371,9 +404,10 @@ Proyecto: `crisscott.dev v3` (`projects/17685696584201812217`).
 | T004, derivadas (2026-12-11) | `b3a84b9c…` hero móvil (375 px, texto alineado a la izquierda), `c591ca2a…` hero en tema claro | **Aprobadas** el 2026-12-11. En móvil el texto va alineado a la izquierda. |
 | T004, hoja de componentes (2026-12-11) | En dos pantallas por tema. Oscuro: `41a0bf66…` "Componentes 1 · Controles" (navbar, botones, etiquetas, enlaces, footer) y `a957d6e8…` "Componentes 2 · Contenido" (tarjetas y bloque de artículo). Claro: `c618f2c0…` "Componentes 2 · Contenido (claro)"; "Componentes 1 · Controles (claro)" pedida, la solicitud expiró antes de devolver la pantalla. La primera petición de hoja completa en oscuro también expiró y no apareció. | **Aprobada** el 2026-12-11. "Componentes 1 · Controles (claro)" no llegó a aparecer en el proyecto; sus valores salen de la paleta clara, ya aprobada con el hero claro y "Componentes 2 · Contenido (claro)". |
 | 005 T002, hero (2026-12-15) | `d7327598…` A compacto, `4b7a8dca…` B a la izquierda, `079a204b…` C dos columnas; móvil de A `2fedf847…` | **A aprobada** el 2026-12-15, con su móvil y los textos. B y C descartadas (ver "Portada"). |
+| 005 T004, secciones de la portada (2026-12-18) | Últimas notas `2e8d23fe…` A, `aadbe63f…` B, `e902f371…` C; Proyectos `f9ffcab1…` A, `7a9c07b4…` B, `bf2cdf11…` C (corregida en `f3c2c47e…` con la salida real); Sobre mí `50674933…` A, `5b70ccf5…` B, `f26f71f6…` C; móviles `c487870e…` y `5dd6fcf5…` | **Notas C, Proyectos C y Sobre mí A aprobadas** el 2026-12-18, con sus móviles y el párrafo de "Sobre mí" (ver "Portada"). |
 
 Las rondas siguientes y las pantallas aprobadas se agregan aquí.
 
 ### Ideas para otras secciones
 
-- **Terminal de agente** (pedida por Cristopher para otra sección, no para el hero): una ventana de terminal plana (`surface`, borde de 1 px, radio 8 px, barra con tres puntos grises) que muestra en JetBrains Mono el registro breve de un agente, por ejemplo `$ agent run --target erp`, `✓ conectado a POS`, `✓ CFDI timbrado`, `→ sincronizando delivery…`, con las palomitas en verde y un punto café. Candidata para "Cómo trabajo" o para la página de un caso. Referencia visual: la pantalla `3ed60572…` ("Portada - Variante Terminal"). Se ajusta en Stitch como pieza aparte cuando toque esa sección; no entra en v3.0.0 salvo que se agregue a sus tareas.
+- **Terminal de agente** (pedida por Cristopher para otra sección, no para el hero): una ventana de terminal plana (`surface`, borde de 1 px, radio 8 px, barra con tres puntos grises) que muestra en JetBrains Mono el registro breve de un agente, por ejemplo `$ agent run --target erp`, `✓ conectado a POS`, `✓ CFDI timbrado`, `→ sincronizando delivery…`, con las palomitas en verde y un punto café. Candidata para "Cómo trabajo" o para la página de un caso. Referencia visual: la pantalla `3ed60572…` ("Portada - Variante Terminal"). Se ajusta en Stitch como pieza aparte cuando toque esa sección; no entra en v3.0.0 salvo que se agregue a sus tareas. En v3.3.0 se usa en la tarjeta de Proyectos de la portada, con la salida real del Asistente CFDI (ver "Portada").
