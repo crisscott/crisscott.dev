@@ -10,7 +10,7 @@ Las reglas que rigen todas las versiones están en la constitución (`.specify/m
 | 002 | [`002-visual-identity`](002-visual-identity/spec.md) | v3.0.0 | Identidad visual nueva en verde pasto y café, diseñada en Stitch y aplicada a tokens y layout | Publicada |
 | 003 | [`003-public-projects`](003-public-projects/spec.md) | v3.1.0 | Los casos de estudio pasan a "Proyectos" y solo se muestra trabajo con repo público | Publicada |
 | 004 | [`004-blog-hub`](004-blog-hub/spec.md) | v3.2.0 | El blog se vuelve sección principal: etiquetas, tiempo de lectura y páginas de nota rediseñadas | Publicada |
-| 005 | [`005-home-refocus`](005-home-refocus/spec.md) | v3.3.0 | La portada se reorganiza alrededor de notas y proyectos | En curso |
+| 005 | [`005-home-refocus`](005-home-refocus/spec.md) | v3.3.0 | La portada se reorganiza alrededor de notas y proyectos | Publicada |
 | 006 | [`006-ethical-ads`](006-ethical-ads/spec.md) | v3.4.0 | Un anuncio no invasivo de EthicalAds en las notas | Spec escrita |
 
 **Estados**: "Spec escrita" → "Aprobada" (spec revisada) → "En curso" (rama de la versión abierta) → "Publicada" (fusionada en `main` y con su tag `vX.Y.Z`). Una versión no cuenta como publicada hasta que su tag existe.
