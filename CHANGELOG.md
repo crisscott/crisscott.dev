@@ -6,6 +6,8 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.0] - 2026-12-18
+
 ### Agregado
 
 - La portada muestra las tres notas más recientes después del hero: la última destacada y las otras dos en columnas, con enlace a todas las notas. En inglés la sección no aparece mientras no haya notas.
@@ -122,7 +124,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.2.0...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.0...HEAD
+[3.3.0]: https://github.com/crisscott/crisscott.dev/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/crisscott/crisscott.dev/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/crisscott/crisscott.dev/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/crisscott/crisscott.dev/compare/v2.2.0...v3.0.0
