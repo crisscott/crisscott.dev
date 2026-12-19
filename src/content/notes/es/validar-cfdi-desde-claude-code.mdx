@@ -2,6 +2,7 @@
 title: Validar facturas CFDI desde Claude Code con un servidor MCP
 description: Cómo instalar el Asistente CFDI, validar una factura desde la terminal y conectarlo a Claude Code, Claude Desktop o Codex para que el agente revise y explique los errores.
 pubDate: 2026-12-15T16:00:00Z
+updatedDate: 2026-12-19
 tags: [MCP, CFDI, Claude Code, Java]
 lang: es
 translationKey: validate-cfdi-from-claude-code
@@ -26,7 +27,7 @@ shasum -a 256 -c SHA256SUMS
 ## 1. Validar desde la terminal
 
 ```sh
-java -jar cfdi-0.4.0.jar validate factura.xml
+java -jar cfdi-0.9.0.jar validate factura.xml
 ```
 
 La salida da el veredicto y, por cada hallazgo, un código estable (por ejemplo `IMP-002`), la ruta del nodo, un mensaje fijo y la referencia al Anexo 20. Sin API key no sale nada de tu equipo: la validación es completa y local.
@@ -40,7 +41,7 @@ Los códigos de salida (`0` válido, `1` inválido, `2` error de uso o de lectur
 
 ```sh
 for f in facturas/*.xml; do
-  java -jar cfdi-0.4.0.jar validate "$f" --format json > "${f%.xml}.json" || echo "Revisar: $f"
+  java -jar cfdi-0.9.0.jar validate "$f" --format json > "${f%.xml}.json" || echo "Revisar: $f"
 done
 ```
 
@@ -49,7 +50,7 @@ done
 El servidor MCP expone la misma validación como herramientas que el agente puede llamar. Se agrega con una línea; usa la ruta **absoluta** del jar:
 
 ```sh
-claude mcp add cfdi -- java -jar /ruta/absoluta/cfdi-mcp-server-0.4.0.jar
+claude mcp add cfdi -- java -jar /ruta/absoluta/cfdi-mcp-server-0.9.0.jar
 ```
 
 Agrega `--scope user` si lo quieres en todos tus proyectos, y revisa que esté conectado con `claude mcp list` o con `/mcp` dentro de Claude Code.
@@ -78,7 +79,7 @@ En Claude Desktop (`claude_desktop_config.json`):
   "mcpServers": {
     "cfdi": {
       "command": "java",
-      "args": ["-jar", "/ruta/absoluta/cfdi-mcp-server-0.4.0.jar"]
+      "args": ["-jar", "/ruta/absoluta/cfdi-mcp-server-0.9.0.jar"]
     }
   }
 }
@@ -89,7 +90,7 @@ En Codex (`~/.codex/config.toml`):
 ```toml
 [mcp_servers.cfdi]
 command = "java"
-args = ["-jar", "/ruta/absoluta/cfdi-mcp-server-0.4.0.jar"]
+args = ["-jar", "/ruta/absoluta/cfdi-mcp-server-0.9.0.jar"]
 ```
 
 ## ¿Y la IA del propio servidor?

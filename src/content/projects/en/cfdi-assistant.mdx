@@ -1,10 +1,10 @@
 ---
 title: CFDI Assistant
-summary: Validates Mexican CFDI 4.0 e-invoices and explains each error in plain language. It runs in the terminal or as an MCP server for agents such as Claude Code; the AI only explains and never decides whether an invoice is valid.
+summary: Validates Mexican CFDI 4.0 e-invoices, including the payments, payroll, foreign trade and Carta Porte (goods transport) complements, and explains each error in plain language. It runs in the terminal or as an MCP server for agents such as Claude Code; the AI only explains and never decides whether an invoice is valid.
 repo: https://github.com/crisscott/cfdi-assistant
 release:
-  label: Release v0.4.0
-  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.4.0
+  label: Release v0.9.0
+  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.9.0
 demo:
   label: Demo from Claude Code
   href: https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md
@@ -13,9 +13,9 @@ status: active
 stack: [Java 25, Maven, Saxon-HE, Jackson, picocli, MCP Java SDK, JUnit, GitHub Actions]
 aiRole: feature
 metrics:
-  - value: "77"
-    label: Finding codes, each with its Annex 20 reference
-  - value: "758"
+  - value: "257"
+    label: Finding codes, each with its official reference
+  - value: "1,902"
     label: Automated tests in CI
   - value: "0"
     label: Data sent over the network without an API key
@@ -42,13 +42,15 @@ Every e-invoice in Mexico is a CFDI: an XML file that must match the SAT schema,
 
 CFDI Assistant gives a **deterministic** verdict (valid or invalid, with a stable code per finding, such as `IMP-002`) and, if you want, a plain-language explanation written by Claude. It checks secure XML parsing, the official XSD schemas, the cadena original, the seal and certificate, totals, taxes, catalogs, comprobante type, currency, foreign receivers, customs numbers and global invoices.
 
+It also validates four complements: payments 2.0, payroll 1.2, foreign trade 2.0 and Carta Porte 3.1, including addresses in Mexico against the SAT neighborhood and postal code catalogs.
+
 ## Try it
 
 You need **Java 25** or later. Download `cfdi-<version>.jar` from the [latest release](https://github.com/crisscott/cfdi-assistant/releases/latest) and check it with `SHA256SUMS`:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-java -jar cfdi-0.4.0.jar validate invoice.xml --lang en
+java -jar cfdi-0.9.0.jar validate invoice.xml --lang en
 ```
 
 Useful options:
@@ -56,14 +58,14 @@ Useful options:
 - `--format json` prints the full report.
 - Exit codes (`0` valid, `1` invalid, `2` usage error) work in scripts and CI.
 
-Without an API key it is fully functional and works offline. With `ANTHROPIC_API_KEY`, each finding gets an explanation and a fix suggestion; `--no-ai` turns it off.
+Without an API key it is fully functional and works offline. With `ANTHROPIC_API_KEY`, each finding gets an explanation and a fix suggestion, and the report adds a summary of the invoice; `--no-ai` turns it off.
 
 ## Use it from your agent (MCP)
 
 Also download `cfdi-mcp-server-<version>.jar` and add it to Claude Code:
 
 ```sh
-claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-0.4.0.jar
+claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-0.9.0.jar
 ```
 
 The server exposes two read-only tools, `validate_cfdi` and `explain_code`. It works the same way in Claude Desktop and Codex; the settings for each are in the [README](https://github.com/crisscott/cfdi-assistant#servidor-mcp). Then ask the agent something like: *"Validate /path/invoice.xml with validate_cfdi and explain the errors"*.
@@ -87,12 +89,12 @@ The server exposes two read-only tools, `validate_cfdi` and `explain_code`. It w
 
 The AI **explains, it doesn't decide**. The verdict and findings come from deterministic validation; a test with a "hostile" mock model, which declares the invoice valid and invents findings, checks that the result is identical with or without AI. If the API fails or times out, the report is still delivered with the fixed messages.
 
-Claude only receives the findings and the tag of the affected node; **never** the full CFDI, the seal, the certificate or the stamp. In the MCP server the AI is off by default, because the calling agent already explains the report.
+Claude receives the findings, the tag of each affected node and, for the summary, the type, date, currency, payment method, amounts and line items; **never** the full CFDI, the seal, the certificate or the stamp. In the MCP server the AI is off by default, because the calling agent already explains the report.
 
 ## What it doesn't do
 
-It doesn't stamp invoices, talk to PACs or the SAT, or check an invoice's status, and it stores nothing. It only uses public SAT information and test data.
+It doesn't stamp invoices, talk to PACs or the SAT, or check an invoice's status, and it doesn't store CFDIs. It also doesn't validate other complements (it warns when it finds one) or anything that needs information the SAT doesn't publish, such as the list of registered tax IDs. It only uses public SAT information and test data.
 
 ## How it was built
 
-With spec-driven development (GitHub Spec Kit): each version has its spec, its plan and one PR per task, and every SAT rule was checked against the official Annex 20 text and catalogs. AI agents implemented; I reviewed every change.
+With spec-driven development (GitHub Spec Kit): each version has its spec, its plan and one PR per task, and the rules were checked against official SAT documents: Annex 20, the catalogs, and the complements' standards and error matrices. AI agents implemented; I reviewed every change.

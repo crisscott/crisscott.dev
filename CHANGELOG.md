@@ -6,6 +6,10 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+### Cambiado
+
+- La página del Asistente CFDI corresponde a su release v0.9.0: complementos de pagos, nómina, comercio exterior y Carta Porte, cifras de códigos y pruebas, comandos y datos que se envían a la IA. La nota para validar CFDI desde Claude Code usa los jars 0.9.0.
+
 ## [3.3.1] - 2026-12-18
 
 ### Corregido
