@@ -10,14 +10,17 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 - La portada muestra las tres notas más recientes después del hero: la última destacada y las otras dos en columnas, con enlace a todas las notas. En inglés la sección no aparece mientras no haya notas.
 - La tarjeta del Asistente CFDI en la portada incluye un ejemplo real de su salida en la terminal.
+- Sección "Sobre mí" al final de la portada: un párrafo, la experiencia resumida, la formación, el stack principal y el CV. El menú agrega el enlace "Sobre mí".
 
 ### Cambiado
 
+- "Hablemos" pasa a una franja más compacta, con el correo, el CV y los enlaces a LinkedIn y GitHub.
 - La portada abre con un hero más corto que presenta el sitio como notas técnicas y proyectos abiertos, con los botones "Leer las notas" y "Ver proyectos". El título, la descripción y la imagen para compartir de la portada cuentan lo mismo.
 
 ### Eliminado
 
 - La portada deja las secciones "Qué hago", "Cómo trabajo con IA" y "Stack", y el menú deja el enlace "Cómo trabajo".
+- La línea de tiempo de "Experiencia" desaparece: su resumen pasa a "Sobre mí".
 
 ## [3.2.0] - 2026-12-15
 

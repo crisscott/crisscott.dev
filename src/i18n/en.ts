@@ -20,13 +20,12 @@ export const en: Record<UiKey, string> = {
 	"hero.ctaProjects": "See projects",
 	"hero.contactSubject": "Project from crisscott.dev",
 
-	"stack.backend": "Backend",
-	"stack.frontend": "Frontend",
-	"stack.data": "Databases",
-	"stack.ops": "Infrastructure and tooling",
-
-	"experience.heading": "Experience",
-	"experience.education": "Education",
+	"about.heading": "About me",
+	"about.status": "Available for projects",
+	"about.intro": "I’m a full-stack developer with more than 7 years of experience integrating enterprise systems: point of sale, ERP, electronic invoicing (CFDI) and delivery platforms. Today I use AI agents across the whole development cycle and write here about what I learn.",
+	"about.experience": "Experience",
+	"about.education": "Education",
+	"about.stack": "Main stack",
 
 	"contact.heading": "Let’s talk",
 	"contact.intro":
@@ -39,6 +38,7 @@ export const en: Record<UiKey, string> = {
 	"nav.label": "Main",
 	"nav.projects": "Projects",
 	"nav.notes": "Notes",
+	"nav.about": "About",
 	"nav.contact": "Contact",
 	"nav.openMenu": "Open menu",
 	"nav.closeMenu": "Close menu",

@@ -19,13 +19,12 @@ export const es = {
 	"hero.ctaProjects": "Ver proyectos",
 	"hero.contactSubject": "Proyecto desde crisscott.dev",
 
-	"stack.backend": "Backend",
-	"stack.frontend": "Frontend",
-	"stack.data": "Bases de datos",
-	"stack.ops": "Infraestructura y herramientas",
-
-	"experience.heading": "Experiencia",
-	"experience.education": "Formación",
+	"about.heading": "Sobre mí",
+	"about.status": "Disponible para proyectos",
+	"about.intro": "Soy desarrollador fullstack con más de 7 años integrando sistemas empresariales: puntos de venta, ERP, facturación electrónica (CFDI) y plataformas de delivery. Hoy uso agentes de IA en todo el ciclo de desarrollo y escribo aquí lo que aprendo.",
+	"about.experience": "Experiencia",
+	"about.education": "Formación",
+	"about.stack": "Stack principal",
 
 	"contact.heading": "Hablemos",
 	"contact.intro":
@@ -38,6 +37,7 @@ export const es = {
 	"nav.label": "Principal",
 	"nav.projects": "Proyectos",
 	"nav.notes": "Notas",
+	"nav.about": "Sobre mí",
 	"nav.contact": "Contacto",
 	"nav.openMenu": "Abrir menú",
 	"nav.closeMenu": "Cerrar menú",
