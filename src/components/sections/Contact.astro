@@ -1,5 +1,5 @@
 ---
-// Contacto (spec §4.2.7): email, LinkedIn, GitHub y CV. Sin teléfono (decisión #4).
+// Contacto (identity.md › Portada, variante A): franja con email, CV, LinkedIn y GitHub. Sin teléfono (decisión #4).
 import { Download, Mail } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/BrandIcons";
 import Button from "@/components/ui/Button.astro";
@@ -19,41 +19,45 @@ const links = [
 ];
 ---
 
-<section id="contact" aria-labelledby="contact-title" class="container-page py-16 md:py-24">
-	<div class="flex flex-col gap-8 rounded-xl border border-border bg-surface p-8 md:p-12">
-		<div class="flex max-w-2xl flex-col gap-4">
+<section id="contact" aria-labelledby="contact-title" class="container-page pt-8 pb-16 md:pb-24">
+	<div
+		class="flex flex-col gap-8 rounded-lg border border-border bg-surface p-5 sm:p-6 md:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12"
+	>
+		<div class="flex max-w-xl flex-col gap-3">
 			<h2 id="contact-title" class="text-h2">{t(lang, "contact.heading")}</h2>
-			<p class="text-body-lg text-muted">{t(lang, "contact.intro")}</p>
+			<p class="text-muted">{t(lang, "contact.intro")}</p>
 		</div>
 
-		<div class="flex flex-wrap items-center gap-3">
-			<Button href={mailto} class="max-w-full">
-				<Mail size={18} aria-hidden="true" className="shrink-0" />
-				{/* En pantallas angostas el correo no cabe en una línea: que se parta después de la @. */}
-				<span class="min-w-0">{emailUser}@<wbr />{emailDomain}</span>
-			</Button>
-			<Button href="/cv.pdf" variant="secondary" hreflang="es">
-				<Download size={18} aria-hidden="true" />
-				{t(lang, "cv.download")}
-			</Button>
-		</div>
+		<div class="flex flex-col gap-4 lg:items-end">
+			<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
+				<Button href={mailto} class="max-w-full px-4 sm:px-6">
+					<Mail size={18} aria-hidden="true" className="shrink-0" />
+					{/* En pantallas angostas el correo no cabe en una línea: que se parta después de la @. */}
+					<span class="min-w-0 text-sm sm:text-base">{emailUser}@<wbr />{emailDomain}</span>
+				</Button>
+				<Button href="/cv.pdf" variant="secondary" hreflang="es">
+					<Download size={18} aria-hidden="true" />
+					{t(lang, "cv.download")}
+				</Button>
+			</div>
 
-		<ul class="flex flex-wrap gap-x-8 gap-y-3" aria-label={t(lang, "contact.links")}>
-			{
-				links.map(({ href, label, Icon }) => (
-					<li>
-						<a
-							href={href}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex items-center gap-2 font-semibold text-text transition-colors hover:text-link"
-						>
-							<Icon size={18} aria-hidden="true" />
-							{label}
-						</a>
-					</li>
-				))
-			}
-		</ul>
+			<ul class="flex flex-wrap gap-x-6 gap-y-3" aria-label={t(lang, "contact.links")}>
+				{
+					links.map(({ href, label, Icon }) => (
+						<li>
+							<a
+								href={href}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex items-center gap-2 text-sm font-semibold text-muted transition-colors hover:text-link"
+							>
+								<Icon size={16} aria-hidden="true" />
+								{label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
 	</div>
 </section>

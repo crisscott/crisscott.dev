@@ -102,7 +102,7 @@ description: "Tareas de la versión v3.3.0: portada centrada en notas y proyecto
 
 **Prueba independiente**: pasos 4.5 a 4.7 de `quickstart.md`.
 
-- [ ] T006 [US2] Sobre mí y contacto según T004 (FR-003, FR-006, SC-003; research.md §5 y §6):
+- [x] T006 [US2] Sobre mí y contacto según T004 (FR-003, FR-006, SC-003; research.md §5 y §6):
   - `src/components/sections/About.astro` (nuevo, `id="about"`): párrafo (Cristopher lo aprueba), `about.status`, experiencia con data-model.md › Trabajo.`company`, Trabajo.`role` y Trabajo.`period`, formación en una línea, stack principal y CV.
   - `src/components/sections/Contact.astro`: ajustes del diseño.
   - Borrar `src/components/sections/Experience.astro` y sus claves `experience.*`. En `src/data/experience.ts`, quitar data-model.md › Trabajo.`summary`.
