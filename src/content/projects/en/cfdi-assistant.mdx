@@ -19,6 +19,15 @@ metrics:
     label: Automated tests in CI
   - value: "0"
     label: Data sent over the network without an API key
+terminal:
+  command: cfdi validate retencion.xml --lang en
+  output: |-
+    retencion.xml: INVALID (1 error, 0 warnings)
+
+      [error] IMP-002  …/cfdi:Retencion/@Importe
+        The comprobante withholding at …/cfdi:Retencion/@Importe (90.00) is not the rounded
+        sum of the conceptos' withholdings of the same tax (100.00).
+        Reference: Annex 20, Comprobante/Impuestos/Retenciones/Retencion node
 order: 1
 lang: en
 translationKey: cfdi-assistant

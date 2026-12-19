@@ -55,6 +55,8 @@ export const es = {
 	"home.title": "Cristopher Scott · Notas técnicas y proyectos abiertos",
 	"home.description": "Notas técnicas de Cristopher Scott sobre IA, agentes y software empresarial, y proyectos de código abierto que puedes instalar y usar.",
 
+	"home.latestNotes": "Últimas notas",
+	"home.allNotes": "Todas las notas",
 	"notes.title": "Notas · Cristopher Scott",
 	"notes.description": "Notas de Cristopher Scott sobre desarrollo de software con IA, agentes e integración de sistemas.",
 	"notes.heading": "Notas",
@@ -87,6 +89,7 @@ export const es = {
 	"projects.intro": "Herramientas públicas que puedes instalar y usar. Cada una tiene su repositorio, su licencia y una guía para probarla.",
 	"projects.homeIntro": "Herramientas públicas que puedes instalar y usar, con su código abierto.",
 	"projects.all": "Ver todos los proyectos",
+	"project.terminal": "Ejemplo en la terminal",
 	"projects.view": "Ver el proyecto",
 	"projects.repo": "Repositorio",
 	"projects.otherVersion": "Read in English",

@@ -6,6 +6,11 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+### Agregado
+
+- La portada muestra las tres notas más recientes después del hero: la última destacada y las otras dos en columnas, con enlace a todas las notas. En inglés la sección no aparece mientras no haya notas.
+- La tarjeta del Asistente CFDI en la portada incluye un ejemplo real de su salida en la terminal.
+
 ### Cambiado
 
 - La portada abre con un hero más corto que presenta el sitio como notas técnicas y proyectos abiertos, con los botones "Leer las notas" y "Ver proyectos". El título, la descripción y la imagen para compartir de la portada cuentan lo mismo.

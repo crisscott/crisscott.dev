@@ -56,6 +56,8 @@ export const en: Record<UiKey, string> = {
 	"home.title": "Cristopher Scott · Technical notes and open-source projects",
 	"home.description": "Technical notes by Cristopher Scott on AI, agents and enterprise software, plus open-source projects you can install and use.",
 
+	"home.latestNotes": "Latest notes",
+	"home.allNotes": "All notes",
 	"notes.title": "Notes · Cristopher Scott",
 	"notes.description": "Notes by Cristopher Scott on building software with AI, agents and systems integration.",
 	"notes.heading": "Notes",
@@ -88,6 +90,7 @@ export const en: Record<UiKey, string> = {
 	"projects.intro": "Public tools you can install and use. Each one has its repository, its license and a guide to try it.",
 	"projects.homeIntro": "Public tools you can install and use, with their source code open.",
 	"projects.all": "View all projects",
+	"project.terminal": "Terminal example",
 	"projects.view": "View the project",
 	"projects.repo": "Repository",
 	"projects.otherVersion": "Leer en español",

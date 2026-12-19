@@ -23,6 +23,8 @@ const projects = defineCollection({
 		aiRole: z.enum(["tool", "feature", "none"]),
 		/** Solo datos que se comprueban en el repo. */
 		metrics: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).default([]),
+		/** Ejemplo de uso para la tarjeta de la portada: salida real de la herramienta, copiada de su repo. */
+		terminal: z.object({ command: z.string().min(1), output: z.string().min(1) }).optional(),
 		/** Orden en el índice y en la portada (menor primero). */
 		order: z.number().int().default(100),
 		lang: z.enum(["es", "en"]),

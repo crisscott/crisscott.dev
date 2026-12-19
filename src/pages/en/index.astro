@@ -2,6 +2,7 @@
 // English landing (spec §4.2).
 import PageLayout from "@/layouts/PageLayout.astro";
 import Hero from "@/components/sections/Hero.astro";
+import LatestNotes from "@/components/sections/LatestNotes.astro";
 import FeaturedProjects from "@/components/sections/FeaturedProjects.astro";
 import Experience from "@/components/sections/Experience.astro";
 import Contact from "@/components/sections/Contact.astro";
@@ -10,6 +11,7 @@ import { t } from "@/i18n/utils";
 
 <PageLayout title={t("en", "home.title")} description={t("en", "home.description")}>
 	<Hero lang="en" />
+	<LatestNotes lang="en" />
 	<FeaturedProjects lang="en" />
 	<Experience lang="en" />
 	<Contact lang="en" />

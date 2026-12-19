@@ -2,6 +2,8 @@
 // Fila de una nota (identity.md › Blog): la usan el índice, la página de etiqueta y las relacionadas.
 // `row`: fecha y tiempo de lectura en una columna a la izquierda (arriba en móvil), título, descripción y etiquetas.
 // `compact`: solo título, fecha y etiquetas, para "Notas relacionadas".
+// `stacked`: fecha y tiempo de lectura arriba, para la portada (identity.md › Portada › Últimas notas);
+// con `featured`, el título va grande.
 import Tag from "@/components/ui/Tag.astro";
 import TagLink from "@/components/notes/TagLink.astro";
 import { t } from "@/i18n/utils";
@@ -11,12 +13,14 @@ import { formatDate, notePath, readingMinutes, tagPath, type NoteEntry } from "@
 interface Props {
 	note: NoteEntry;
 	headingLevel?: 2 | 3;
-	variant?: "row" | "compact";
+	variant?: "row" | "compact" | "stacked";
+	/** Solo con `stacked`: la nota destacada de la portada. */
+	featured?: boolean;
 	/** Slug de la etiqueta de la página actual, que se resalta. */
 	activeTag?: string;
 }
 
-const { note, headingLevel = 2, variant = "row", activeTag } = Astro.props;
+const { note, headingLevel = 2, variant = "row", featured = false, activeTag } = Astro.props;
 const { data } = note;
 const lang = data.lang;
 const Heading = headingLevel === 2 ? "h2" : "h3";
@@ -26,7 +30,33 @@ const tags = data.tags.map((name) => ({ name, slug: tagSlug(name) })).filter((ta
 ---
 
 {
-	variant === "row" ? (
+	variant === "stacked" ? (
+		<article class="flex flex-col gap-3">
+			<p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-label text-muted">
+				{data.draft && <Tag status>{t(lang, "notes.draft")}</Tag>}
+				<time datetime={date}>{formatDate(data.pubDate, lang)}</time>
+				<span aria-hidden="true">·</span>
+				<span>
+					{readingMinutes(note)} {t(lang, "note.minRead")}
+				</span>
+			</p>
+			<Heading class={featured ? "max-w-[28ch] text-balance text-h2 md:text-display-sm" : "text-h3"}>
+				<a href={href} class="transition-colors hover:text-link">
+					{data.title}
+				</a>
+			</Heading>
+			<p class={featured ? "max-w-[70ch] text-body-lg text-muted" : "text-muted"}>{data.description}</p>
+			{tags.length > 0 && (
+				<ul class="flex flex-wrap gap-2 pt-1" aria-label={t(lang, "note.tags")}>
+					{tags.map((tag) => (
+						<li>
+							<TagLink name={tag.name} href={tagPath(tag.slug, lang)} />
+						</li>
+					))}
+				</ul>
+			)}
+		</article>
+	) : variant === "row" ? (
 		<article class="flex flex-col gap-3 py-8 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-10">
 			<p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-label text-muted md:flex-col md:items-start md:pt-1.5">
 				{data.draft && <Tag status>{t(lang, "notes.draft")}</Tag>}
