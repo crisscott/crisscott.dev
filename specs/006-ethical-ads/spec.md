@@ -6,7 +6,11 @@
 
 **Creada**: 2026-12-10
 
-**Estado**: Borrador
+**Estado**: En espera (2026-12-19)
+
+**Por qué está en espera**: EthicalAds pide al menos 50.000 páginas vistas al mes, con excepciones ocasionales para sitios cercanos que crecen rápido ([FAQ](https://www.ethicalads.io/publishers/faq/)). Se retoma cuando el sitio se acerque a esa cifra.
+
+**Por corregir al retomarla**: su [política](https://www.ethicalads.io/publisher-policy/) exige que el anuncio se vea sin hacer scroll, así que la opción "al final de la nota" (Historia 1) no cumple. Volver a revisar ambas páginas, porque las condiciones pueden cambiar.
 
 **Origen**: "Monetizar con anuncios no invasivos para generar un ingreso, aunque sea pequeño."
 
