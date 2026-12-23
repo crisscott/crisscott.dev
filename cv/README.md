@@ -12,7 +12,7 @@ Estado al 2026-12-23 (proyectos propios al día en los dos borradores). Sirve pa
 ## Decisiones
 
 - Posicionamiento: backend / full stack que integra IA en sistemas empresariales (no "AI Engineer").
-- Mercado: remoto internacional. Inglés B2.
+- Inglés B2.
 - Formato: una columna, títulos estándar, sin tablas ni foto, máximo 2 páginas, mismo diseño en ES y EN.
 - Dos variantes a futuro: Java e integraciones, y full stack con IA.
 - Enlace para compartir: `crisscott.dev/cv.pdf` (español) y `crisscott.dev/cv-en.pdf` (inglés).
