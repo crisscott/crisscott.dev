@@ -6,6 +6,13 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.7] - 2026-12-23
+
+### Agregado
+
+- Notas programadas: una nota con fecha futura no aparece en el sitio, ni en el RSS ni en el sitemap, hasta que llega su fecha. El sitio se construye y se publica solo todos los días a las 9:07 (hora de la Ciudad de México).
+- Tres notas programadas: "Cuando no sabes si el dinero se movió" (5 de enero de 2027), "Una hora sin zona no es una hora" (19 de enero) y "Un kiosco no es una página web en una pantalla grande" (2 de febrero).
+
 ## [3.3.6] - 2026-12-23
 
 ### Agregado
@@ -174,7 +181,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.6...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.7...HEAD
+[3.3.7]: https://github.com/crisscott/crisscott.dev/compare/v3.3.6...v3.3.7
 [3.3.6]: https://github.com/crisscott/crisscott.dev/compare/v3.3.5...v3.3.6
 [3.3.5]: https://github.com/crisscott/crisscott.dev/compare/v3.3.4...v3.3.5
 [3.3.4]: https://github.com/crisscott/crisscott.dev/compare/v3.3.3...v3.3.4

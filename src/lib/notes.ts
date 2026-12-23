@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { localizePath, type Lang } from "@/i18n/utils";
-import { neighbors, pickRelated, readingTime, tagSlug } from "@/lib/blog";
+import { isPublished, neighbors, pickRelated, readingTime, tagSlug } from "@/lib/blog";
 
 export type NoteEntry = CollectionEntry<"notes">;
 
@@ -14,12 +14,16 @@ export function notePath(entry: NoteEntry): string {
 	return localizePath(`/notas/${noteSlug(entry)}/`, entry.data.lang);
 }
 
+/** Momento del build, el mismo para todas las páginas. */
+const buildTime = new Date();
+
 /**
- * Criterio único de visibilidad: los borradores solo existen en `pnpm dev`. En el build
- * `import.meta.env.DEV` es `false`, así que no llegan a páginas, índices, RSS ni sitemap.
+ * Criterio único de visibilidad: los borradores y las notas programadas (con `pubDate` futura) solo
+ * existen en `pnpm dev`. En el build `import.meta.env.DEV` es `false`, así que no llegan a páginas,
+ * índices, RSS ni sitemap. El build diario de `main.yml` publica las programadas cuando llega su fecha.
  */
 export function isVisible(entry: NoteEntry): boolean {
-	return !entry.data.draft || import.meta.env.DEV;
+	return isPublished(entry.data, buildTime) || import.meta.env.DEV;
 }
 
 /** Notas visibles de un idioma (en dev incluye borradores), de la más reciente a la más antigua. */

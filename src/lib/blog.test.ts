@@ -1,7 +1,7 @@
 // Pruebas de la lógica del blog: `node --test src/lib/` (Node 26 ejecuta TypeScript sin compilar).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { neighbors, pickRelated, readingTime, tagSlug } from "./blog.ts";
+import { isPublished, neighbors, pickRelated, readingTime, tagSlug } from "./blog.ts";
 
 test("tagSlug quita acentos, pasa a minúsculas y usa guiones", () => {
 	assert.equal(tagSlug("Flujo de trabajo"), "flujo-de-trabajo");
@@ -71,4 +71,14 @@ test("pickRelated funciona con notas sin etiquetas y sin candidatas", () => {
 		pickRelated(note("x", [], 1), [note("y", [], 2)]).map((n) => n.id),
 		["y"],
 	);
+});
+
+test("isPublished respeta el borrador y la fecha de publicación", () => {
+	const pubDate = new Date("2027-01-05T15:00:00Z");
+	const before = new Date("2027-01-05T14:59:59Z");
+	const after = new Date("2027-01-05T15:07:00Z");
+	assert.equal(isPublished({ draft: false, pubDate }, before), false);
+	assert.equal(isPublished({ draft: false, pubDate }, pubDate), true);
+	assert.equal(isPublished({ draft: false, pubDate }, after), true);
+	assert.equal(isPublished({ draft: true, pubDate }, after), false);
 });

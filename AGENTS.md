@@ -36,6 +36,7 @@ Sitio personal estático. Se está reorientando a **notas técnicas y proyectos 
 ## Despliegue: cuidado
 
 - **Cada push a `main` se publica en producción**: `.github/workflows/main.yml` construye, sincroniza con S3 e invalida CloudFront.
+- El mismo workflow corre todos los días a las 15:07 UTC para publicar las **notas programadas**: una nota aprobada (sin `draft`) con `pubDate` futura no aparece en el build hasta que llega su fecha. No necesita otra versión ni otro tag.
 - **Nunca hacer commit ni push directo a `main`.** Todo entra por Pull Request.
 - `.github/workflows/ci.yml` corre audit, check y build en cada PR. No se hace merge si está en rojo.
 
