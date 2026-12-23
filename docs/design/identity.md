@@ -317,6 +317,7 @@ Pantalla corregida `f3c2c47ee6944e5fabc873185c3306cb` (sale de `bf2cdf11236143fc
 - Tarjeta ancha: a la izquierda estado, título, resumen, stack y enlaces; a la derecha una terminal plana (`surface`, borde de 1 px, radio 8 px, barra con tres puntos grises). En móvil la terminal va debajo de los enlaces.
 - La terminal muestra la salida de ejemplo del README del Asistente CFDI (`cfdi validate retencion.xml` → `INVÁLIDO` → `[error] IMP-002`), no texto inventado. `INVÁLIDO` y `[error]` en `signal`, el código en `link`, el resto en `muted`. Nada de rojo.
 - Al pasarlo al sitio la terminal lleva `overflow-x-auto`: en la maqueta las líneas largas se cortan.
+- La tarjeta ancha con terminal es solo para un proyecto. Desde la v3.3.2 hay dos (Asistente CFDI y Breakout) y la portada usa tarjetas normales, sin terminal: dos columnas con dos proyectos y tres desde el tercero en escritorio; una columna en móvil.
 
 ### Sobre mí y contacto: A, dos columnas y franja de contacto
 
