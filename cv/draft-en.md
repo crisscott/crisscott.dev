@@ -12,11 +12,11 @@ Developer with 7+ years integrating enterprise systems: real-time order processi
 ## Skills
 
 - **Backend:** Java (8 to 25), Spring Boot, Hibernate, Node.js, Python (Flask), PHP (Laravel)
-- **Frontend:** TypeScript, React, Next.js, Astro
+- **Frontend and mobile:** TypeScript, React, Next.js, Astro, React Native (Expo)
 - **Applied AI:** Model Context Protocol (MCP) servers, Claude API, agentic coding (Claude Code, Codex), spec-driven development (GitHub Spec Kit)
-- **Data:** Oracle (PL/SQL), PostgreSQL, MySQL, Firebird
+- **Data:** Oracle (PL/SQL), PostgreSQL, MySQL, SQLite, Firebird
 - **Integrations:** REST, SOAP, webhooks, RMI, SAP
-- **Delivery and quality:** GitHub Actions, AWS (S3, CloudFront), Docker, Nginx, PM2, JUnit, Maven
+- **Delivery and quality:** GitHub Actions, AWS (S3, CloudFront), Docker, Nginx, PM2, Maven, JUnit, Jest, Playwright
 
 ## Experience
 
@@ -45,18 +45,24 @@ Developer with 7+ years integrating enterprise systems: real-time order processi
 - Automated invoicing from SAP (custom XML, tax-authority stamping and PDF delivery), cutting batch time from 2 hours to 15 minutes.
 - Built a Laravel and MySQL CRM for accounting, payroll and sales leads, integrated with Mexican tax authority (SAT) services and SAP (SOAP).
 
-## Open-source and personal projects
+## Personal projects
 
 **[CFDI Assistant](https://github.com/crisscott/cfdi-assistant)** · Java 25, MCP, Claude API · MIT license
-- Validates Mexican CFDI 4.0 e-invoices (schema, digital seal and tax rules) with 250+ finding codes; runs as a CLI or as an MCP server for AI agents.
-- 1,900+ automated tests, with releases published from CI.
-- Privacy by design: works offline and never sends the full invoice to the model.
+- Validates Mexican CFDI 4.0 e-invoices (schema, digital seal and tax rules) with 250+ finding codes, including the payments, payroll, foreign trade and goods transport complements.
+- Runs as a CLI or as an MCP server in Claude Code, Claude Desktop and Codex, with installers that don't require Java.
+- 1,900+ automated tests, with releases published from CI on Linux, macOS and Windows.
+- Privacy by design: validates offline; the AI explanation is optional and never receives the full invoice.
+
+**Finanzas** · React Native (Expo), TypeScript, SQLite · personal Android app, private repository
+- Offline-first finance app covering accounts, credit cards, installment purchases, recurring payments and reminders.
+- Encrypted local database, fingerprint lock and automatic backups; amounts are computed in integer cents to avoid rounding errors.
+- 690+ unit, integration and end-to-end tests, with the Android installer built in CI.
 
 **[crisscott.dev](https://github.com/crisscott/crisscott.dev)** · Astro, React, TypeScript, AWS
 - Bilingual site for technical notes and projects, with CI/CD to S3 and CloudFront.
 
-**[Breakout](https://github.com/crisscott/breakout)** · Godot 4, GDScript
-- Game in progress, built to learn game development.
+**[Breakout](https://github.com/crisscott/breakout)** · Godot 4, GDScript, GitHub Actions · [play in the browser](https://crisscott.itch.io/breakout)
+- My first video game, finished and published; each version ships automatically to GitHub Releases and itch.io.
 
 ## Education
 

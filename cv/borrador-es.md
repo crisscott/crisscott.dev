@@ -11,11 +11,11 @@ Desarrollador con más de 7 años integrando sistemas empresariales: pedidos en 
 ## Competencias
 
 - **Backend:** Java (8 a 25), Spring Boot, Hibernate, Node.js, Python (Flask), PHP (Laravel)
-- **Frontend:** TypeScript, React, Next.js, Astro
+- **Frontend y móvil:** TypeScript, React, Next.js, Astro, React Native (Expo)
 - **IA aplicada:** servidores MCP, Claude API, desarrollo con agentes (Claude Code, Codex), desarrollo guiado por specs (GitHub Spec Kit)
-- **Datos:** Oracle (PL/SQL), PostgreSQL, MySQL, Firebird
+- **Datos:** Oracle (PL/SQL), PostgreSQL, MySQL, SQLite, Firebird
 - **Integraciones:** REST, SOAP, webhooks, RMI, SAP, SAT (CFDI 4.0)
-- **Entrega y calidad:** GitHub Actions, AWS (S3, CloudFront), Docker, Nginx, PM2, JUnit, Maven
+- **Entrega y calidad:** GitHub Actions, AWS (S3, CloudFront), Docker, Nginx, PM2, Maven, JUnit, Jest, Playwright
 
 ## Experiencia
 
@@ -44,18 +44,24 @@ Desarrollador con más de 7 años integrando sistemas empresariales: pedidos en 
 - Automaticé la facturación desde SAP (XML con addenda, timbrado y envío de PDF): de 2 horas a 15 minutos por lote.
 - Desarrollé un CRM en Laravel y MySQL para datos contables, nómina y prospectos, integrado con servicios del SAT y SAP (SOAP).
 
-## Proyectos públicos
+## Proyectos propios
 
 **[Asistente CFDI](https://github.com/crisscott/cfdi-assistant)** · Java 25, MCP, Claude API · open source (MIT)
-- Valida CFDI 4.0 (esquema, sello y reglas del Anexo 20) con más de 250 códigos de hallazgo; se usa como CLI o como servidor MCP desde agentes de IA.
-- Más de 1,900 pruebas automatizadas y releases publicadas desde CI.
-- Privacidad por diseño: funciona sin conexión y nunca envía el CFDI completo al modelo.
+- Valida CFDI 4.0 (esquema, sello y reglas del Anexo 20) con más de 250 códigos de hallazgo; incluye los complementos de pagos, nómina, comercio exterior y Carta Porte.
+- Se usa como CLI o como servidor MCP desde Claude Code, Claude Desktop y Codex, con instaladores que no requieren Java.
+- Más de 1,900 pruebas automatizadas y releases publicadas desde CI en Linux, macOS y Windows.
+- Privacidad por diseño: valida sin conexión y la explicación con IA es opcional y no recibe el CFDI completo.
+
+**Finanzas** · React Native (Expo), TypeScript, SQLite · app personal para Android, repositorio privado
+- App de finanzas que funciona sin internet: cuentas, tarjetas, compras a plazos, pagos recurrentes y avisos.
+- Base de datos local cifrada, bloqueo con huella y copias de respaldo automáticas; los montos se calculan en centavos enteros para evitar errores de redondeo.
+- Más de 690 pruebas unitarias, de integración y e2e, con el instalador de Android construido en CI.
 
 **[crisscott.dev](https://github.com/crisscott/crisscott.dev)** · Astro, React, TypeScript, AWS
 - Sitio bilingüe de notas técnicas y proyectos, con integración y despliegue continuos a S3 y CloudFront.
 
-**[Breakout](https://github.com/crisscott/breakout)** · Godot 4, GDScript
-- Juego en desarrollo para aprender diseño de videojuegos.
+**[Breakout](https://github.com/crisscott/breakout)** · Godot 4, GDScript, GitHub Actions · [jugar en el navegador](https://crisscott.itch.io/breakout)
+- Mi primer videojuego, terminado y publicado; cada versión se publica sola en GitHub Releases e itch.io.
 
 ## Educación
 
