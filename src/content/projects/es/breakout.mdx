@@ -1,0 +1,87 @@
+---
+title: Breakout
+summary: Un Breakout clásico que se juega en el navegador. Es mi primer videojuego, un proyecto de aprendizaje que llevé de cero a publicado después de 7 años desarrollando software, con un flujo que calcula la versión y la publica en GitHub Releases e itch.io.
+repo: https://github.com/crisscott/breakout
+release:
+  label: Release v1.0.1
+  href: https://github.com/crisscott/breakout/releases/tag/v1.0.1
+demo:
+  label: Jugar en el navegador
+  href: https://crisscott.itch.io/breakout
+license: MIT
+status: active
+stack: [Godot 4.8, GDScript, WebGL 2, GitHub Actions, itch.io (butler)]
+aiRole: tool
+metrics:
+  - value: "8"
+    label: Fases del roadmap, de la configuración inicial a la publicación
+  - value: "72"
+    label: Ladrillos por partida, de 1 a 4 golpes según la fila
+  - value: "2"
+    label: Destinos en cada versión, GitHub Releases e itch.io
+order: 2
+lang: es
+translationKey: breakout
+---
+
+import { Image } from "astro:assets";
+import gameplay from "@/assets/projects/breakout-gameplay.png";
+
+## Qué es
+
+Un Breakout completo: rompes ladrillos con una pelota, cuidas tus vidas e intentas superar tu récord. Lo hice para aprender desarrollo de videojuegos con un alcance que pudiera terminar, y está terminado y publicado desde diciembre de 2026.
+
+Tengo 7 años de experiencia en software, pero ninguna en videojuegos. Lo nuevo fue el ciclo de juego, la física, las escenas de Godot y conseguir que cada golpe se sienta bien.
+
+<figure class="my-10 flex flex-col gap-3">
+	<a href="https://crisscott.itch.io/breakout">
+		<Image
+			src={gameplay}
+			alt="Partida de Breakout en curso: 1500 puntos y 3 vidas, con varios ladrillos morados rotos en las filas inferiores, la pelota blanca en el aire y la paleta azul abajo."
+			widths={[640, 960, 1500]}
+			sizes="(min-width: 1024px) 960px, 100vw"
+			class="rounded-lg border border-border"
+		/>
+	</a>
+	<figcaption class="text-sm text-muted">
+		Una partida en el navegador. Los ladrillos más tenues ya recibieron algún golpe.
+	</figcaption>
+</figure>
+
+## Pruébalo
+
+[Juégalo en itch.io](https://crisscott.itch.io/breakout), sin instalar nada. Necesitas un teclado:
+
+- **← / →** o **A / D** mueven la paleta.
+- **Espacio** saca la pelota.
+- **Esc** pausa la partida.
+
+También puedes descargar `breakout-web-v1.0.1.zip` de la [release](https://github.com/crisscott/breakout/releases/tag/v1.0.1), descomprimirlo y servirlo desde su carpeta. Abrir `index.html` directamente desde el disco no funciona:
+
+```sh
+python3 -m http.server
+```
+
+## Qué tiene el juego
+
+- **Control de la pelota:** el ángulo del rebote depende del punto de impacto en la paleta, y el saque sale hacia donde la estás moviendo.
+- **Partida completa:** ladrillos de varios golpes, puntuación, vidas, récord persistente, menú, pausa y pantallas de victoria y game over.
+- **Respuesta a cada golpe (*juice*):** los ladrillos se rompen con una animación y partículas, la cámara tiembla con un modelo de trauma que acumula los impactos y los sonidos varían de tono para no repetirse.
+
+El código es GDScript con tipado estático. Usa el renderer Compatibility de Godot, necesario para exportar a la web con WebGL 2.
+
+## Cómo se publica
+
+Quise que el juego tuviera el mismo cuidado al publicarse que cualquier otro software:
+
+1. Cada PR exporta el juego a la web en GitHub Actions; si el export falla, no se fusiona.
+2. Al fusionar, el título del PR (Conventional Commits) decide la versión: `feat:` sube la menor, `fix:` el parche y un `!` la mayor.
+3. El flujo crea el tag, publica la GitHub Release con el build web y lo sube a itch.io con butler.
+
+Los cambios que no afectan a quien juega, como `docs:` o `chore:`, no generan versión.
+
+## Cómo se construyó
+
+En 8 fases, cada una con un concepto nuevo: configuración, ciclo de juego, colisiones, señales, flujo de pantallas, persistencia, *juice* y publicación.
+
+La IA fue tutora: explicaba cada concepto antes de implementarlo, daba pistas en lugar de respuestas, revisaba mi código y hacía lo rutinario. La lógica importante del juego la escribí yo.

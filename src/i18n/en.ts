@@ -85,10 +85,10 @@ export const en: Record<UiKey, string> = {
 
 	"projects.title": "Projects · Cristopher Scott",
 	"projects.description":
-		"Public projects by Cristopher Scott: tools with their repository, how to try them and the role AI plays in each one.",
+		"Public projects by Cristopher Scott: their repository, how to try them and the role AI plays in each one.",
 	"projects.heading": "Projects",
-	"projects.intro": "Public tools you can install and use. Each one has its repository, its license and a guide to try it.",
-	"projects.homeIntro": "Public tools you can install and use, with their source code open.",
+	"projects.intro": "Public projects you can try. Each one has its repository, its license and a guide to get started.",
+	"projects.homeIntro": "Public projects you can try, with their source code open.",
 	"projects.all": "View all projects",
 	"project.terminal": "Terminal example",
 	"projects.view": "View the project",

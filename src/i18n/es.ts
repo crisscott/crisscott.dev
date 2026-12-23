@@ -84,10 +84,10 @@ export const es = {
 
 	"projects.title": "Proyectos · Cristopher Scott",
 	"projects.description":
-		"Proyectos públicos de Cristopher Scott: herramientas con su repositorio, cómo probarlas y qué papel tiene la IA en cada una.",
+		"Proyectos públicos de Cristopher Scott: su repositorio, cómo probarlos y qué papel tiene la IA en cada uno.",
 	"projects.heading": "Proyectos",
-	"projects.intro": "Herramientas públicas que puedes instalar y usar. Cada una tiene su repositorio, su licencia y una guía para probarla.",
-	"projects.homeIntro": "Herramientas públicas que puedes instalar y usar, con su código abierto.",
+	"projects.intro": "Proyectos públicos que puedes probar. Cada uno tiene su repositorio, su licencia y una guía para empezar.",
+	"projects.homeIntro": "Proyectos públicos que puedes probar, con su código abierto.",
 	"projects.all": "Ver todos los proyectos",
 	"project.terminal": "Ejemplo en la terminal",
 	"projects.view": "Ver el proyecto",
