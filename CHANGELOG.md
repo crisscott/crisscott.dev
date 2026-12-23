@@ -6,6 +6,8 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.2] - 2026-12-22
+
 ### Agregado
 
 - Proyecto Breakout, mi primer videojuego, en español e inglés: enlace para jugarlo en el navegador, controles, características y su flujo de publicación automatizado.
@@ -18,6 +20,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 ### Corregido
 
 - Las etiquetas del stack ya no quedan pegadas al resumen en las tarjetas de proyecto.
+- `domutils`, dependencia indirecta de Astro, sube a 4.1 por dos vulnerabilidades altas.
 
 ## [3.3.1] - 2026-12-18
 
@@ -143,7 +146,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.1...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.2...HEAD
+[3.3.2]: https://github.com/crisscott/crisscott.dev/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/crisscott/crisscott.dev/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/crisscott/crisscott.dev/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/crisscott/crisscott.dev/compare/v3.1.0...v3.2.0
