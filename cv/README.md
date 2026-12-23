@@ -17,6 +17,13 @@ Estado al 2026-12-23 (proyectos propios al día en los dos borradores). Sirve pa
 - Enlace para compartir: siempre `crisscott.dev/cv.pdf`.
 - Finanzas aparece en el CV sin enlace, porque su repositorio es privado. No se muestra como proyecto en el sitio (constitución, principio III).
 
+## Experiencia en Grupo Telnet
+
+- Texto aprobado por Cristopher el 2026-12-23. Describe solo sistemas en producción, sin nombres de clientes.
+- "Más de 900,000 pedidos al año" sale de una consulta suya a la base de datos (últimos 12 meses, pedidos distintos de Uber Eats, Rappi y DiDi). Él aprobó publicarla.
+- Se quitaron por falta de medición: 90 a 10 s, menos de 200 ms, más de 50 pedidos por minuto y más de 50 solicitudes concurrentes.
+- La cifra de Criteria (2 h a 15 min) se conserva por decisión suya; no hay forma de comprobarla.
+
 ## De dónde salen las cifras de los proyectos propios
 
 Al 2026-12-23, tomadas del repositorio y de la última corrida de CI en `main`:
@@ -27,10 +34,8 @@ Al 2026-12-23, tomadas del repositorio y de la última corrida de CI en `main`:
 
 ## Pendiente
 
-1. Aprobar la nueva sección de Grupo Telnet. Describe solo sistemas en producción, sin nombres de clientes ni datos internos.
-2. Decidir si se agrega una cifra de volumen de pedidos. Se quitaron 90 a 10 s, menos de 200 ms, más de 50 pedidos por minuto y más de 50 solicitudes concurrentes por falta de medición. La cifra de Criteria (2 h a 15 min) se conserva por decisión de Cristopher; no hay forma de comprobarla.
-3. Decidir si se incluye NestJS (el sitio lo lista; el CV anterior no).
-4. Generar los PDF en inglés y español.
+1. Reemplazar `public/cv.pdf` por el CV nuevo (se publica al llegar a `main`).
+2. Decidir si se incluye NestJS (el sitio lo lista; el CV anterior no).
 
 ## Referencias del formato y del mercado
 

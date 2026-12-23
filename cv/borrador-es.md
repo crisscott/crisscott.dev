@@ -29,6 +29,7 @@ Desarrollador con más de 7 años integrando sistemas empresariales: pedidos en 
 
 **Pedidos en línea, pagos y delivery**
 - Desarrollé las integraciones de DiDi Food y Justo con el punto de venta, y desde 2024 llevo la evolución de las de Uber Eats y Rappi: reciben pedidos por webhook, los registran en Oracle 19c y los entregan a cada sucursal por RMI.
+- Uber Eats, Rappi y DiDi suman más de 900,000 pedidos al año.
 - Migré las cuatro a Java 25 y Tomcat 11, con más de 1,800 pruebas automatizadas y cobertura mínima en CI.
 - Desarrollo principal de la plataforma de pedidos en línea (Next.js, Java), con pago con tarjeta NetPay y 3DS, y de los microservicios FastAPI de Uber Direct (entregas) y ligas de pago.
 - Kiosco de autoservicio en Next.js, con aplicaciones para Windows y Android.
