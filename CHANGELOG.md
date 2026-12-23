@@ -6,6 +6,12 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.6] - 2026-12-23
+
+### Agregado
+
+- Nota "De Java 8 a Java 25 sin cambiar lo que hace el sistema": formatos de fecha, hilos en segundo plano y pruebas que fijan el comportamiento actual al actualizar una integración.
+
 ## [3.3.5] - 2026-12-23
 
 ### Agregado
@@ -168,7 +174,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.5...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.6...HEAD
+[3.3.6]: https://github.com/crisscott/crisscott.dev/compare/v3.3.5...v3.3.6
 [3.3.5]: https://github.com/crisscott/crisscott.dev/compare/v3.3.4...v3.3.5
 [3.3.4]: https://github.com/crisscott/crisscott.dev/compare/v3.3.3...v3.3.4
 [3.3.3]: https://github.com/crisscott/crisscott.dev/compare/v3.3.2...v3.3.3
