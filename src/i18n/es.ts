@@ -27,7 +27,7 @@ export const es = {
 
 	"contact.heading": "Hablemos",
 	"contact.intro":
-		"¿Tienes un proyecto, una integración pendiente o una vacante? Escríbeme y te respondo en cuanto pueda.",
+		"¿Tienes un proyecto o una integración pendiente? Escríbeme y te respondo en cuanto pueda.",
 	"contact.links": "Otras formas de contacto",
 
 	"a11y.skipToContent": "Saltar al contenido",
