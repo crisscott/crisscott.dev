@@ -1,4 +1,4 @@
-# CV: reestructura en curso
+# CV
 
 Estado al 2026-12-23 (proyectos propios al día en los dos borradores). Sirve para retomar el trabajo en otro equipo o con otro agente.
 
@@ -6,7 +6,8 @@ Estado al 2026-12-23 (proyectos propios al día en los dos borradores). Sirve pa
 
 - `draft-en.md`: versión principal (inglés).
 - `borrador-es.md`: versión en español.
-- `../public/cv.pdf`: CV anterior (mayo de 2025). No se reemplaza hasta aprobar el texto nuevo.
+- `../public/cv.pdf`: PDF en español. `../public/cv-en.pdf`: PDF en inglés. Se generan a partir de estos borradores; si cambia el texto, hay que volver a generarlos.
+- `cv.css`: diseño de los PDF. Para generarlos: `pandoc -f gfm+hard_line_breaks -s -c cv.css --metadata title="CV - Cristopher Scott" borrador-es.md -o cv.html` (sin el bloque de título ni los estilos que agrega pandoc) e imprimir `cv.html` a PDF desde Chrome en tamaño carta.
 
 ## Decisiones
 
@@ -14,7 +15,7 @@ Estado al 2026-12-23 (proyectos propios al día en los dos borradores). Sirve pa
 - Mercado: remoto internacional. Inglés B2.
 - Formato: una columna, títulos estándar, sin tablas ni foto, máximo 2 páginas, mismo diseño en ES y EN.
 - Dos variantes a futuro: Java e integraciones, y full stack con IA.
-- Enlace para compartir: siempre `crisscott.dev/cv.pdf`.
+- Enlace para compartir: `crisscott.dev/cv.pdf` (español) y `crisscott.dev/cv-en.pdf` (inglés).
 - Finanzas aparece en el CV sin enlace, porque su repositorio es privado. No se muestra como proyecto en el sitio (constitución, principio III).
 
 ## Experiencia en Grupo Telnet
@@ -34,8 +35,7 @@ Al 2026-12-23, tomadas del repositorio y de la última corrida de CI en `main`:
 
 ## Pendiente
 
-1. Reemplazar `public/cv.pdf` por el CV nuevo (se publica al llegar a `main`).
-2. Decidir si se incluye NestJS (el sitio lo lista; el CV anterior no).
+1. Decidir si se incluye NestJS (el sitio lo lista; el CV anterior no).
 
 ## Referencias del formato y del mercado
 
