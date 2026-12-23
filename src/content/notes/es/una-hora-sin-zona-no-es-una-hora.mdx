@@ -1,0 +1,86 @@
+---
+title: Una hora sin zona no es una hora
+description: Una entrega aparecía con la hora adelantada y ninguna parte del sistema marcaba error. Dónde se pierde la zona horaria y cómo dejar un solo significado para cada fecha.
+pubDate: 2027-01-19T15:00:00Z
+tags: [Fechas, APIs, Bases de datos]
+lang: es
+translationKey: a-time-without-a-zone
+draft: true
+---
+
+En mi trabajo mantengo un servicio que pide entregas a una plataforma externa y guarda su avance: cuándo pasa el repartidor a recoger y cuándo llega. Un día, la hora de entrega empezó a verse adelantada.
+
+No había errores en los registros. La plataforma mandaba la hora correcta, la base de datos la guardaba y la pantalla la mostraba. Cada parte hacía bien su trabajo con un dato que ya había perdido la mitad de su significado.
+
+El sistema es privado, así que no hay código ni nombres internos, y los ejemplos son míos.
+
+## Las seis de quién
+
+`18:00` no es un momento, es lo que marca un reloj. Falta decir cuál. En UTC son las seis de la tarde; en la Ciudad de México, ese mismo instante son las doce del día.
+
+Con la zona, el dato está completo:
+
+```text
+2027-01-19T18:00:00Z        las 18:00 en UTC
+2027-01-19T12:00:00-06:00   el mismo instante en la Ciudad de México
+2027-01-19T18:00:00         ¿las 18:00 de quién?
+```
+
+El tercer texto es el peligroso, porque nadie lo rechaza. Quien lo recibe completa lo que falta con su propia zona. En JavaScript, por ejemplo, una fecha con hora y sin zona se interpreta como hora local:
+
+```js
+// En un equipo con la hora de la Ciudad de México
+new Date("2027-01-19T18:00:00Z").getHours(); // 12
+new Date("2027-01-19T18:00:00").getHours(); // 18
+```
+
+Seis horas de diferencia por una letra.
+
+## La zona se pierde en las fronteras
+
+La columna de la base de datos sí guardaba la zona. El que no la transportaba era el controlador, la pieza que comunica el programa con la base. Al leer, entregaba la hora sin zona. Al guardar, la base completaba el hueco con la zona de la sesión.
+
+Ese segundo caso es el más incómodo: el mismo código podía guardar cosas distintas según cómo estuviera configurado el servidor donde corría.
+
+Por eso, no basta con revisar el tipo de la columna. Hay que seguir un valor concreto por todo el recorrido (la API, el programa, el controlador, la base y de regreso) y anotar en cada paso si la zona sigue ahí.
+
+## Un solo significado, decidido en un solo lugar
+
+La solución no fue sumar seis horas en la pantalla. Eso arregla lo que se ve y deja el dato mal para el siguiente que lo lea.
+
+Lo que quedó son tres reglas:
+
+- **al guardar**, la hora se convierte a UTC y se le indica a la base, de forma explícita, que es UTC;
+- **al leer**, la base la convierte a UTC antes de entregarla y el programa la marca como tal;
+- **al responder**, la API la escribe con la `Z` al final.
+
+Las tres viven en un tipo de columna propio, así que quien agrega una fecha nueva no tiene que recordarlas. Convertir a la hora local le toca solo a la pantalla, que es la que sabe quién está mirando.
+
+## Corregir la lectura antes que la escritura
+
+Lo dividí en dos cambios. Primero la lectura, que no modifica ningún dato: si algo salía mal, bastaba con regresar el código. Después la escritura, que sí cambia lo que queda guardado.
+
+Entre uno y otro, una prueba fijaba que la escritura seguía igual. En el segundo cambio esa prueba se reemplazó a propósito, y el diff lo dejó a la vista.
+
+## La fecha que significa "nada"
+
+Al revisar los datos aparecieron horas de 1970. No eran entregas viejas: es el cero con el que muchos sistemas cuentan el tiempo, y aquí llegaba en lugar de un campo vacío.
+
+Una fecha así pasa cualquier validación de formato. Si nadie la filtra, termina en una pantalla o dentro de un promedio. Ahora, al entrar, se convierte en lo que quería decir: no hay dato.
+
+## Dos relojes no se comparan
+
+Quedaba un error más discreto. Una consulta buscaba los registros de los últimos días y calculaba el límite con el reloj del programa, en UTC. La columna contra la que comparaba se llenaba con el reloj de la base, en hora local.
+
+El resultado casi siempre es correcto, y por eso cuesta notarlo: solo falla con los registros que caen en esas horas de diferencia. La regla es sencilla: si una columna la llena un reloj, el límite se calcula con ese mismo reloj.
+
+## Qué reviso ahora
+
+Cuando una fecha cruza de un sistema a otro, hago cuatro preguntas:
+
+- ¿El texto dice su zona, o alguien la está suponiendo?
+- ¿El controlador de la base de datos la conserva en los dos sentidos?
+- ¿El resultado cambia si muevo la zona horaria del servidor?
+- ¿Qué valor manda el otro sistema cuando no tiene fecha?
+
+La tercera es la más barata de comprobar: correr las pruebas con otra zona horaria. Si algo falla, había una suposición escondida.

@@ -26,6 +26,14 @@ export function readingTime(body: string): number {
 	return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }
 
+/**
+ * Una nota está publicada si no es borrador y su fecha ya llegó. `now` es el momento del build:
+ * una nota con fecha futura aparece en el primer build posterior a su `pubDate`.
+ */
+export function isPublished(note: { draft: boolean; pubDate: Date }, now: Date): boolean {
+	return !note.draft && note.pubDate.getTime() <= now.getTime();
+}
+
 /** Anterior (más vieja) y siguiente (más nueva) de una lista ordenada de la más reciente a la más vieja. */
 export function neighbors<T>(list: readonly T[], index: number): { previous?: T; next?: T } {
 	return { previous: list[index + 1], next: index > 0 ? list[index - 1] : undefined };

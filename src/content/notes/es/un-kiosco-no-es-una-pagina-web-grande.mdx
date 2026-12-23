@@ -1,0 +1,82 @@
+---
+title: Un kiosco no es una página web en una pantalla grande
+description: Lo que cambia cuando una aplicación web la usan desconocidos, de pie y uno tras otro. Sesiones que se cierran solas, equipos sin actualizar y un fallo que no dejaba error.
+pubDate: 2027-02-02T15:00:00Z
+tags: [Frontend, UX, Diseño de software]
+lang: es
+translationKey: a-kiosk-is-not-a-big-web-page
+draft: true
+---
+
+En mi trabajo desarrollé un kiosco de autoservicio para restaurantes: una pantalla vertical donde la gente arma su pedido y elige cómo pagarlo. Por dentro es una aplicación web, hecha con React y Next.js.
+
+El sistema es privado, así que no hay código ni nombres internos, y los ejemplos son míos. Las herramientas son las de cualquier sitio. Lo que cambia son las suposiciones, porque **en la web el dispositivo es de la persona, y en un kiosco la persona está de paso**.
+
+## Nadie cierra sesión
+
+En un sitio web, guardar el carrito es una cortesía: la persona vuelve mañana y ahí sigue. En un kiosco, ese mismo carrito es el pedido de un desconocido que aparece en la pantalla del siguiente.
+
+Nadie va a tocar "salir" antes de irse. El sistema tiene que hacerlo:
+
+- el pedido tiene un límite de tiempo, a la vista de quien lo está armando;
+- antes de que se agote, una ventana pregunta si necesita más;
+- si nadie contesta, el pedido se cancela y la pantalla vuelve al inicio;
+- al terminar un pedido, la confirmación también se cierra sola.
+
+Cancelar no es solo limpiar la pantalla. Si el pedido tenía una mesa apartada, hay que liberarla en el sistema del restaurante. Lo que se reservó afuera también se devuelve.
+
+## El reloj sigue aunque la página se recargue
+
+Un contador que resta uno cada segundo parece suficiente, hasta que la página se recarga. Si el contador vuelve a empezar, el límite deja de ser un límite. Si conserva el último valor, se pierde el tiempo que la página estuvo cerrada.
+
+La solución es guardar, junto con los segundos restantes, la hora de la última actualización. Al volver, se resta lo que pasó de verdad:
+
+```js
+const transcurridos = Math.floor((Date.now() - ultimaActualizacion) / 1000);
+const restantes = Math.max(0, guardados - transcurridos);
+```
+
+El contador solo dibuja. El que manda es el reloj.
+
+## Un dedo, de pie y con gente detrás
+
+El diseño que funciona en un monitor no sirve igual en una pantalla vertical que se usa de pie. Estas son las decisiones que cambian:
+
+- **Una columna.** El espacio está hacia abajo, no a los lados.
+- **Las acciones principales siempre visibles.** Cancelar, ver el carrito y pagar no se buscan deslizando.
+- **Botones grandes.** Un dedo es menos preciso que un cursor.
+- **Un teclado numérico propio.** Para escribir el número de mesa bastan diez dígitos y una tecla de borrar.
+- **Texto ajustable en cada equipo.** La distancia y la altura de la pantalla cambian de un lugar a otro.
+
+También hay una pantalla de espera. Cuando nadie lo usa, el kiosco invita a tocarlo, porque una pantalla quieta con un menú a medias parece ocupada o descompuesta.
+
+## Cada equipo se actualiza por su cuenta
+
+En un sitio web publico una versión y todos la reciben. Un kiosco está instalado en un lugar, y puede quedarse atrás mientras el servidor avanza.
+
+Lo peor que puede hacer una versión vieja es funcionar a medias: mostrar el menú, aceptar el pedido y fallar al final. Por eso, la aplicación dice qué versión es y el servidor puede rechazarla. En ese caso aparece una pantalla que indica cuál tiene, cuál necesita y a quién avisar.
+
+Es mejor un kiosco que dice que no puede atender que uno que lo descubre junto con el cliente.
+
+## El fallo que no dejaba error
+
+Para que un equipo no se quede con archivos viejos en caché, un paso posterior a la compilación agrega la versión a cada dirección:
+
+```html
+<!-- antes -->
+<script src="/app.js"></script>
+<!-- después -->
+<script src="/app.js?v=42"></script>
+```
+
+Lo hacía una búsqueda y reemplazo sobre el HTML, y funcionó mucho tiempo. Después de actualizar el framework, la página se veía completa, pero no respondía a los toques. Tampoco había un error visible.
+
+La causa estaba dentro de las etiquetas `<script>`. El framework guarda ahí datos que mencionan esos mismos archivos, como texto. El reemplazo también los modificaba, y el código que carga la aplicación ya no encontraba lo que esperaba.
+
+El arreglo fue limitar el cambio a los atributos del HTML y dejar intacto el contenido de los scripts. La lección es más amplia: modificar con texto lo que generó una herramienta funciona hasta que la herramienta cambia por dentro. Y una página que se ve bien no es una página que funciona; hay que tocarla.
+
+## La regla general
+
+Antes de llevar una aplicación web a un equipo compartido, conviene revisar qué da por hecho: que la persona es la misma, que va a cerrar lo que abrió, que tiene la última versión y que sabrá recargar si algo sale mal.
+
+En un kiosco, nada de eso es cierto. Todo lo que en la web resuelve el usuario, ahí lo tiene que resolver el sistema.

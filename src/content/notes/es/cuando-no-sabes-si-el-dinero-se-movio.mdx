@@ -1,0 +1,85 @@
+---
+title: Cuando no sabes si el dinero se movió
+description: Lo que aprendí al integrar ligas de pago. Un tiempo de espera agotado no es un rechazo, el aviso de pago puede no llegar y una devolución no se reintenta a ciegas.
+pubDate: 2027-01-05T15:00:00Z
+tags: [Pagos, APIs, Diseño de software]
+lang: es
+translationKey: when-you-dont-know-if-money-moved
+draft: true
+---
+
+En mi trabajo desarrollé un servicio que genera ligas de pago: crea el cobro con un proveedor externo, espera la confirmación y le avisa al sistema de pedidos. También hace devoluciones.
+
+El sistema es privado, así que no hay código ni nombres internos, y los ejemplos son míos. El camino feliz es corto. Casi todo el diseño trata de otra cosa: **qué hacer cuando no se sabe qué pasó**.
+
+## Hay tres respuestas, no dos
+
+Una llamada a una API parece tener dos finales, funcionó o falló. Con dinero hay un tercero: no hubo respuesta.
+
+Si el proveedor contesta que los datos son inválidos, no se movió nada. Si se agota el tiempo de espera, la petición pudo perderse de ida, o pudo procesarse y perderse la respuesta de regreso. Desde mi lado, los dos casos se ven iguales.
+
+Por eso, el resultado de una devolución tiene tres valores:
+
+- **aplicada**: el proveedor lo confirmó;
+- **rechazada**: el proveedor dijo que no, de forma definitiva;
+- **indeterminada**: no hubo respuesta, o fue un error que no aclara nada.
+
+Guardar el tercer caso como "falló" sería inventar un dato. Y alguien va a actuar según ese dato.
+
+## Reintentar depende de qué se repite
+
+Repetir una consulta no cambia nada, así que se puede reintentar con pausas cada vez más largas. Repetir una devolución puede regresar el dinero dos veces.
+
+Algunas API lo resuelven con una clave de idempotencia: si llega dos veces la misma, la operación se hace una sola vez. Cuando el proveedor no la ofrece para una operación, la protección tiene que estar de este lado.
+
+La regla que quedó es que una devolución nunca se reintenta sola. Si el resultado es indeterminado, se bloquea cualquier otra devolución de ese pago hasta que una persona lo revise con el proveedor. Es más lento, pero es un error que se puede corregir.
+
+## Anotar antes de actuar
+
+El orden natural sería pedir la devolución y después guardar el resultado. Tiene un hueco: si el proveedor la aplica y justo entonces falla la base de datos, no queda rastro, y el siguiente intento parece el primero.
+
+El orden que funciona es al revés:
+
+```text
+1. guardar el intento como "en proceso"
+2. pedir la devolución al proveedor
+3. actualizar el intento con el resultado
+```
+
+Si algo se rompe entre el paso 2 y el 3, queda un intento "en proceso" que nadie cerró. No dice qué pasó, pero dice que algo pasó, y basta para frenar un segundo intento.
+
+## Una orden, una liga viva
+
+Una persona puede tocar dos veces el botón de pagar, o regresar y volver a empezar. Si cada vez se crea una liga nueva, la misma orden tiene dos ligas que se pueden cobrar.
+
+Antes de crear una, el servicio busca si la orden ya tiene otra:
+
+- si está pendiente y es por el mismo monto, devuelve esa misma;
+- si es por otro monto, rechaza la petición;
+- si ya está pagada, también la rechaza.
+
+## El aviso puede no llegar, repetirse o llegar tarde
+
+El proveedor avisa del pago con un webhook, una petición a una dirección mía. Es cómodo, pero no se puede suponer que llegará una vez y en orden.
+
+- **Si no llega**, una tarea periódica consulta los pagos que siguen pendientes. El webhook es la vía rápida; la consulta es la que garantiza que tarde o temprano se sepa.
+- **Si se repite**, el evento ya está registrado y se ignora. Ese registro se guarda en la misma transacción que el cambio de estatus. Si se guardara antes y lo demás fallara, el reintento del proveedor se descartaría como repetido.
+- **Si llega tarde**, no puede deshacer lo que ya es final. Un pago rechazado puede pasar a pagado, porque la persona intentó con otra tarjeta. Un pago confirmado no vuelve a rechazado porque apareció el aviso de un intento anterior.
+
+Las reglas de qué estatus puede seguir a cuál viven en una función pequeña, sin base de datos ni red. Es fácil de probar y evita que cada parte del código decida por su cuenta.
+
+## Lo que trae el navegador es una pista
+
+Cuando la persona termina de pagar, vuelve al sitio con un identificador en la dirección. Sirve para confirmar más rápido, pero viene del navegador y cualquiera puede escribirlo.
+
+Así que no confirma nada por sí mismo. El servicio le pregunta al proveedor por esa transacción y comprueba tres cosas: que esté aprobada, que corresponda a ese pago y que el monto coincida.
+
+## Una bitácora para el día difícil
+
+Tarde o temprano alguien pregunta por un pago concreto. Para responder hay una bitácora con un renglón por evento: cada llamada, cada aviso recibido y cada cambio de estatus, también los rechazados y los repetidos.
+
+Guarda lo necesario para reconstruir la historia y nada más. Las llaves no se escriben, los datos personales se enmascaran y los registros tienen fecha de caducidad.
+
+## La regla general
+
+En una integración de pagos, "no sé" es un estado válido y merece su lugar en la base de datos. Lo peligroso no es la duda, sino el código que la convierte en un sí o en un no para poder continuar.

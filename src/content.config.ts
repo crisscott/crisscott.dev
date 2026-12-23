@@ -38,6 +38,7 @@ const notes = defineCollection({
 	schema: z.object({
 		title: z.string().min(1),
 		description: z.string().min(1),
+		/** Con fecha futura la nota queda programada: sale en el build diario posterior a esa fecha. */
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),
 		tags: z.array(z.string().min(1)).default([]),

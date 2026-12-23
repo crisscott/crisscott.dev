@@ -3,6 +3,10 @@ name: Deploy to S3
 on:
   push:
     branches: [main]
+  # Build diario: publica las notas programadas cuando llega su `pubDate` (9:07 en la Ciudad de México).
+  schedule:
+    - cron: "7 15 * * *"
+  workflow_dispatch:
 
 concurrency:
   group: deploy-production
