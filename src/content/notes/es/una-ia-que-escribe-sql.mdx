@@ -1,0 +1,83 @@
+---
+title: Dejar que una IA escriba SQL sin confiar en ella
+description: Cómo un agente convierte preguntas de negocio en consultas SQL. El modelo propone; validar, aplicar permisos y hacer las cuentas le toca al backend.
+pubDate: 2026-12-23T18:37:00Z
+tags: [IA, SQL, Diseño de software]
+lang: es
+translationKey: letting-ai-write-sql
+---
+
+En la [nota anterior](/notas/un-servidor-mcp-no-es-una-api/) conté cómo diseñé herramientas para que un modelo consulte reportes que ya existen. Este es el caso contrario: un agente que recibe una pregunta de negocio y escribe la consulta SQL desde cero.
+
+También es un sistema privado de mi trabajo, así que no hay código ni nombres internos, y los ejemplos son inventados. La idea que lo sostiene es una sola: **el modelo propone y el backend decide**.
+
+## El prompt orienta, no protege
+
+Las instrucciones del agente dicen que solo genere `SELECT`, que delimite las fechas y que no sume ciertas columnas. Sirven para que acierte más veces a la primera, pero no son seguridad. Un modelo se puede equivocar, y alguien puede convencerlo de ignorar lo que se le pidió.
+
+Por eso, la regla que quedó escrita en el proyecto es que ninguna medida de seguridad debe depender del prompt. Lo que importa se comprueba después, en código que el modelo no controla.
+
+## Leer la consulta como estructura, no como texto
+
+Buscar palabras prohibidas en el texto se queda corto: `DELETE` puede ser una instrucción o una palabra dentro de un filtro, y con solo leer el texto no se distingue.
+
+Lo que funciona es convertir la consulta en un árbol con un analizador de SQL y hacer las preguntas sobre ese árbol:
+
+- ¿Es una sola sentencia, y es de lectura?
+- ¿Todas las tablas están en la lista permitida?
+- ¿Cuántas tablas cruza y qué tan anidada está?
+
+Si algo no cumple, la consulta no debe llegar a la base. El límite de tablas y de anidación no es solo por seguridad: una consulta demasiado enredada suele ser señal de que el modelo entendió mal la pregunta.
+
+## Los permisos no los escribe el modelo
+
+Pedirle al modelo que filtre solo lo que la persona puede ver sería dejarle el control de acceso. Ese filtro le corresponde al backend: sale de los permisos de la sesión y viaja como parámetros, no como texto concatenado. El modelo no elige esos valores.
+
+Tampoco debería ser la única barrera. Los permisos de la propia base de datos, con un usuario de solo lectura y acceso a lo mínimo, son otra capa que conviene tener.
+
+Con las fechas la idea es parecida: si la consulta no trae un rango, el backend agrega uno por omisión, para que una pregunta vaga no termine recorriendo todo el historial.
+
+## SQL válido no es SQL correcto
+
+Una consulta puede pasar todas las validaciones y dar un número equivocado. El caso típico es una tabla con una fila por producto vendido donde también se repite el total del pedido:
+
+- pedido 1, lápiz, total del pedido: 100;
+- pedido 1, libreta, total del pedido: 100;
+- pedido 2, lápiz, total del pedido: 40.
+
+Sumar los totales da 240, pero se vendieron 140. No hay error ni aviso, y la cifra parece razonable.
+
+El esquema no le dice eso al modelo; hay que escribirlo. Una buena parte de las instrucciones del agente no trata de sintaxis, sino de qué representa cada fila, qué columnas se pueden sumar y qué tabla responde cada tipo de pregunta.
+
+Con los nombres pasa lo mismo. Antes de filtrar por un producto, el agente tiene una herramienta para buscar cómo está escrito en la base. Sin ese paso, un filtro con el nombre mal escrito devuelve cero filas y parece una respuesta.
+
+## El modelo declara, el backend calcula
+
+Un error concreto fue el de un promedio. El modelo calculaba los indicadores del reporte y, para obtener el promedio general, sumaba los promedios de cada grupo. Con dos tiendas inventadas se ve el problema:
+
+- la tienda A vendió 1,000 en 10 pedidos: un promedio de 100;
+- la tienda B vendió 1,000 en 50 pedidos: un promedio de 20.
+
+El promedio general no es 120 ni 60. Son 2,000 entre 60 pedidos: 33.33.
+
+La solución fue quitarle la aritmética. Ahora el modelo solo declara qué quiere mostrar: "este indicador es la venta entre los pedidos". El backend hace la división con las filas reales y, si el modelo pide sumar una columna que ya es un promedio, descarta ese indicador. El cálculo quedó en un lugar que se puede probar.
+
+## El prompt también se rompe
+
+En otra ocasión, las instrucciones pedían usar una herramienta que nunca se había registrado. Nada falló de forma visible: los reportes simplemente salieron incompletos.
+
+Desde entonces una prueba compara los dos lados. Toda herramienta que menciona el prompt tiene que existir, y toda herramienta que existe tiene que estar mencionada. Es una prueba corta, y cubre un error que ni los tipos ni el linter detectan.
+
+## Menos agentes
+
+El diseño también se hizo más simple con el tiempo. Pasó por una versión con varias etapas, una para planear, otra para escribir el SQL y otra para armar el reporte, y terminó en un solo agente con pocas herramientas: explorar el esquema, buscar valores y ejecutar la consulta.
+
+Las etapas separadas estaban pensadas para un sistema más grande que nunca hizo falta. Lo que sí hacía falta eran límites claros alrededor de un solo modelo.
+
+## La regla general
+
+Dejar que una IA escriba SQL es razonable si se trata lo que escribe como lo que es: una entrada externa. Se analiza y se limita antes de ejecutarla, y los permisos se deciden en otro lado, igual que con cualquier dato que llega de fuera.
+
+Y aunque todo eso funcione, falta la pregunta que ninguna validación responde: si el número es correcto. Para eso sirven las cuentas hechas en código y las reglas de negocio escritas donde el modelo las pueda leer.
+
+La misma separación está en el [Asistente CFDI](/proyectos/cfdi-assistant/), que sí es público: [ahí la IA explica, pero no decide](/notas/una-ia-que-explica-pero-no-decide/).
