@@ -111,5 +111,5 @@ export const en: Record<UiKey, string> = {
 	"project.titleSuffix": "Project · Cristopher Scott",
 
 	// El CV solo existe en español (spec §4.1).
-	"cv.download": "Download CV (Spanish)",
+	"cv.download": "Download CV",
 };

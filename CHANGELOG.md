@@ -6,6 +6,16 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.3] - 2026-12-23
+
+### Agregado
+
+- CV en inglés (`/cv-en.pdf`). La versión en inglés del sitio enlaza a este archivo.
+
+### Cambiado
+
+- CV en español (`/cv.pdf`) actualizado: experiencia con IA, pedidos en línea y pagos, proyectos propios y competencias al día.
+
 ## [3.3.2] - 2026-12-22
 
 ### Agregado
@@ -146,7 +156,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.2...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.3...HEAD
+[3.3.3]: https://github.com/crisscott/crisscott.dev/compare/v3.3.2...v3.3.3
 [3.3.2]: https://github.com/crisscott/crisscott.dev/compare/v3.3.1...v3.3.2
 [3.3.1]: https://github.com/crisscott/crisscott.dev/compare/v3.3.0...v3.3.1
 [3.3.0]: https://github.com/crisscott/crisscott.dev/compare/v3.2.0...v3.3.0

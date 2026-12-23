@@ -8,6 +8,8 @@ export const site = {
 	linkedin: "https://www.linkedin.com/in/crisscott",
 	email: "crisscottmendoza@gmail.com",
 	repo,
+	// CV en PDF por idioma (textos en cv/). `/cv.pdf` es el enlace que se comparte: no cambia de nombre.
+	cv: { es: "/cv.pdf", en: "/cv-en.pdf" },
 	// Única fuente de la versión visible: `version` de package.json, leída en build.
 	version: pkg.version,
 	// Sin ancla: la entrada más nueva va arriba, así que la versión actual es lo primero que se ve.

@@ -5,6 +5,7 @@ import { Download } from "lucide-react";
 import Button from "@/components/ui/Button.astro";
 import Tag from "@/components/ui/Tag.astro";
 import { education, jobs } from "@/data/experience";
+import { site } from "@/data/site";
 import { mainStack } from "@/data/techStack";
 import { t, type Lang } from "@/i18n/utils";
 
@@ -22,7 +23,7 @@ const labelClass = "font-mono text-label text-muted";
 			<Tag status pill>{t(lang, "about.status")}</Tag>
 			<h2 id="about-title" class="text-h2">{t(lang, "about.heading")}</h2>
 			<p class="text-body-lg text-muted">{t(lang, "about.intro")}</p>
-			<Button href="/cv.pdf" variant="secondary" hreflang="es" class="mt-1">
+			<Button href={site.cv[lang]} variant="secondary" hreflang={lang} class="mt-1">
 				<Download size={18} aria-hidden="true" />
 				{t(lang, "cv.download")}
 			</Button>
