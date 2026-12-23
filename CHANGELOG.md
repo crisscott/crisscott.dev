@@ -6,6 +6,12 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.9] - 2026-12-23
+
+### Cambiado
+
+- Texto más corto en la sección de contacto.
+
 ## [3.3.8] - 2026-12-23
 
 ### Cambiado
@@ -187,7 +193,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.8...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.9...HEAD
+[3.3.9]: https://github.com/crisscott/crisscott.dev/compare/v3.3.8...v3.3.9
 [3.3.8]: https://github.com/crisscott/crisscott.dev/compare/v3.3.7...v3.3.8
 [3.3.7]: https://github.com/crisscott/crisscott.dev/compare/v3.3.6...v3.3.7
 [3.3.6]: https://github.com/crisscott/crisscott.dev/compare/v3.3.5...v3.3.6

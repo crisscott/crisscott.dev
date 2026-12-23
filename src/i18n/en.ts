@@ -28,7 +28,7 @@ export const en: Record<UiKey, string> = {
 
 	"contact.heading": "Let’s talk",
 	"contact.intro":
-		"Have a project, a pending integration or an open role? Write to me and I’ll get back to you as soon as I can.",
+		"Have a project or a pending integration? Write to me and I’ll get back to you as soon as I can.",
 	"contact.links": "Other ways to reach me",
 
 	"a11y.skipToContent": "Skip to content",
