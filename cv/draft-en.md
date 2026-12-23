@@ -2,7 +2,7 @@
 
 **Backend / Full Stack Developer · Enterprise Integrations & Applied AI**
 
-Puebla, Mexico (UTC−6, overlaps US business hours) · Open to remote roles
+Puebla, Mexico (UTC−6)
 crisscottmendoza@gmail.com · [crisscott.dev/en](https://crisscott.dev/en/) · [github.com/crisscott](https://github.com/crisscott) · [linkedin.com/in/crisscott](https://www.linkedin.com/in/crisscott)
 
 ## Summary

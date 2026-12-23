@@ -20,7 +20,6 @@ export const es = {
 	"hero.contactSubject": "Proyecto desde crisscott.dev",
 
 	"about.heading": "Sobre mí",
-	"about.status": "Disponible para proyectos",
 	"about.intro": "Soy desarrollador fullstack con más de 7 años integrando sistemas empresariales: puntos de venta, ERP, facturación electrónica (CFDI) y plataformas de delivery. Hoy uso agentes de IA en todo el ciclo de desarrollo y escribo aquí lo que aprendo.",
 	"about.experience": "Experiencia",
 	"about.education": "Formación",

@@ -21,7 +21,6 @@ export const en: Record<UiKey, string> = {
 	"hero.contactSubject": "Project from crisscott.dev",
 
 	"about.heading": "About me",
-	"about.status": "Available for projects",
 	"about.intro": "I’m a full-stack developer with more than 7 years of experience integrating enterprise systems: point of sale, ERP, electronic invoicing (CFDI) and delivery platforms. Today I use AI agents across the whole development cycle and write here about what I learn.",
 	"about.experience": "Experience",
 	"about.education": "Education",

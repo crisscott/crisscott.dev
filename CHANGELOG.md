@@ -6,6 +6,12 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.8] - 2026-12-23
+
+### Cambiado
+
+- "Sobre mí" ya no lleva etiqueta de estado, y el CV en inglés tiene un encabezado más corto.
+
 ## [3.3.7] - 2026-12-23
 
 ### Agregado
@@ -181,7 +187,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.7...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.8...HEAD
+[3.3.8]: https://github.com/crisscott/crisscott.dev/compare/v3.3.7...v3.3.8
 [3.3.7]: https://github.com/crisscott/crisscott.dev/compare/v3.3.6...v3.3.7
 [3.3.6]: https://github.com/crisscott/crisscott.dev/compare/v3.3.5...v3.3.6
 [3.3.5]: https://github.com/crisscott/crisscott.dev/compare/v3.3.4...v3.3.5
