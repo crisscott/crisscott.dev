@@ -1,0 +1,88 @@
+---
+title: Un servidor MCP no es una API con otro nombre
+description: Lo que aprendí al conectar asistentes de IA con reportes de negocio. Respuestas que caben en el contexto, recortes que se avisan y errores que le dicen al modelo qué hacer.
+pubDate: 2026-12-23T18:25:00Z
+tags: [MCP, IA, Diseño de software]
+lang: es
+translationKey: mcp-server-is-not-an-api
+---
+
+En mi trabajo desarrollé un servidor MCP (Model Context Protocol) que permite consultar reportes de negocio desde asistentes como Claude, ChatGPT y Gemini. La persona pregunta en lenguaje natural, el modelo elige una herramienta y el servidor responde con datos de la base, siempre en modo de solo lectura.
+
+El sistema es privado, así que aquí no hay código, cifras ni nombres internos, y los ejemplos son inventados. Lo que sí puedo compartir son las decisiones de diseño, porque sirven para cualquier servidor MCP que entregue datos.
+
+La primera idea suele ser publicar una herramienta por cada reporte y devolver lo mismo que devolvería la API. Funciona en la demo. Con datos reales aparece la diferencia: una API la consume un programa que ya sabe qué pedir; una herramienta MCP la consume un modelo que decide sobre la marcha, con un contexto limitado, y que puede presentar como completo un resultado que no lo es.
+
+## Primero los totales, después el detalle
+
+Un reporte con una fila por movimiento puede ocupar muchas veces lo que cabe en el contexto de un modelo. Además, casi ninguna pregunta necesita esas filas: "¿cuántos pedidos salieron de cada almacén en marzo?" se responde con una tabla corta.
+
+Por eso, cada herramienta devuelve solo los totales por omisión. El desglose se pide con parámetros: agrupar por día o por mes, incluir cierta sección, listar los primeros.
+
+Este cambio trajo un problema nuevo. Si la respuesta solo trae totales, el modelo puede contestar "no tengo ese dato" aunque le bastara con repetir la consulta con otro parámetro. La solución fue que la propia respuesta lo diga: *esto es lo que pediste; para ver más, repite la consulta con estas opciones*.
+
+## Si se recorta, se avisa
+
+Aun así, hay respuestas que no caben. Cortar el texto al llegar al límite es la peor salida, porque el modelo no sabe que falta algo y la persona tampoco. Las reglas que seguí son estas:
+
+- **Los totales nunca se recortan**, y se calculan sobre todo el resultado, no sobre las filas que se muestran.
+- **El detalle se reduce a lo más relevante**: las filas de mayor magnitud, no las primeras que aparecieron.
+- **El aviso va al principio**: qué se omitió, cuántos registros se incluyeron de cuántos y cómo pedir el resto.
+- **El aviso también da una instrucción**: decirle a la persona que está viendo un resumen.
+
+Cuando alguien sí necesita todas las filas, la respuesta correcta no es un texto más largo, sino un archivo. Una herramienta aparte genera el CSV y devuelve un enlace temporal, sin que los datos pasen por el contexto del modelo.
+
+## Una pregunta, una llamada
+
+Ante "compara los doce meses del año", un modelo puede hacer doce llamadas, una por mes. Si además son diez almacenes, pueden ser ciento veinte. Cada una es correcta por separado, pero el conjunto es lento, carga la base de datos y llena el contexto.
+
+Lo ataqué por tres lados:
+
+1. **Parámetros que hacen innecesario el bucle.** Se pueden pedir varios almacenes a la vez y agrupar por semana, quincena o mes en la misma consulta.
+2. **Descripciones que lo dicen de forma explícita.** No basta con que el parámetro exista; la descripción pide resolver la pregunta en una sola llamada y nombra lo que no hay que hacer.
+3. **Un detector de bucles.** Si se repite demasiado la misma herramienta, el servidor primero advierte y después rechaza la llamada.
+
+## Un error también es una instrucción
+
+A un programa le basta un código 429. Un modelo lee el mensaje y actúa según lo que dice, y si solo dice "demasiadas peticiones", es probable que lo intente otra vez.
+
+Por eso los rechazos explican el siguiente paso: no reintentes ahora, y así se resuelve en una sola consulta. Lo mismo pasa cuando la consulta es demasiado grande: el mensaje sugiere alternativas más ligeras.
+
+También importa distinguir casos que se parecen:
+
+- **"El filtro no encontró nada" no es "no hubo movimientos".** En el primero quizá el nombre está mal escrito; en el segundo, la respuesta es cero.
+- **Un error no es un dato.** Si los dos llegan como texto sin distinción, el modelo puede tratar el mensaje de error como parte del reporte.
+
+## Traducir lo que dice la gente
+
+Nadie escribe el nombre de un producto como está en la base de datos. Faltan acentos, cambia el orden de las palabras o se usa un nombre corto. Un filtro exacto convierte eso en un "sin resultados" que parece verdadero.
+
+Lo resolví con herramientas de catálogo, que buscan sin distinguir acentos ni orden y devuelven el nombre exacto que aceptan los reportes, y con respuestas que declaran qué filtro se aplicó y qué coincidió. Así se puede detectar que "tornillo corto" también incluyó algo que nadie pidió.
+
+## Los permisos no los decide el modelo
+
+El modelo elige qué preguntar, nunca qué puede ver. La persona inicia sesión con OAuth, y sus permisos se aplican en el servidor:
+
+- cada quien ve solo las herramientas que corresponden a su rol;
+- el rol se comprueba otra vez en cada llamada, porque un cliente puede conservar una lista de herramientas anterior;
+- el servidor MCP no toca la base de datos: consulta una API interna, que no está expuesta a internet y vuelve a validar la sesión.
+
+Ninguna instrucción en la conversación cambia eso, porque los permisos no dependen del texto.
+
+## Probar lo que el modelo elige
+
+Las pruebas automáticas comprueban que cada herramienta responde bien a cada combinación de parámetros. También revisan las descripciones: que mencionen lo importante y que los límites que anuncian sean los configurados. Una descripción desactualizada es un bug, porque es la única documentación que el modelo lee.
+
+Lo que esas pruebas no ven es **qué decide pedir el modelo**. Para eso armé una batería de preguntas escritas como las haría una persona y las corrí con un cliente conectado al servidor. Cada una se califica en tres niveles:
+
+- **Bien**: herramienta y parámetros esperados, respuesta correcta.
+- **Regular**: respuesta correcta, pero pidió de más o hizo una llamada evitable.
+- **Mal**: herramienta equivocada, cifra incorrecta o un "no tengo ese dato" cuando sí se podía obtener.
+
+Varios de los fallos no estaban en los datos ni en la consulta, sino en el texto. En uno, el modelo ni siquiera llamó a la herramienta: la descripción hablaba del volumen que se lee en la base, y él entendió que la respuesta sería igual de grande. Se corrigió el texto, no la consulta. El nivel "regular" también sirvió: una respuesta correcta que trae cientos de renglones para usar uno señala que falta un parámetro.
+
+## La regla general
+
+Al diseñar una API pienso en qué datos entrega. Al diseñar una herramienta para un modelo pienso, además, en qué va a hacer con la respuesta: si le cabe, si sabe que está incompleta y si le queda claro el siguiente paso. Muchas de las mejoras de este servidor no agregaron datos: hicieron que dijera mejor lo que ya tenía.
+
+Si quieres ver un servidor MCP que sí es público, el [Asistente CFDI](/proyectos/cfdi-assistant/) tiene el suyo, y en [esta nota](/notas/validar-cfdi-desde-claude-code/) explico cómo conectarlo.
