@@ -30,8 +30,8 @@ Developer with 7+ years integrating enterprise systems: online ordering, payment
 
 **Online ordering, payments and delivery**
 - Built the DiDi Food and Justo integrations with the point of sale, and have led the evolution of the Uber Eats and Rappi ones since 2024: they receive orders via webhooks, store them in Oracle 19c and deliver them to each branch over RMI.
-- Uber Eats, Rappi and DiDi together account for 900,000+ orders a year.
 - Migrated all four to Java 25 and Tomcat 11, with 1,800+ automated tests and a minimum coverage gate in CI.
+- Uber Eats, Rappi and DiDi together account for 900,000+ orders a year.
 - Main developer of the online ordering platform (Next.js, Java), with NetPay card payments and 3DS, and of the FastAPI microservices for Uber Direct deliveries and payment links.
 - Self-service kiosk in Next.js, with Windows and Android apps.
 
