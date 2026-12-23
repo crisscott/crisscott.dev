@@ -1,6 +1,6 @@
 # CV: reestructura en curso
 
-Estado al 2026-12-21. Sirve para retomar el trabajo en otro equipo o con otro agente.
+Estado al 2026-12-22 (los borradores no cambian desde el 2026-12-21; la rama ya incluye `main` hasta la v3.3.2). Sirve para retomar el trabajo en otro equipo o con otro agente.
 
 ## Archivos
 
