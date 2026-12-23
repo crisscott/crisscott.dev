@@ -12,3 +12,9 @@ trustPolicy: no-downgrade
 # Ninguna dependencia ejecuta scripts de instalación (postinstall, etc.)
 # salvo las que se aprueben explícitamente aquí con `true`.
 allowBuilds: {}
+
+# Versiones forzadas en dependencias indirectas.
+overrides:
+  # css-select 6 (vía astro > svgo) pide domutils 3, con dos vulnerabilidades altas:
+  # GHSA-42h4-gpjh-8xhf y GHSA-67qx-9g9r-35qr. Quitar cuando svgo use una versión corregida.
+  "css-select>domutils": ^4.1.0
