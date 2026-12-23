@@ -6,9 +6,18 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+### Agregado
+
+- Proyecto Breakout, mi primer videojuego, en español e inglés: enlace para jugarlo en el navegador, controles, características y su flujo de publicación automatizado.
+
 ### Cambiado
 
+- La sección de proyectos se presenta como proyectos que puedes probar, no solo herramientas, y con dos proyectos la portada los muestra en dos columnas.
 - La página del Asistente CFDI corresponde a su release v0.9.0: complementos de pagos, nómina, comercio exterior y Carta Porte, cifras de códigos y pruebas, comandos y datos que se envían a la IA. La nota para validar CFDI desde Claude Code usa los jars 0.9.0.
+
+### Corregido
+
+- Las etiquetas del stack ya no quedan pegadas al resumen en las tarjetas de proyecto.
 
 ## [3.3.1] - 2026-12-18
 

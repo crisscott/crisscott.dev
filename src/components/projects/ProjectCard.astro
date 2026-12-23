@@ -38,7 +38,7 @@ const sample = terminal ? data.terminal : undefined;
 		sample && "md:col-span-2 lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-12",
 	)}
 >
-	<div class:list={["flex flex-col", sample ? "gap-5" : "contents"]}>
+	<div class={sample ? "flex flex-col gap-5" : "contents"}>
 		<div class="flex flex-col gap-4">
 			<p class="flex items-center gap-2 font-mono text-label uppercase text-muted">
 				<span aria-hidden="true" class="size-1.5 rounded-full bg-signal"></span>
@@ -49,7 +49,7 @@ const sample = terminal ? data.terminal : undefined;
 			</Heading>
 			<p class="text-muted">{data.summary}</p>
 		</div>
-		<div class="flex flex-col gap-5">
+		<div class="flex grow flex-col gap-5">
 			<ul class="flex flex-wrap gap-2" aria-label={t(lang, "project.stack")}>
 				{
 					data.stack.map((item) => (

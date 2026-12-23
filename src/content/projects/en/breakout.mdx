@@ -1,0 +1,87 @@
+---
+title: Breakout
+summary: A classic Breakout you can play in the browser. It is my first video game, a learning project I took from zero to published after 7 years of building software, with a workflow that works out the version and publishes it to GitHub Releases and itch.io.
+repo: https://github.com/crisscott/breakout
+release:
+  label: Release v1.0.1
+  href: https://github.com/crisscott/breakout/releases/tag/v1.0.1
+demo:
+  label: Play in the browser
+  href: https://crisscott.itch.io/breakout
+license: MIT
+status: active
+stack: [Godot 4.8, GDScript, WebGL 2, GitHub Actions, itch.io (butler)]
+aiRole: tool
+metrics:
+  - value: "8"
+    label: Roadmap phases, from initial setup to publishing
+  - value: "72"
+    label: Bricks per game, taking 1 to 4 hits depending on the row
+  - value: "2"
+    label: Destinations for each version, GitHub Releases and itch.io
+order: 2
+lang: en
+translationKey: breakout
+---
+
+import { Image } from "astro:assets";
+import gameplay from "@/assets/projects/breakout-gameplay.png";
+
+## What it is
+
+A complete Breakout: you break bricks with a ball, look after your lives and try to beat your high score. I made it to learn game development with a scope I could finish, and it has been finished and published since December 2026.
+
+I have 7 years of experience in software, but none in games. What was new to me was the game loop, the physics, Godot's scenes and making every hit feel good.
+
+<figure class="my-10 flex flex-col gap-3">
+	<a href="https://crisscott.itch.io/breakout">
+		<Image
+			src={gameplay}
+			alt="A Breakout game in progress: 1500 points and 3 lives, with several purple bricks broken in the lower rows, the white ball in the air and the blue paddle at the bottom."
+			widths={[640, 960, 1500]}
+			sizes="(min-width: 1024px) 960px, 100vw"
+			class="rounded-lg border border-border"
+		/>
+	</a>
+	<figcaption class="text-sm text-muted">
+		A game in the browser. The fainter bricks have already taken a hit. The in-game text is in Spanish.
+	</figcaption>
+</figure>
+
+## Try it
+
+[Play it on itch.io](https://crisscott.itch.io/breakout), with nothing to install. You need a keyboard:
+
+- **← / →** or **A / D** move the paddle.
+- **Space** serves the ball.
+- **Esc** pauses the game.
+
+You can also download `breakout-web-v1.0.1.zip` from the [release](https://github.com/crisscott/breakout/releases/tag/v1.0.1), unzip it and serve it from its folder. Opening `index.html` straight from disk doesn't work:
+
+```sh
+python3 -m http.server
+```
+
+## What the game has
+
+- **Ball control:** the bounce angle depends on where the ball hits the paddle, and the serve goes in the direction you are moving.
+- **A complete game:** bricks that take several hits, score, lives, a persistent high score, a menu, pause, and victory and game over screens.
+- **Feedback on every hit (juice):** bricks break with an animation and particles, the camera shakes using a trauma model that adds up impacts, and sounds vary in pitch so they don't feel repetitive.
+
+The code is statically typed GDScript. It uses Godot's Compatibility renderer, which is required to export to the web with WebGL 2.
+
+## How it ships
+
+I wanted the game to be released with the same care as any other software:
+
+1. Every PR exports the game to the web in GitHub Actions; if the export fails, it isn't merged.
+2. On merge, the PR title (Conventional Commits) decides the version: `feat:` bumps the minor, `fix:` the patch and a `!` the major.
+3. The workflow creates the tag, publishes the GitHub Release with the web build and uploads it to itch.io with butler.
+
+Changes that don't affect players, such as `docs:` or `chore:`, don't produce a version.
+
+## How it was built
+
+In 8 phases, each with a new concept: setup, game loop, collisions, signals, screen flow, persistence, juice and publishing.
+
+AI was the tutor: it explained each concept before I implemented it, gave hints instead of answers, reviewed my code and handled the routine work. I wrote the important game logic myself.
