@@ -6,15 +6,15 @@ Puebla, México · crisscottmendoza@gmail.com · [crisscott.dev](https://crissco
 
 ## Resumen
 
-Desarrollador con más de 7 años integrando sistemas empresariales: pedidos en tiempo real, facturación CFDI y modernización de sistemas legacy, con Java, Oracle, TypeScript y Next.js. Llevo IA a software real sin dejarle las decisiones críticas: publiqué un validador de CFDI open source que funciona como servidor MCP, donde la validación es determinista y el modelo solo explica.
+Desarrollador con más de 7 años integrando sistemas empresariales: pedidos en línea, pagos, facturación CFDI y modernización de sistemas legacy, con Java, Oracle, Python, TypeScript y Next.js. Llevo IA a producción sin dejarle las decisiones críticas: un servidor MCP y un agente que consultan datos de ventas con reglas de acceso, y un validador de CFDI open source donde el modelo solo explica.
 
 ## Competencias
 
-- **Backend:** Java (8 a 25), Spring Boot, Hibernate, Node.js, Python (Flask), PHP (Laravel)
+- **Backend:** Java (8 a 25), Spring Boot, Hibernate, Node.js, Python (FastAPI), PHP (Laravel)
 - **Frontend y móvil:** TypeScript, React, Next.js, Astro, React Native (Expo)
-- **IA aplicada:** servidores MCP, Claude API, desarrollo con agentes (Claude Code, Codex), desarrollo guiado por specs (GitHub Spec Kit)
-- **Datos:** Oracle (PL/SQL), PostgreSQL, MySQL, SQLite, Firebird
-- **Integraciones:** REST, SOAP, webhooks, RMI, SAP, SAT (CFDI 4.0)
+- **IA aplicada:** servidores MCP, agentes (Google ADK, Gemini), Claude API, desarrollo con agentes (Claude Code, Codex), desarrollo guiado por specs (GitHub Spec Kit)
+- **Datos:** Oracle (PL/SQL), PostgreSQL, MySQL, SQLite, Firebird, Redis
+- **Integraciones:** REST, SOAP, webhooks, RMI, OAuth 2.0, pagos (NetPay), SAP, SAT (CFDI 4.0)
 - **Entrega y calidad:** GitHub Actions, AWS (S3, CloudFront), Docker, Nginx, PM2, Maven, JUnit, Jest, Playwright
 
 ## Experiencia
@@ -22,21 +22,22 @@ Desarrollador con más de 7 años integrando sistemas empresariales: pedidos en 
 ### Analista Programador · Grupo Telnet
 *Enero 2023 – actualidad · Puebla, México*
 
-**Integración de delivery (DiDi, Rappi, Uber Eats) con punto de venta**
-- Diseñé e implementé el backend en Java 8 que procesa pedidos en tiempo real por webhooks, con procesamiento asíncrono (ThreadPoolExecutor) para no bloquear el punto de venta.
-- Reduje el tiempo de procesamiento de cada pedido de 90 a 10 segundos optimizando hilos y conexiones JDBC.
-- Implementé reintentos ante fallos de webhooks y sostuve más de 50 pedidos por minuto, con comunicación RMI de menos de 200 ms.
-- Persistencia en Oracle 19c con procedimientos y funciones PL/SQL que validan la consistencia transaccional.
+**IA sobre datos empresariales**
+- Desarrollé un servidor MCP (Python, FastAPI) que permite consultar ventas, compras y asistencia en Oracle desde Claude, ChatGPT y Gemini: 15 herramientas de solo lectura, OAuth 2.0 y acceso limitado a las sucursales de cada usuario.
+- Desarrollé un agente (Google ADK, Gemini) que convierte preguntas de negocio en SQL y reportes con gráficas. Cada consulta se valida antes de ejecutarse: tablas permitidas y filtros obligatorios de sucursal y fecha.
+- Lo integré en un dashboard de ventas en Next.js y TypeScript que también desarrollé, con verificación OTP e inicio de sesión único.
 
-**Modernización de sistemas legacy**
-- Reemplacé un sistema Oracle ADF 11 / WebLogic por Next.js 14 y una API REST en Node.js sobre Oracle 19c, con pool de conexiones para más de 50 solicitudes concurrentes y clustering con PM2.
-- Migré el sistema de reportes de ADF 11 / Java 6 a ADF 12c / Java 8.
-- Refactoricé la facturación interna en la migración de CFDI 3.3 a 4.0.
+**Pedidos en línea, pagos y delivery**
+- Desarrollé las integraciones de DiDi Food y Justo con el punto de venta, y desde 2024 llevo la evolución de las de Uber Eats y Rappi: reciben pedidos por webhook, los registran en Oracle 19c y los entregan a cada sucursal por RMI.
+- Migré las cuatro a Java 25 y Tomcat 11, con más de 1,800 pruebas automatizadas y cobertura mínima en CI.
+- Desarrollo principal de la plataforma de pedidos en línea (Next.js, Java), con pago con tarjeta NetPay y 3DS, y de los microservicios FastAPI de Uber Direct (entregas) y ligas de pago.
+- Kiosco de autoservicio en Next.js, con aplicaciones para Windows y Android.
 
-**Otros sistemas**
-- Sistema de pedidos internos (Next.js + Spring Boot) y de entrega de efectivo (Next.js + Flask).
-- Sincronización de Oracle 19c a Firebird para Microsip (Java, JDBC).
-- Mantenimiento de catálogos, nómina y asistencia en ADF 11 y PL/SQL.
+**Modernización y sistemas internos**
+- Migré el sistema de reportes de ADF 11 / Java 6 a ADF 12c / Java 8, y la autofacturación de clientes a Java 25.
+- Implementé CFDI 4.0 en la facturación interna, que usaba la versión 3.3.
+- Integré ventas e inventarios de Oracle con Microsip (Java, JDBC, Firebird).
+- Desarrollo y mantenimiento de los sistemas de administración y recursos humanos (Oracle ADF, PL/SQL).
 
 ### Desarrollador de Software · Criteria Inteligencia de Negocios
 *Agosto 2019 – diciembre 2022 · Puebla, México*

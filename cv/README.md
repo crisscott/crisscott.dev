@@ -27,8 +27,8 @@ Al 2026-12-23, tomadas del repositorio y de la última corrida de CI en `main`:
 
 ## Pendiente
 
-1. Agregar los sistemas del trabajo que aporten valor, incluidos los que usan IA y son posteriores a 2025. De cada uno: problema, qué hice, tecnología, resultado con cifra, si está en producción y si se puede contar.
-2. Confirmar cifras: 90 a 10 s, más de 50 pedidos/min, menos de 200 ms y 2 h a 15 min. Se quitaron "95% de confiabilidad" y "0 downtime en 6 meses" por falta de método de medición.
+1. Aprobar la nueva sección de Grupo Telnet. Describe solo sistemas en producción, sin nombres de clientes ni datos internos.
+2. Decidir si se agrega una cifra de volumen de pedidos. Se quitaron 90 a 10 s, menos de 200 ms, más de 50 pedidos por minuto y más de 50 solicitudes concurrentes por falta de medición. La cifra de Criteria (2 h a 15 min) se conserva por decisión de Cristopher; no hay forma de comprobarla.
 3. Decidir si se incluye NestJS (el sitio lo lista; el CV anterior no).
 4. Generar los PDF en inglés y español.
 
