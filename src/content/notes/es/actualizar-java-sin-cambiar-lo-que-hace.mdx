@@ -1,0 +1,86 @@
+---
+title: De Java 8 a Java 25 sin cambiar lo que hace el sistema
+description: Lo que aprendí al actualizar integraciones de pedidos en producción. Una fecha que cambia de formato, hilos sin dueño y pruebas que también conservan los errores.
+pubDate: 2026-12-23T18:51:00Z
+tags: [Java, Pruebas, Diseño de software]
+lang: es
+translationKey: java-8-to-25-same-behavior
+---
+
+En mi trabajo mantengo integraciones que reciben pedidos de plataformas de delivery y los entregan a la caja de cada tienda. Este año las actualicé de Java 8 a Java 25, con un servidor de aplicaciones nuevo y otra forma de compilar.
+
+El sistema es privado, así que no hay código ni nombres internos, y los ejemplos son míos. El objetivo cabe en una frase: **que nadie notara el cambio**. Eso resultó más difícil que hacer que compilara.
+
+## Compilar no es suficiente
+
+El compilador avisa cuando falta una clase o cambia un método. No avisa cuando el mismo código devuelve otra cosa.
+
+El mejor ejemplo fue una fecha. Esta línea compila igual en las dos versiones:
+
+```java
+String fecha = new Date().toLocaleString();
+```
+
+Con la región configurada en español de México, el resultado cambia:
+
+- Java 8: `26/10/2026 03:15:30 PM`
+- Java 21: `26 oct 2026 15:15:30`
+
+La causa es que, desde Java 9, los formatos regionales salen por omisión de otra fuente de datos, el CLDR de Unicode. Si ese texto solo se muestra en pantalla, es un detalle. Si otro sistema lo recibe y espera el formato anterior, es un pedido que no entra.
+
+Existía una opción para volver al comportamiento viejo, pero se retiró en Java 23. La solución correcta era más simple: un patrón explícito, con la región y la zona horaria escritas en el código.
+
+```java
+DateTimeFormatter.ofPattern("dd/MM/yyyy hh:mm:ss a", Locale.US)
+    .withZone(ZoneId.of("America/Mexico_City"));
+```
+
+La lección va más allá de las fechas. Todo texto que cruza a otro sistema es un contrato, y no debería depender de la versión de Java, del idioma del servidor ni de la cuenta que ejecuta el servicio.
+
+## Cambiar una cosa a la vez
+
+Cambiar el lenguaje, el servidor, las dependencias y la estructura del proyecto en un solo paso deja una pregunta sin respuesta cuando algo falla: ¿cuál de todos fue?
+
+Lo dividí en tramos, y cada uno tenía que compilar y desplegarse por sí solo antes de empezar el siguiente. También ayudó una regla pequeña: mover archivos va en un commit y cambiar su contenido va en otro. Así, el historial sigue mostrando qué cambió de verdad.
+
+## Cada hilo necesita un dueño
+
+Una integración de este tipo tiene tareas en segundo plano: una que se repite cada cierto tiempo y otra que vigila que la primera siga viva. El problema aparece al volver a desplegar. Si nadie detiene esos hilos, la versión anterior puede seguir trabajando junto a la nueva.
+
+La regla que quedó es que cada hilo tiene un dueño, un nombre y un momento en que se detiene. El vigilante ya no crea sus propios hilos; le pide al dueño que reinicie la tarea.
+
+Para comprobarlo no basta con arrancar la aplicación. Hay que desplegarla, retirarla y volver a desplegarla, y revisar en cada paso la lista de hilos vivos. Ponerles nombre es lo que hace legible esa lista.
+
+## Pruebas que también conservan los errores
+
+Las pruebas de estas integraciones no buscan demostrar que el código es correcto. Fijan lo que hace hoy, incluidos sus errores.
+
+Suena raro escribir una prueba que espera un resultado equivocado. Pero si al escribirla también corrijo el error, ya no sé si una diferencia viene de la actualización o de mi corrección. Además, otro sistema puede depender de ese comportamiento sin que nadie lo haya escrito.
+
+Lo que hago es dejar la prueba con el resultado actual, un comentario que lo marca como hallazgo pendiente y la corrección para después, en su propio cambio. Cuando llega ese momento, la prueba falla a propósito y el diff muestra exactamente qué cambió.
+
+En mi caso, la mayoría de esas pruebas llegó después del salto de versión. Si lo repitiera, las escribiría antes: es cuando más sirven.
+
+## Simular al vecino, no a la clase
+
+Una integración es casi pura frontera: una base de datos, la API de la plataforma y la caja de la tienda. Si se reemplazan las clases propias que hablan con ellas, se deja sin probar justo lo que suele fallar.
+
+Por eso, los dobles de prueba están del otro lado de la frontera:
+
+- un servidor HTTP local que responde como la plataforma;
+- un controlador de base de datos en memoria;
+- un servicio remoto local que hace el papel de la caja.
+
+El código de producción se ejecuta completo y cree que habla con sistemas reales. No hace falta red, ni base de datos, ni datos de clientes: los pedidos de prueba son inventados.
+
+## El tiempo también se simula
+
+Los reintentos esperan segundos, y a veces minutos. Con esperas reales, la suite sería tan lenta que nadie la correría.
+
+El cambio fue mínimo: todas las pausas pasan por un solo punto. En producción ese punto duerme el hilo como siempre; en las pruebas solo anota cuánto habría esperado. Además de ser rápido, permite comprobar algo que antes no se veía: cuántas veces reintentó y con qué pausas.
+
+## La regla general
+
+Actualizar un sistema en producción no es escribir la versión que me gustaría tener. Es cambiar lo que está debajo sin que se mueva lo que está encima, y dejar por escrito lo que conviene corregir después.
+
+El compilador cubre una parte pequeña de ese trabajo. El resto está en las fronteras: lo que se envía, lo que se espera y lo que sigue corriendo cuando uno cree que ya terminó.
