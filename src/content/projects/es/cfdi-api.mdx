@@ -4,10 +4,10 @@ summary: Recibe facturas CFDI 4.0 por HTTP, las valida en segundo plano con Kafk
 repo: https://github.com/crisscott/cfdi-api
 license: MIT
 status: active
-stack: [Java 25, Spring Boot 4, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Docker Compose, GitHub Actions]
+stack: [Java 25, Spring Boot 4, Spring Security, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Prometheus, Grafana, Docker Compose, GitHub Actions]
 aiRole: tool
 metrics:
-  - value: "327"
+  - value: "358"
     label: Pruebas automatizadas en CI
   - value: "100"
     label: Facturas por lote, como máximo
@@ -32,10 +32,11 @@ Solo necesitas Docker. Clona el [repositorio](https://github.com/crisscott/cfdi-
 docker compose up --build --wait
 ```
 
-Envía una de las facturas ficticias incluidas y recibes su folio:
+Crea una clave para tu cliente, envía una de las facturas ficticias incluidas y recibes su folio:
 
 ```sh
-curl -H 'Content-Type: application/xml' --data-binary @ejemplos/factura-invalida.xml http://localhost:8080/facturas
+CLAVE=$(scripts/claves.sh crear mi-tienda)
+curl -H "Authorization: Bearer $CLAVE" -H 'Content-Type: application/xml' --data-binary @ejemplos/factura-invalida.xml http://localhost:8080/facturas
 ```
 
 Con `GET /facturas/{folio}` consultas el resultado, con un código estable por cada error y los valores esperado y encontrado. `POST /lotes` recibe hasta 100 facturas a la vez.
@@ -49,16 +50,22 @@ Con `GET /facturas/{folio}` consultas el resultado, con un código estable por c
 
 Las pruebas usan PostgreSQL y Kafka reales, en contenedores. El detalle, con los comandos para verlo funcionar, está en [Cómo funciona Kafka en este proyecto](https://github.com/crisscott/cfdi-api/blob/main/docs/kafka.md).
 
+## Cuánto aguanta
+
+La API se midió con 5,000 facturas y se comparó con su primera versión, que validaba antes de responder y no usaba Kafka. Con 100 envíos a la vez, el 95 % de las respuestas tardó hasta 122 ms, contra 309 ms sin Kafka. A cambio, validar todas tomó más tiempo: Kafka mejora la respuesta y evita pérdidas, pero no acelera la validación.
+
+Los números, cómo se midieron y sus límites están en [Cuánto aguanta](https://github.com/crisscott/cfdi-api/blob/main/docs/rendimiento.md). Un tablero de Grafana opcional muestra lo mismo en vivo.
+
 ## Cómo está hecho
 
 La API no depende directamente del validador, sino de una interfaz propia. Una sola clase conoce la librería, y una prueba falla si otra la usa. Así se puede cambiar de versión o de validador sin tocar el resto.
 
-Una factura contiene datos fiscales, así que el mensaje de Kafka lleva solo el folio, el XML se borra al terminar la validación y los registros no muestran datos de la factura.
+Una factura contiene datos fiscales, así que cada cliente entra con su propia clave y solo ve las suyas. El mensaje de Kafka lleva solo el folio, el XML se borra al terminar la validación y los registros no muestran datos de la factura.
 
 ## Qué no hace
 
-No tiene control de acceso, así que está pensada para correr en tu computadora y no para publicarse en internet. Tampoco timbra ni consulta al SAT si una factura está vigente o cancelada.
+No tiene HTTPS ni límite de peticiones, así que está pensada para correr en tu computadora y no para publicarse en internet. Tampoco timbra ni consulta al SAT si una factura está vigente o cancelada.
 
 ## Cómo se construyó
 
-En cinco etapas con desarrollo guiado por specs (GitHub Spec Kit), cada una con su especificación y su PR. Un agente de IA escribió el código, las pruebas y la documentación; yo definí el proyecto y aprobé cada etapa.
+Por etapas, con desarrollo guiado por specs (GitHub Spec Kit), cada una con su especificación y su PR. Un agente de IA escribió el código, las pruebas y la documentación; yo definí el proyecto y aprobé cada etapa.
