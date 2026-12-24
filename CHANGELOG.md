@@ -6,6 +6,12 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.12] - 2026-12-24
+
+### Cambiado
+
+- Ícono nuevo del sitio, en la pestaña del navegador y en iOS: el monograma CS, con la C clara y la S verde.
+
 ## [3.3.11] - 2026-12-24
 
 ### Cambiado
@@ -205,7 +211,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.11...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.12...HEAD
+[3.3.12]: https://github.com/crisscott/crisscott.dev/compare/v3.3.11...v3.3.12
 [3.3.11]: https://github.com/crisscott/crisscott.dev/compare/v3.3.10...v3.3.11
 [3.3.10]: https://github.com/crisscott/crisscott.dev/compare/v3.3.9...v3.3.10
 [3.3.9]: https://github.com/crisscott/crisscott.dev/compare/v3.3.8...v3.3.9
