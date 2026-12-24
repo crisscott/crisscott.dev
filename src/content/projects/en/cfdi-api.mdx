@@ -4,10 +4,10 @@ summary: Receives Mexican CFDI 4.0 e-invoices over HTTP, validates them in the b
 repo: https://github.com/crisscott/cfdi-api
 license: MIT
 status: active
-stack: [Java 25, Spring Boot 4, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Docker Compose, GitHub Actions]
+stack: [Java 25, Spring Boot 4, Spring Security, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Prometheus, Grafana, Docker Compose, GitHub Actions]
 aiRole: tool
 metrics:
-  - value: "327"
+  - value: "358"
     label: Automated tests in CI
   - value: "100"
     label: Invoices per batch, at most
@@ -32,10 +32,11 @@ You only need Docker. Clone the [repository](https://github.com/crisscott/cfdi-a
 docker compose up --build --wait
 ```
 
-Send one of the fictional invoices included and you get its ID:
+Create a key for your client, send one of the fictional invoices included and you get its ID:
 
 ```sh
-curl -H 'Content-Type: application/xml' --data-binary @ejemplos/factura-invalida.xml http://localhost:8080/facturas
+CLAVE=$(scripts/claves.sh crear mi-tienda)
+curl -H "Authorization: Bearer $CLAVE" -H 'Content-Type: application/xml' --data-binary @ejemplos/factura-invalida.xml http://localhost:8080/facturas
 ```
 
 `GET /facturas/{folio}` returns the result, with a stable code for each error and the expected and actual values. `POST /lotes` takes up to 100 invoices at once. Routes and messages are in Spanish; the [README in English](https://github.com/crisscott/cfdi-api/blob/main/README.en.md) has a glossary.
@@ -49,16 +50,22 @@ curl -H 'Content-Type: application/xml' --data-binary @ejemplos/factura-invalida
 
 The tests use real PostgreSQL and Kafka, in containers. The details, with the commands to see it work, are in [How Kafka works in this project](https://github.com/crisscott/cfdi-api/blob/main/docs/kafka.en.md).
 
+## How much it can take
+
+The API was measured with 5,000 invoices and compared with its first version, which validated before responding and didn't use Kafka. With 100 requests at a time, 95% of the responses took up to 122 ms, against 309 ms without Kafka. In exchange, validating all of them took longer: Kafka improves the response and prevents losses, but it doesn't speed up validation.
+
+The numbers, how they were measured and their limits are in [How much it can take](https://github.com/crisscott/cfdi-api/blob/main/docs/rendimiento.en.md). An optional Grafana dashboard shows the same live.
+
 ## How it is designed
 
 The API doesn't depend on the validator directly, but on its own interface. Only one class knows the library, and a test fails if any other uses it. That way the version, or the whole validator, can change without touching the rest.
 
-An invoice contains tax data, so the Kafka message carries only the ID, the XML is deleted once validation finishes and the logs don't show invoice data.
+An invoice contains tax data, so each client has its own key and sees only its own invoices. The Kafka message carries only the ID, the XML is deleted once validation finishes and the logs don't show invoice data.
 
 ## What it doesn't do
 
-It has no access control, so it is meant to run on your computer and not to be exposed to the internet. It also doesn't stamp invoices or ask the SAT whether one is active or cancelled.
+It has no HTTPS or request limit, so it is meant to run on your computer and not to be exposed to the internet. It also doesn't stamp invoices or ask the SAT whether one is active or cancelled.
 
 ## How it was built
 
-In five stages with spec-driven development (GitHub Spec Kit), each with its specification and its PR. An AI agent wrote the code, the tests and the documentation; I defined the project and approved each stage.
+In stages, with spec-driven development (GitHub Spec Kit), each with its specification and its PR. An AI agent wrote the code, the tests and the documentation; I defined the project and approved each stage.
