@@ -4,10 +4,10 @@ summary: Receives Mexican CFDI 4.0 e-invoices over HTTP, validates them in the b
 repo: https://github.com/crisscott/cfdi-api
 license: MIT
 status: active
-stack: [Java 25, Spring Boot 4, Spring Security, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Docker Compose, GitHub Actions]
+stack: [Java 25, Spring Boot 4, Spring Security, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Prometheus, Grafana, Docker Compose, GitHub Actions]
 aiRole: tool
 metrics:
-  - value: "353"
+  - value: "358"
     label: Automated tests in CI
   - value: "100"
     label: Invoices per batch, at most
@@ -49,6 +49,12 @@ curl -H "Authorization: Bearer $CLAVE" -H 'Content-Type: application/xml' --data
 - **The database doesn't respond:** retries have no limit, because the problem isn't the invoice.
 
 The tests use real PostgreSQL and Kafka, in containers. The details, with the commands to see it work, are in [How Kafka works in this project](https://github.com/crisscott/cfdi-api/blob/main/docs/kafka.en.md).
+
+## How much it can take
+
+I measured the API with 5,000 invoices and compared it with its first version, which validated before responding and didn't use Kafka. With 100 requests at a time, 95% of the responses took up to 122 ms, against 309 ms without Kafka. In exchange, validating all of them took longer: Kafka improves the response and prevents losses, but it doesn't speed up validation.
+
+The numbers, how they were measured and their limits are in [How much it can take](https://github.com/crisscott/cfdi-api/blob/main/docs/rendimiento.en.md). An optional Grafana dashboard shows the same live.
 
 ## How it is designed
 

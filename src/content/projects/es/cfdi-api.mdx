@@ -4,10 +4,10 @@ summary: Recibe facturas CFDI 4.0 por HTTP, las valida en segundo plano con Kafk
 repo: https://github.com/crisscott/cfdi-api
 license: MIT
 status: active
-stack: [Java 25, Spring Boot 4, Spring Security, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Docker Compose, GitHub Actions]
+stack: [Java 25, Spring Boot 4, Spring Security, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Prometheus, Grafana, Docker Compose, GitHub Actions]
 aiRole: tool
 metrics:
-  - value: "353"
+  - value: "358"
     label: Pruebas automatizadas en CI
   - value: "100"
     label: Facturas por lote, como máximo
@@ -49,6 +49,12 @@ Con `GET /facturas/{folio}` consultas el resultado, con un código estable por c
 - **La base de datos no responde:** se reintenta sin límite, porque el problema no es de la factura.
 
 Las pruebas usan PostgreSQL y Kafka reales, en contenedores. El detalle, con los comandos para verlo funcionar, está en [Cómo funciona Kafka en este proyecto](https://github.com/crisscott/cfdi-api/blob/main/docs/kafka.md).
+
+## Cuánto aguanta
+
+Medí la API con 5,000 facturas y la comparé con su primera versión, que validaba antes de responder y no usaba Kafka. Con 100 envíos a la vez, el 95 % de las respuestas tardó hasta 122 ms, contra 309 ms sin Kafka. A cambio, validar todas tomó más tiempo: Kafka mejora la respuesta y evita pérdidas, pero no acelera la validación.
+
+Los números, cómo se midieron y sus límites están en [Cuánto aguanta](https://github.com/crisscott/cfdi-api/blob/main/docs/rendimiento.md). Un tablero de Grafana opcional muestra lo mismo en vivo.
 
 ## Cómo está hecho
 

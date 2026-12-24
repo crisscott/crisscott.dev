@@ -10,7 +10,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ### Cambiado
 
-- API de facturas CFDI: cada cliente entra con su clave y solo ve sus facturas.
+- API de facturas CFDI: cada cliente entra con su clave y solo ve sus facturas, y se publican los resultados de una prueba de carga.
 
 ## [3.3.10] - 2026-12-24
 
