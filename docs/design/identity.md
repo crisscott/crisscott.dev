@@ -344,7 +344,7 @@ Párrafo aprobado el 2026-12-18:
 
 Las fuentes son SVG en `design/brand/`, con los hex de la paleta oscura y las fuentes de Fontsource cargadas con `@font-face` desde `node_modules` (por eso se exportan desde la raíz del repo, después de `pnpm install`).
 
-- **Favicon** (`favicon.svg`, copia directa en `public/`): cuadro grafito con una señal verde al centro unida a tres nodos, uno café. El mismo dibujo, sin esquinas redondeadas, es `apple-touch-icon.svg` (iOS las redondea).
+- **Favicon** (`favicon.svg`, copia directa en `public/`): cuadro grafito con una C hexagonal verde, como un chip, y una pista clara que sale de un nodo café al centro. El mismo dibujo, sin esquinas redondeadas, es `apple-touch-icon.svg` (iOS las redondea).
 - **Open Graph del blog** (`og-notes-es.svg`, `og-notes-en.svg`): la misma base (retícula, partículas y velo) con la píldora "Notas técnicas" / "Technical notes", el titular "Notas sobre IA, software empresarial y desarrollo" con "IA" en verde, la fila de temas y `crisscott.dev/notas` en `link`. La usan el índice de notas, las etiquetas y cada nota.
 - **Open Graph** (`og-es.svg`, `og-en.svg`): logotipo `crisscott`, el titular del hero ("Notas técnicas y proyectos abiertos sobre IA y software empresarial.") con "IA" en verde y `crisscott.dev` en `link`, sobre la retícula y la red de partículas con velo `bg` en la zona del texto. Desde v3.3.0, sin la píldora de disponibilidad ni la fila de dominios.
 
