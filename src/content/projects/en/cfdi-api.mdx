@@ -52,7 +52,7 @@ The tests use real PostgreSQL and Kafka, in containers. The details, with the co
 
 ## How much it can take
 
-I measured the API with 5,000 invoices and compared it with its first version, which validated before responding and didn't use Kafka. With 100 requests at a time, 95% of the responses took up to 122 ms, against 309 ms without Kafka. In exchange, validating all of them took longer: Kafka improves the response and prevents losses, but it doesn't speed up validation.
+The API was measured with 5,000 invoices and compared with its first version, which validated before responding and didn't use Kafka. With 100 requests at a time, 95% of the responses took up to 122 ms, against 309 ms without Kafka. In exchange, validating all of them took longer: Kafka improves the response and prevents losses, but it doesn't speed up validation.
 
 The numbers, how they were measured and their limits are in [How much it can take](https://github.com/crisscott/cfdi-api/blob/main/docs/rendimiento.en.md). An optional Grafana dashboard shows the same live.
 

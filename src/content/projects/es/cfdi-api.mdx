@@ -52,7 +52,7 @@ Las pruebas usan PostgreSQL y Kafka reales, en contenedores. El detalle, con los
 
 ## Cuánto aguanta
 
-Medí la API con 5,000 facturas y la comparé con su primera versión, que validaba antes de responder y no usaba Kafka. Con 100 envíos a la vez, el 95 % de las respuestas tardó hasta 122 ms, contra 309 ms sin Kafka. A cambio, validar todas tomó más tiempo: Kafka mejora la respuesta y evita pérdidas, pero no acelera la validación.
+La API se midió con 5,000 facturas y se comparó con su primera versión, que validaba antes de responder y no usaba Kafka. Con 100 envíos a la vez, el 95 % de las respuestas tardó hasta 122 ms, contra 309 ms sin Kafka. A cambio, validar todas tomó más tiempo: Kafka mejora la respuesta y evita pérdidas, pero no acelera la validación.
 
 Los números, cómo se midieron y sus límites están en [Cuánto aguanta](https://github.com/crisscott/cfdi-api/blob/main/docs/rendimiento.md). Un tablero de Grafana opcional muestra lo mismo en vivo.
 
