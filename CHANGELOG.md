@@ -6,6 +6,12 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.10] - 2026-12-24
+
+### Agregado
+
+- Proyecto API de facturas CFDI, en español e inglés: qué resuelve, cómo probarla con Docker y qué pasa cuando algo falla.
+
 ## [3.3.9] - 2026-12-23
 
 ### Cambiado
@@ -193,7 +199,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.9...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.10...HEAD
+[3.3.10]: https://github.com/crisscott/crisscott.dev/compare/v3.3.9...v3.3.10
 [3.3.9]: https://github.com/crisscott/crisscott.dev/compare/v3.3.8...v3.3.9
 [3.3.8]: https://github.com/crisscott/crisscott.dev/compare/v3.3.7...v3.3.8
 [3.3.7]: https://github.com/crisscott/crisscott.dev/compare/v3.3.6...v3.3.7

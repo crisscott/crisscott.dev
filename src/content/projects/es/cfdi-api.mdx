@@ -1,0 +1,64 @@
+---
+title: API de facturas CFDI
+summary: Recibe facturas CFDI 4.0 por HTTP, las valida en segundo plano con Kafka y guarda el resultado en PostgreSQL. Si una parte del sistema se cae, ninguna factura se pierde ni se procesa dos veces.
+repo: https://github.com/crisscott/cfdi-api
+license: MIT
+status: active
+stack: [Java 25, Spring Boot 4, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Docker Compose, GitHub Actions]
+aiRole: tool
+metrics:
+  - value: "327"
+    label: Pruebas automatizadas en CI
+  - value: "100"
+    label: Facturas por lote, como máximo
+  - value: "1"
+    label: Comando para levantar todo con Docker
+order: 2
+lang: es
+translationKey: cfdi-api
+---
+
+## Qué resuelve
+
+Validar una factura toma un momento. Cuando llegan muchas juntas, quien las envía no debería esperar con la conexión abierta, y una caída a la mitad no debería obligar a averiguar cuáles faltaron.
+
+Esta API guarda cada factura, responde con un folio y la valida después. La validación la hace el [Asistente CFDI](/proyectos/cfdi-assistant/), mi validador de código abierto, usado aquí como librería.
+
+## Pruébalo
+
+Solo necesitas Docker. Clona el [repositorio](https://github.com/crisscott/cfdi-api) y levanta todo:
+
+```sh
+docker compose up --build --wait
+```
+
+Envía una de las facturas ficticias incluidas y recibes su folio:
+
+```sh
+curl -H 'Content-Type: application/xml' --data-binary @ejemplos/factura-invalida.xml http://localhost:8080/facturas
+```
+
+Con `GET /facturas/{folio}` consultas el resultado, con un código estable por cada error y los valores esperado y encontrado. `POST /lotes` recibe hasta 100 facturas a la vez.
+
+## Qué pasa cuando algo falla
+
+- **La aplicación se cae después de guardar la factura:** el aviso para validarla se guarda en la misma transacción (*transactional outbox*), así que sale cuando la aplicación vuelve.
+- **Kafka entrega el mismo aviso dos veces:** solo cuenta el primero; un resultado guardado no cambia.
+- **Una factura falla siempre:** tras tres reintentos pasa a una cola de errores (*dead letter topic*) y las demás siguen.
+- **La base de datos no responde:** se reintenta sin límite, porque el problema no es de la factura.
+
+Las pruebas usan PostgreSQL y Kafka reales, en contenedores. El detalle, con los comandos para verlo funcionar, está en [Cómo funciona Kafka en este proyecto](https://github.com/crisscott/cfdi-api/blob/main/docs/kafka.md).
+
+## Cómo está hecho
+
+La API no depende directamente del validador, sino de una interfaz propia. Una sola clase conoce la librería, y una prueba falla si otra la usa. Así se puede cambiar de versión o de validador sin tocar el resto.
+
+Una factura contiene datos fiscales, así que el mensaje de Kafka lleva solo el folio, el XML se borra al terminar la validación y los registros no muestran datos de la factura.
+
+## Qué no hace
+
+No tiene control de acceso, así que está pensada para correr en tu computadora y no para publicarse en internet. Tampoco timbra ni consulta al SAT si una factura está vigente o cancelada.
+
+## Cómo se construyó
+
+En cinco etapas con desarrollo guiado por specs (GitHub Spec Kit), cada una con su especificación y su PR. Un agente de IA escribió el código, las pruebas y la documentación; yo definí el proyecto y aprobé cada etapa.
