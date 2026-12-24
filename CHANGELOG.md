@@ -10,7 +10,7 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ### Cambiado
 
-- Ícono nuevo del sitio, en la pestaña del navegador y en iOS: una C hexagonal, como un chip, con una pista que sale del centro.
+- Ícono nuevo del sitio, en la pestaña del navegador y en iOS: el monograma CS, con la C clara y la S verde.
 
 ## [3.3.10] - 2026-12-24
 
