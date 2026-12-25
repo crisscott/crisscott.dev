@@ -1,10 +1,10 @@
 ---
 title: Asistente CFDI
-summary: Valida facturas CFDI 4.0 del SAT, con los complementos de pagos, nómina, comercio exterior y Carta Porte, y explica cada error en lenguaje claro. Se usa desde la terminal o como servidor MCP desde agentes como Claude Code; la IA solo explica y nunca decide si la factura es válida.
+summary: Valida facturas CFDI 4.0 del SAT, con los complementos de pagos, nómina, comercio exterior y Carta Porte, y explica cada error en lenguaje claro. Se usa desde la terminal, como servidor MCP desde agentes como Claude Code o como librería de Java; la IA solo explica y nunca decide si la factura es válida.
 repo: https://github.com/crisscott/cfdi-assistant
 release:
-  label: Release v0.9.0
-  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.9.0
+  label: Release v0.11.0
+  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.11.0
 demo:
   label: Demo desde Claude Code
   href: https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md
@@ -15,7 +15,7 @@ aiRole: feature
 metrics:
   - value: "257"
     label: Códigos de hallazgo, cada uno con su referencia oficial
-  - value: "1,902"
+  - value: "1,923"
     label: Pruebas automatizadas en CI
   - value: "0"
     label: Datos enviados a la red sin API key
@@ -50,7 +50,7 @@ Necesitas **Java 25** o posterior. Descarga `cfdi-<versión>.jar` de la [última
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-java -jar cfdi-0.9.0.jar validate factura.xml
+java -jar cfdi-0.11.0.jar validate factura.xml
 ```
 
 Opciones útiles:
@@ -66,10 +66,10 @@ Sin API key funciona completo y sin conexión. Con `ANTHROPIC_API_KEY`, cada hal
 Descarga también `cfdi-mcp-server-<versión>.jar` y agrégalo a Claude Code:
 
 ```sh
-claude mcp add cfdi -- java -jar /ruta/absoluta/cfdi-mcp-server-0.9.0.jar
+claude mcp add cfdi -- java -jar /ruta/absoluta/cfdi-mcp-server-0.11.0.jar
 ```
 
-El servidor expone dos herramientas de solo lectura, `validate_cfdi` y `explain_code`. Funciona igual en Claude Desktop y Codex; la configuración de cada uno está en el [README](https://github.com/crisscott/cfdi-assistant#servidor-mcp). Después pídele al agente algo como: *"Valida /ruta/factura.xml con validate_cfdi y explícame los errores"*.
+El servidor expone tres herramientas de solo lectura: `validate_cfdi`, `list_cfdi_files` y `explain_code`. Funciona igual en Claude Desktop y Codex; la configuración de cada uno está en el [README](https://github.com/crisscott/cfdi-assistant#servidor-mcp). Después pídele al agente algo como: *"Valida /ruta/factura.xml con validate_cfdi y explícame los errores"*.
 
 <figure class="my-10 flex flex-col gap-3">
 	<a href="https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md">
@@ -85,6 +85,25 @@ El servidor expone dos herramientas de solo lectura, `validate_cfdi` y `explain_
 		Fragmento de la demo: Claude Code valida dos facturas con el servidor MCP y explica el error. La grabación completa está en el repositorio.
 	</figcaption>
 </figure>
+
+## Úsalo como librería de Java
+
+La parte que valida está publicada en [Maven Central](https://central.sonatype.com/artifact/dev.crisscott.cfdi/cfdi-core). No incluye la IA ni se conecta a internet:
+
+```xml
+<dependency>
+  <groupId>dev.crisscott.cfdi</groupId>
+  <artifactId>cfdi-core</artifactId>
+  <version>0.11.0</version>
+</dependency>
+```
+
+```java
+byte[] xml = Files.readAllBytes(Path.of("factura.xml"));
+Report report = new CfdiValidator().validate(xml);
+```
+
+La [API de facturas CFDI](/proyectos/cfdi-api/) la usa así.
 
 ## Qué hace la IA y qué no
 

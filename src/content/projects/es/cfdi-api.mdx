@@ -7,7 +7,7 @@ status: active
 stack: [Java 25, Spring Boot 4, Spring Security, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Prometheus, Grafana, Docker Compose, GitHub Actions]
 aiRole: tool
 metrics:
-  - value: "358"
+  - value: "93"
     label: Pruebas automatizadas en CI
   - value: "100"
     label: Facturas por lote, como máximo
@@ -22,7 +22,7 @@ translationKey: cfdi-api
 
 Validar una factura toma un momento. Cuando llegan muchas juntas, quien las envía no debería esperar con la conexión abierta, y una caída a la mitad no debería obligar a averiguar cuáles faltaron.
 
-Esta API guarda cada factura, responde con un folio y la valida después. La validación la hace el [Asistente CFDI](/proyectos/cfdi-assistant/), mi validador de código abierto, usado aquí como librería.
+Esta API guarda cada factura, responde con un folio y la valida después. La validación la hace el [Asistente CFDI](/proyectos/cfdi-assistant/), mi validador de código abierto, usado aquí como librería desde [Maven Central](https://central.sonatype.com/artifact/dev.crisscott.cfdi/cfdi-core).
 
 ## Pruébalo
 

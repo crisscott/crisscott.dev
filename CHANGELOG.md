@@ -6,6 +6,13 @@ El formato sigue [Keep a Changelog 1.1.0](https://keepachangelog.com/es-ES/1.1.0
 
 ## [Sin publicar]
 
+## [3.3.13] - 2026-12-25
+
+### Cambiado
+
+- Asistente CFDI: el validador se puede usar como librería de Java desde Maven Central, y la ficha pasa a la versión 0.11.0.
+- API de facturas CFDI: usa el validador desde Maven Central y se actualiza el número de pruebas.
+
 ## [3.3.12] - 2026-12-24
 
 ### Cambiado
@@ -211,7 +218,8 @@ Rediseño completo del sitio.
 - Primera versión del sitio: una landing con terminal animada, construida con Astro.
 - Despliegue automático a S3 con GitHub Actions e invalidación de la caché de CloudFront.
 
-[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.12...HEAD
+[Sin publicar]: https://github.com/crisscott/crisscott.dev/compare/v3.3.13...HEAD
+[3.3.13]: https://github.com/crisscott/crisscott.dev/compare/v3.3.12...v3.3.13
 [3.3.12]: https://github.com/crisscott/crisscott.dev/compare/v3.3.11...v3.3.12
 [3.3.11]: https://github.com/crisscott/crisscott.dev/compare/v3.3.10...v3.3.11
 [3.3.10]: https://github.com/crisscott/crisscott.dev/compare/v3.3.9...v3.3.10

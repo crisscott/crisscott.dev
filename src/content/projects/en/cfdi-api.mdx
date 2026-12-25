@@ -7,7 +7,7 @@ status: active
 stack: [Java 25, Spring Boot 4, Spring Security, Apache Kafka, PostgreSQL 18, Flyway, Testcontainers, Prometheus, Grafana, Docker Compose, GitHub Actions]
 aiRole: tool
 metrics:
-  - value: "358"
+  - value: "93"
     label: Automated tests in CI
   - value: "100"
     label: Invoices per batch, at most
@@ -22,7 +22,7 @@ translationKey: cfdi-api
 
 Validating an invoice takes a moment. When many arrive at once, whoever sends them shouldn't wait on an open connection, and a crash halfway through shouldn't mean working out which ones are missing.
 
-This API stores each invoice, responds with an ID and validates it afterwards. Validation is done by [CFDI Assistant](/en/projects/cfdi-assistant/), my open source validator, used here as a library.
+This API stores each invoice, responds with an ID and validates it afterwards. Validation is done by [CFDI Assistant](/en/projects/cfdi-assistant/), my open source validator, used here as a library from [Maven Central](https://central.sonatype.com/artifact/dev.crisscott.cfdi/cfdi-core).
 
 ## Try it
 
