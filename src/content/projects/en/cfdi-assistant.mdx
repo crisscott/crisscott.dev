@@ -1,10 +1,10 @@
 ---
 title: CFDI Assistant
-summary: Validates Mexican CFDI 4.0 e-invoices, including the payments, payroll, foreign trade and Carta Porte (goods transport) complements, and explains each error in plain language. It runs in the terminal or as an MCP server for agents such as Claude Code; the AI only explains and never decides whether an invoice is valid.
+summary: Validates Mexican CFDI 4.0 e-invoices, including the payments, payroll, foreign trade and Carta Porte (goods transport) complements, and explains each error in plain language. It runs in the terminal, as an MCP server for agents such as Claude Code, or as a Java library; the AI only explains and never decides whether an invoice is valid.
 repo: https://github.com/crisscott/cfdi-assistant
 release:
-  label: Release v0.9.0
-  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.9.0
+  label: Release v0.11.0
+  href: https://github.com/crisscott/cfdi-assistant/releases/tag/v0.11.0
 demo:
   label: Demo from Claude Code
   href: https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md
@@ -15,7 +15,7 @@ aiRole: feature
 metrics:
   - value: "257"
     label: Finding codes, each with its official reference
-  - value: "1,902"
+  - value: "1,923"
     label: Automated tests in CI
   - value: "0"
     label: Data sent over the network without an API key
@@ -50,7 +50,7 @@ You need **Java 25** or later. Download `cfdi-<version>.jar` from the [latest re
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-java -jar cfdi-0.9.0.jar validate invoice.xml --lang en
+java -jar cfdi-0.11.0.jar validate invoice.xml --lang en
 ```
 
 Useful options:
@@ -65,10 +65,10 @@ Without an API key it is fully functional and works offline. With `ANTHROPIC_API
 Also download `cfdi-mcp-server-<version>.jar` and add it to Claude Code:
 
 ```sh
-claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-0.9.0.jar
+claude mcp add cfdi -- java -jar /absolute/path/cfdi-mcp-server-0.11.0.jar
 ```
 
-The server exposes two read-only tools, `validate_cfdi` and `explain_code`. It works the same way in Claude Desktop and Codex; the settings for each are in the [README](https://github.com/crisscott/cfdi-assistant#servidor-mcp). Then ask the agent something like: *"Validate /path/invoice.xml with validate_cfdi and explain the errors"*.
+The server exposes three read-only tools: `validate_cfdi`, `list_cfdi_files` and `explain_code`. It works the same way in Claude Desktop and Codex; the settings for each are in the [README](https://github.com/crisscott/cfdi-assistant#servidor-mcp). Then ask the agent something like: *"Validate /path/invoice.xml with validate_cfdi and explain the errors"*.
 
 <figure class="my-10 flex flex-col gap-3">
 	<a href="https://github.com/crisscott/cfdi-assistant/blob/main/docs/demo.md">
@@ -84,6 +84,24 @@ The server exposes two read-only tools, `validate_cfdi` and `explain_code`. It w
 		Clip from the demo: Claude Code validates two invoices with the MCP server and explains the error. The full recording is in the repository.
 	</figcaption>
 </figure>
+
+## Use it as a Java library
+
+The validator is published on [Maven Central](https://central.sonatype.com/artifact/dev.crisscott.cfdi/cfdi-core). It doesn't include the AI or connect to the internet:
+
+```xml
+<dependency>
+  <groupId>dev.crisscott.cfdi</groupId>
+  <artifactId>cfdi-core</artifactId>
+  <version>0.11.0</version>
+</dependency>
+```
+
+```java
+Report report = new CfdiValidator().validate(Files.readAllBytes(Path.of("invoice.xml")));
+```
+
+The [CFDI invoice API](/en/projects/cfdi-api/) uses it this way.
 
 ## What the AI does and doesn't do
 
