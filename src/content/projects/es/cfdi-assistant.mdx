@@ -99,7 +99,8 @@ La parte que valida está publicada en [Maven Central](https://central.sonatype.
 ```
 
 ```java
-Report report = new CfdiValidator().validate(Files.readAllBytes(Path.of("factura.xml")));
+byte[] xml = Files.readAllBytes(Path.of("factura.xml"));
+Report report = new CfdiValidator().validate(xml);
 ```
 
 La [API de facturas CFDI](/proyectos/cfdi-api/) la usa así.

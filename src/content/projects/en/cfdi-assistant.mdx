@@ -98,7 +98,8 @@ The validator is published on [Maven Central](https://central.sonatype.com/artif
 ```
 
 ```java
-Report report = new CfdiValidator().validate(Files.readAllBytes(Path.of("invoice.xml")));
+byte[] xml = Files.readAllBytes(Path.of("invoice.xml"));
+Report report = new CfdiValidator().validate(xml);
 ```
 
 The [CFDI invoice API](/en/projects/cfdi-api/) uses it this way.
